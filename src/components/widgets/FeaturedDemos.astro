@@ -53,7 +53,7 @@ const [lead, ...rest] = items;
 
   {
     rest.length > 0 && (
-      <div class="grid gap-6 md:grid-cols-3 mt-6">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mt-6">
         {rest.map((d) => (
           <article class="flex flex-col rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-md">
             <a class="block overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700 mb-4" href={d.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
