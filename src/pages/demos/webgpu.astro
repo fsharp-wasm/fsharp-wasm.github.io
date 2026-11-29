@@ -1,0 +1,158 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { demos, demoUrl, sourceUrl } from '~/data/catalog';
+
+const metadata = {
+  title: 'WebGPU from F# (experimental)',
+  description:
+    'WGSL shaders, buffers, render and compute pipelines, textures and readback, driven by an F# program compiled to WebAssembly GC. Experimental: it works and has tests, the API will change.',
+};
+
+const demo = demos.find((d) => d.id === 'webgpu-direct')!;
+// what was measured, and when: the same date as the commit message and docs/webgpu-direct.md of the runtime
+const measured = '2026-11-28';
+
+const example = `open Browser.Gpu
+
+requestDevice
+    (fun device ->
+        let format = getPreferredFormat ()
+        let context = configureContext (Element.ofId "scene") device format
+        let pipeline = createRenderPipeline device (renderDesc (createShader device wgsl) format)
+        submit device (fun enc ->
+            renderPass enc context (0.0, 0.0, 0.0, 1.0) (fun pass ->
+                Render.setPipeline pass pipeline
+                Render.draw pass 3 1)))
+    (fun why -> printfn "%s" why)`;
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Experimental"
+    title="WebGPU from F#"
+    subtitle="A WGSL render pipeline, a texture read back as pixels and two compute jobs, driven by an F# program compiled to WebAssembly GC through Browser.Gpu. It works and it has tests; the API is new and will change."
+    callToAction={{
+      variant: 'primary',
+      text: 'Open the demo on its own',
+      href: demoUrl(demo),
+      icon: 'tabler:player-play',
+    }}
+    callToAction2={{
+      variant: 'secondary',
+      text: 'Source',
+      href: sourceUrl('fsharp-wasm-runtime', 'demos/webgpu-direct'),
+      icon: 'tabler:brand-github',
+    }}
+  />
+
+  <WidgetWrapper id="status">
+    <div class="max-w-3xl mx-auto rounded-md border-l-4 border-amber-500 bg-amber-50 dark:bg-slate-800 p-5">
+      <h2 class="text-xl font-bold mb-2">Status: experimental</h2>
+      <p class="text-muted mb-3">
+        Measured on {measured}: the checks of this demo pass in headless Chromium 153 on a <strong>software adapter</strong> (SwiftShader). They compare
+        pixels read back from a texture and numbers computed on the GPU. <strong>Not measured:</strong> a real GPU, Firefox, Safari, the speed of anything.
+      </p>
+      <p class="text-muted">
+        The animation starts with a button, and that is a finding, not a style choice: a software adapter loses its device when a canvas is presented again
+        and again (plain WebGPU shows it, with none of our code). If the device of your browser is lost, the page says so.
+      </p>
+    </div>
+  </WidgetWrapper>
+
+  <WidgetWrapper id="demo">
+    <Headline tagline="Live" title="The demo, in this page" subtitle="It needs a browser with WebGPU. Without one the page says so and nothing else happens." />
+    <div class="max-w-3xl mx-auto">
+      <iframe
+        title="WebGPU from F#: a triangle drawn into a texture and read back, and two compute jobs"
+        src={`${demoUrl(demo)}?embed`}
+        loading="lazy"
+        height="760"
+        class="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white"></iframe>
+      <p class="text-muted text-sm mt-2">
+        The page does not load? <a href={demoUrl(demo)} target="_blank" rel="noopener">Open it in its own tab</a>.
+      </p>
+    </div>
+  </WidgetWrapper>
+
+  <Features3
+    tagline="What it is"
+    title="The GPU, typed, from F#"
+    columns={3}
+    items={[
+      {
+        title: 'Shaders and pipelines',
+        description:
+          'WGSL modules with their error messages, render pipelines over typed vertex layouts, compute pipelines, bind groups. No JavaScript of your own.',
+        icon: 'tabler:cube',
+      },
+      {
+        title: 'Buffers, textures, linear memory',
+        description:
+          'Numbers go in as a list or straight from the module\'s linear memory, with no text in between (1024 floats squared on the GPU and summed back: 357389824, exact). A texture is a render target, and <code>readPixels</code> gives the picture back.',
+        icon: 'tabler:database',
+      },
+      {
+        title: 'Callbacks, no promises',
+        description:
+          'A module cannot wait for a promise, so what is asynchronous ends in a callback: the device, a readback, an error scope, a lost device. Encoders and passes are made and released by the call that uses them, so a frame loop leaks nothing.',
+        icon: 'tabler:arrows-exchange',
+      },
+    ]}
+  />
+
+  <WidgetWrapper id="code">
+    <Headline tagline="How it reads" title="A triangle" subtitle="The whole of it: a device, a pipeline, one pass." />
+    <div class="max-w-3xl mx-auto overflow-x-auto">
+      <pre class="rounded-md bg-slate-100 dark:bg-slate-800 p-4 text-sm"><code>{example}</code></pre>
+      <p class="text-muted text-sm mt-2">
+        The reference of every function is in <a href="https://github.com/fsharp-wasm/fsharp-wasm-runtime/blob/main/docs/BrowserApi.md#browsergpu">BrowserApi.md</a>; the guide, with uniforms, compute, textures and the lost device, is <a href="https://github.com/fsharp-wasm/fsharp-wasm-runtime/blob/main/docs/webgpu-direct.md">docs/webgpu-direct.md</a>.
+      </p>
+    </div>
+  </WidgetWrapper>
+
+  <Features3
+    tagline="Not there yet"
+    title="What the experiment leaves out"
+    subtitle="We list what exists and what is intended apart."
+    columns={3}
+    items={[
+      {
+        title: 'Textures as shader input',
+        description: 'Samplers, depth buffers, multisampling, storage textures and timestamp queries are not bound. A bind group takes buffers only.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'A real GPU',
+        description: 'Everything above was run on a software adapter. The test and the page are there to be run on hardware; no number from a GPU is claimed.',
+        icon: 'tabler:cpu',
+      },
+      {
+        title: 'A stable API',
+        description: 'Names and shapes may change while people use it. The compiler found one fault while this was built (fixed first), and a path nobody had tested, the module\'s linear memory, is tested now.',
+        icon: 'tabler:flask',
+      },
+    ]}
+  />
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'All live demos',
+        href: '/demos',
+        icon: 'tabler:player-play',
+      },
+      {
+        text: 'The guide',
+        href: 'https://github.com/fsharp-wasm/fsharp-wasm-runtime/blob/main/docs/webgpu-direct.md',
+        target: '_blank',
+        icon: 'tabler:book',
+      },
+    ]}
+  />
+</Layout>

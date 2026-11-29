@@ -31,7 +31,7 @@ export const sourceUrl = (repo: Repo, path: string) => `${org}/${repo}/tree/main
 
 // ── Demos: live in the browser ─────────────────────────────────────────────────────────────────────────────────────────
 
-export type DemoGroup = 'apps' | 'platform' | 'graphics' | 'measure';
+export type DemoGroup = 'apps' | 'platform' | 'graphics' | 'measure' | 'experimental';
 export interface Demo {
   id: string;
   title: string;
@@ -40,6 +40,8 @@ export interface Demo {
   icon: string;
   /** what the demo puts on the page: real HTML, or pixels drawn onto a canvas */
   output: 'html' | 'canvas' | 'html + worker';
+  /** a page of this site that embeds the demo and says what it is and what was measured (instead of the bare demo) */
+  page?: string;
 }
 export const demoUrl = (d: Demo) => `${pages}/demos/${d.id}/`;
 export const demoSource = (d: Demo) => sourceUrl('fsharp-wasm-runtime', `demos/${d.id}`);
@@ -53,6 +55,7 @@ export const demos: Demo[] = [
   { id: 'realtime-pubsub', title: 'Realtime pub/sub', group: 'platform', icon: 'tabler:broadcast', output: 'html', summary: 'A message bus over a BroadcastChannel: open the page in two tabs and watch messages cross.' },
   { id: 'worker-actor', title: 'Worker actor', group: 'platform', icon: 'tabler:cpu', output: 'html + worker', summary: 'An actor running inside a Web Worker; the main thread sends messages and gets replies, all in F#.' },
   { id: 'webgpu-basic', title: 'WebGPU basics', group: 'platform', icon: 'tabler:brand-speedtest', output: 'canvas', summary: 'A GPU compute pipeline bootstrapped from F#. Needs a browser with WebGPU.' },
+  { id: 'canvas-draw', title: 'Canvas 2D', group: 'platform', icon: 'tabler:brush', output: 'canvas', summary: 'The whole of <code>Browser.Canvas</code> from F#: a gradient, transforms, a shadow, a clip, an even-odd fill, curves, dashes, text and a second canvas. The test reads its pixels.' },
   { id: 'canvas-mandelbrot', title: 'Mandelbrot', group: 'graphics', icon: 'tabler:math-function', output: 'canvas', summary: 'Escape-time calculation in F#; every calculation is a native WebAssembly GC call.' },
   { id: 'graphics-gallery', title: 'Scene gallery', group: 'graphics', icon: 'tabler:photo', output: 'canvas', summary: 'Thirteen scenes of the FSharp.Graphics library: shapes, strokes, gradients, shadows, transforms, layout, clipping, layers, text, animation, interaction, a dashboard and a stress test.' },
   { id: 'widget-editor', title: 'Widget editor', group: 'graphics', icon: 'tabler:layout-grid', output: 'canvas', summary: 'A visual editor for widget layouts, itself written in F# and drawn by the module: palette, design surface, inspector, generated code.' },
@@ -60,6 +63,7 @@ export const demos: Demo[] = [
   { id: 'charts', title: 'Charts', group: 'graphics', icon: 'tabler:chart-line', output: 'canvas', summary: 'A line of ten million samples, a stream, a density map of five million points and 200 000 candles: a frame costs the pixels, not the points.' },
   { id: 'accounting-grid', title: 'Accounting grid', group: 'graphics', icon: 'tabler:table', output: 'canvas', summary: 'A ledger of a million journal lines as a pivot table that folds to its totals, turns, and opens the lines behind a cell; the budget is written with formulas.' },
   { id: 'bench', title: 'Benchmark', group: 'measure', icon: 'tabler:chart-bar', output: 'html + worker', summary: 'Thirteen kernels in F# and in plain JavaScript, measured in your browser, with the method and the spread.' },
+  { id: 'webgpu-direct', title: 'WebGPU from F#', group: 'experimental', icon: 'tabler:flask', output: 'canvas', page: '/demos/webgpu', summary: 'WGSL pipelines, buffers, a texture read back as pixels, compute through text and through linear memory, all from <code>Browser.Gpu</code>. New: it works and has tests, the API will change.' },
 ];
 
 // ── Examples: code to read and run ─────────────────────────────────────────────────────────────────────────────────────

@@ -13,13 +13,15 @@ const metadata = {
     'Every demo runs live in your browser: F# compiled to WebAssembly GC, from a counter to a visual widget editor.',
 };
 
-const open = (d: (typeof demos)[number]) => ({ text: 'Open the demo', href: demoUrl(d), icon: 'tabler:player-play' });
+const open = (d: (typeof demos)[number]) =>
+  d.page ? { text: 'Read and run it', href: d.page, icon: 'tabler:flask' } : { text: 'Open the demo', href: demoUrl(d), icon: 'tabler:player-play' };
 
 const groups: Array<{ group: DemoGroup; tagline: string; title: string; subtitle: string; columns: 2 | 3 }> = [
   { group: 'apps', tagline: 'Applications', title: 'Interfaces written in F#', subtitle: 'The model, the update and the view are F#; the page is real HTML.', columns: 2 },
   { group: 'platform', tagline: 'The platform', title: 'Browser APIs from F#', subtitle: 'Typed bindings, no JavaScript application code.', columns: 2 },
   { group: 'graphics', tagline: 'Graphics', title: 'Drawn by the module', subtitle: 'These draw pixels onto a canvas, so they are visual demos, not accessible interfaces. A GUI layer that renders real, accessible HTML is on the roadmap.', columns: 3 },
   { group: 'measure', tagline: 'Measure', title: 'Run the benchmark', subtitle: 'The same thirteen kernels in F# and in JavaScript, in your browser.', columns: 2 },
+  { group: 'experimental', tagline: 'Experimental', title: 'New, tested, and not settled', subtitle: 'These work and have tests, and say what was and was not measured. Their API will change.', columns: 2 },
 ];
 ---
 
