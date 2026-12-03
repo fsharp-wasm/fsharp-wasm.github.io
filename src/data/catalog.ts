@@ -59,7 +59,7 @@ export const demos: Demo[] = [
   { id: 'canvas-mandelbrot', title: 'Mandelbrot', group: 'graphics', icon: 'tabler:math-function', output: 'canvas', summary: 'Escape-time calculation in F#; every calculation is a native WebAssembly GC call.' },
   { id: 'graphics-gallery', title: 'Scene gallery', group: 'graphics', icon: 'tabler:photo', output: 'canvas', summary: 'Thirteen scenes of the FSharp.Graphics library: shapes, strokes, gradients, shadows, transforms, layout, clipping, layers, text, animation, interaction, a dashboard and a stress test.' },
   { id: 'widget-editor', title: 'Widget editor', group: 'graphics', icon: 'tabler:layout-grid', output: 'canvas', summary: 'A visual editor for widget layouts, itself written in F# and drawn by the module: palette, design surface, inspector, generated code.' },
-  { id: 'scada', title: 'SCADA: three plants', group: 'graphics', icon: 'tabler:gauge', output: 'canvas', summary: 'A control room drawn from F#: an ore crushing circuit, a corrugated board line and a bottle washing and filling line, with animated process pictures, limits on every tag and ISA-18.2 alarms (raise, acknowledge, return, clear). The values are a model, not a plant.' },
+  { id: 'scada', title: 'SCADA: four plants', group: 'graphics', icon: 'tabler:gauge', output: 'canvas', summary: 'A control room drawn from F#: an ore crushing circuit, a corrugated board line, a bottle washing and filling line and a sand sorting plant, with animated process pictures, limits on every tag and ISA-18.2 alarms (raise, acknowledge, return, clear). The values are a model, not a plant.' },
   { id: 'wasmos', title: 'WasmOS', group: 'graphics', icon: 'tabler:app-window', output: 'html', summary: 'One F# program as Windows, macOS, Android or a Linux desktop: windows you drag, resize and minimise, a launcher, a menu and five apps.' },
   { id: 'charts', title: 'Charts', group: 'graphics', icon: 'tabler:chart-line', output: 'canvas', summary: 'A line of ten million samples, a stream, a density map of five million points and 200 000 candles: a frame costs the pixels, not the points.' },
   { id: 'accounting-grid', title: 'Accounting grid', group: 'graphics', icon: 'tabler:table', output: 'canvas', summary: 'A ledger of a million journal lines as a pivot table that folds to its totals, turns, and opens the lines behind a cell; the budget is written with formulas.' },
@@ -334,12 +334,12 @@ export const featuredDemos = [
     source: 'https://github.com/fsharp-wasm/fsharp-wasm-embedded',
   },
   {
-    title: 'SCADA: three plants',
+    title: 'SCADA: four plants',
     badge: 'Animated, with alarms',
     summary:
-      'An ore crushing circuit, a corrugated board line and a bottle washing and filling line, drawn from F#: belts that run with their speed, a crusher that shakes harder as it draws current, and tags with limits whose alarms follow ISA-18.2. Press <b>Provoke a fault</b>.',
+      'An ore crushing circuit, a corrugated board line, a bottle washing and filling line and a sand sorting plant, drawn from F#: belts that run with their speed, a crusher or a screen that shakes harder as it draws current, and tags with limits whose alarms follow ISA-18.2. Press <b>Provoke a fault</b>.',
     image: '/img/demos/scada.jpg',
-    alt: 'The SCADA demo with the bottling line in a fault: three alarms in amber and red next to the picture of the washer, the filler and the capper',
+    alt: 'The SCADA demo with the sand sorting plant in a fault: four alarms in red next to the picture of the screen, the belts, the stockpiles and the settling pond',
     href: `${pages}/demos/scada/`,
   },
   {
