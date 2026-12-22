@@ -1,0 +1,855 @@
+{
+ "generatedOn": "2026-12-22",
+ "apps": [
+  "accounting",
+  "saas",
+  "scada",
+  "workflow",
+  "newsletter",
+  "ide",
+  "backend",
+  "lumen"
+ ],
+ "libraries": [
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Actors",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "●",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Core",
+   "marks": {
+    "accounting": "○",
+    "saas": "○",
+    "scada": "●",
+    "workflow": "○",
+    "newsletter": "○",
+    "ide": "○",
+    "backend": "●",
+    "lumen": "○"
+   },
+   "apps": 8
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Data",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "●",
+    "ide": "●",
+    "backend": "●",
+    "lumen": "·"
+   },
+   "apps": 7
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Design",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Edit",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "●",
+    "newsletter": "●",
+    "ide": "●",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 3
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Formula",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Frame",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "●"
+   },
+   "apps": 3
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Graph",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Icons",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "○",
+    "workflow": "●",
+    "newsletter": "●",
+    "ide": "●",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 6
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Live",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Persist",
+   "marks": {
+    "accounting": "○",
+    "saas": "·",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "○"
+   },
+   "apps": 4
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Sim",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "●"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Ui",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "●",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Canvas",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "●",
+    "backend": "●",
+    "lumen": "●"
+   },
+   "apps": 7
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Charts",
+   "marks": {
+    "accounting": "·",
+    "saas": "○",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 3
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Charts.Live",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Core",
+   "marks": {
+    "accounting": "○",
+    "saas": "○",
+    "scada": "○",
+    "workflow": "○",
+    "newsletter": "·",
+    "ide": "○",
+    "backend": "○",
+    "lumen": "○"
+   },
+   "apps": 7
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Diagrams",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Host",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Host.Skia",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Icons",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "●",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 5
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Interact",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "●",
+    "newsletter": "●",
+    "ide": "●",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 3
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Plot",
+   "marks": {
+    "accounting": "·",
+    "saas": "○",
+    "scada": "●",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Plot.Live",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Primitives",
+   "marks": {
+    "accounting": "○",
+    "saas": "○",
+    "scada": "○",
+    "workflow": "○",
+    "newsletter": "·",
+    "ide": "○",
+    "backend": "○",
+    "lumen": "○"
+   },
+   "apps": 7
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Render",
+   "marks": {
+    "accounting": "○",
+    "saas": "○",
+    "scada": "·",
+    "workflow": "○",
+    "newsletter": "·",
+    "ide": "○",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 4
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Scene",
+   "marks": {
+    "accounting": "○",
+    "saas": "○",
+    "scada": "○",
+    "workflow": "○",
+    "newsletter": "·",
+    "ide": "○",
+    "backend": "○",
+    "lumen": "○"
+   },
+   "apps": 7
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.SceneDsl",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "○",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "●",
+    "backend": "○",
+    "lumen": "●"
+   },
+   "apps": 7
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Tea",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "·",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "●",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 4
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Widgets",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "●",
+    "backend": "●",
+    "lumen": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Math",
+   "marks": {
+    "accounting": "○",
+    "saas": "○",
+    "scada": "○",
+    "workflow": "○",
+    "newsletter": "○",
+    "ide": "○",
+    "backend": "○",
+    "lumen": "○"
+   },
+   "apps": 8
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "●"
+   },
+   "apps": 5
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Charts",
+   "marks": {
+    "accounting": "·",
+    "saas": "●",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "runtime",
+   "name": "FSharpWasmRuntime",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "●",
+    "workflow": "●",
+    "newsletter": "●",
+    "ide": "●",
+    "backend": "●",
+    "lumen": "●"
+   },
+   "apps": 6
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow.Editor",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "saas",
+   "name": "Saas",
+   "marks": {
+    "accounting": "·",
+    "saas": "▪",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Auth",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Components",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Contract",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Ghost",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Host",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Observability",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Protocol",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Reactive",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Sdk",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Server",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Server.Host",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "▪",
+    "lumen": "·"
+   },
+   "apps": 0
+  }
+ ],
+ "idle": [
+  "FSharp.Wasm.Design",
+  "FSharp.Graphics.Charts.Live",
+  "FSharp.Graphics.Host",
+  "FSharp.Graphics.Host.Skia",
+  "FSharp.Graphics.Plot.Live",
+  "Workflow",
+  "Workflow.Editor",
+  "Saas",
+  "FSharp.Wasm.Auth",
+  "FSharp.Wasm.Components",
+  "FSharp.Wasm.Contract",
+  "FSharp.Wasm.Ghost",
+  "FSharp.Wasm.Host",
+  "FSharp.Wasm.Observability",
+  "FSharp.Wasm.Protocol",
+  "FSharp.Wasm.Reactive",
+  "FSharp.Wasm.Sdk",
+  "FSharp.Wasm.Server",
+  "FSharp.Wasm.Server.Host"
+ ],
+ "perApp": [
+  {
+   "app": "accounting",
+   "direct": 11,
+   "through": 7,
+   "own": [
+    "Accounting",
+    "Accounting.Browser",
+    "Accounting.Workbench.Browser"
+   ]
+  },
+  {
+   "app": "saas",
+   "direct": 9,
+   "through": 8,
+   "own": [
+    "Saas",
+    "Saas.Browser"
+   ]
+  },
+  {
+   "app": "scada",
+   "direct": 10,
+   "through": 6,
+   "own": [
+    "Mining",
+    "Plc",
+    "Scada",
+    "FSharp.Wasm.Plc",
+    "FSharp.Wasm.Scada.ControlRoom",
+    "FSharp.Wasm.Scada.Hmi",
+    "FSharp.Wasm.Scada.Mimic",
+    "FSharp.Wasm.Scada.Mining",
+    "FSharp.Wasm.Scada.Mining.Hmi",
+    "FSharp.Wasm.Telemetry"
+   ]
+  },
+  {
+   "app": "workflow",
+   "direct": 13,
+   "through": 6,
+   "own": [
+    "Workflow",
+    "Workflow.Browser",
+    "Workflow.Editor"
+   ]
+  },
+  {
+   "app": "newsletter",
+   "direct": 6,
+   "through": 2,
+   "own": [
+    "Newsletter.Core",
+    "Newsletter.Designer",
+    "Fidelity"
+   ]
+  },
+  {
+   "app": "ide",
+   "direct": 10,
+   "through": 6,
+   "own": [
+    "FSharp.Wasm.Ide.WidgetEditor",
+    "FSharp.Wasm.Ide.WidgetEditor.Browser"
+   ]
+  },
+  {
+   "app": "backend",
+   "direct": 5,
+   "through": 5,
+   "own": [
+    "GhostTodo",
+    "GhostTodoCanvas",
+    "GhostTodoCore",
+    "FSharp.Wasm.Auth",
+    "FSharp.Wasm.Components",
+    "FSharp.Wasm.Contract",
+    "FSharp.Wasm.Dev",
+    "FSharp.Wasm.Ghost",
+    "FSharp.Wasm.Host",
+    "FSharp.Wasm.Observability",
+    "FSharp.Wasm.Protocol",
+    "FSharp.Wasm.Reactive",
+    "FSharp.Wasm.Sdk",
+    "FSharp.Wasm.Server",
+    "FSharp.Wasm.Server.Host"
+   ]
+  },
+  {
+   "app": "lumen",
+   "direct": 6,
+   "through": 6,
+   "own": [
+    "Lumen",
+    "Lumen.App",
+    "Lumen.Browser"
+   ]
+  }
+ ]
+}
