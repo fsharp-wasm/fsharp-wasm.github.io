@@ -32,7 +32,7 @@ export const sourceUrl = (repo: Repo, path: string) => `${org}/${repo}/tree/main
 
 // ── Demos: live in the browser ─────────────────────────────────────────────────────────────────────────────────────────
 
-export type DemoGroup = 'apps' | 'platform' | 'graphics' | 'measure' | 'experimental';
+export type DemoGroup = 'apps' | 'platform' | 'graphics' | 'measure' | 'experimental' | 'earlier';
 export interface Demo {
   id: string;
   title: string;
@@ -63,9 +63,9 @@ export const demos: Demo[] = [
   { id: 'canvas-mandelbrot', title: 'Mandelbrot', group: 'graphics', icon: 'tabler:math-function', output: 'canvas', summary: 'Escape-time calculation in F#; every calculation is a native WebAssembly GC call.' },
   { id: 'graphics-gallery', title: 'Scene gallery', group: 'graphics', icon: 'tabler:photo', output: 'canvas', summary: 'Thirteen scenes of the FSharp.Graphics library: shapes, strokes, gradients, shadows, transforms, layout, clipping, layers, text, animation, interaction, a dashboard and a stress test.' },
   { id: 'widget-editor', title: 'Widget editor', group: 'graphics', icon: 'tabler:layout-grid', output: 'canvas', summary: 'A design tool for widget layouts, itself written in F# and drawn by the module onto one canvas. Every command is one entry of one list and is reachable by the pointer, by keys, from the toolbar, from the context menu and from a command palette (Ctrl+K): rulers, guides, a grid, zoom, align and distribute, layers, undo, templates, and the F# it exports.' },
-  { id: 'scada', title: 'SCADA: four plants', group: 'graphics', icon: 'tabler:gauge', output: 'canvas', summary: 'A control room drawn from F#: an ore crushing circuit, a corrugated board line, a bottle washing and filling line and a sand sorting plant, with animated process pictures, limits on every tag and ISA-18.2 alarms (raise, acknowledge, return, clear). The values are a model, not a plant.', source: { repo: 'fsharp-wasm-scada', path: 'demos/Scada' } },
+  { id: 'scada', title: 'SCADA: four plants', group: 'earlier', icon: 'tabler:gauge', output: 'canvas', summary: 'A control room drawn from F#: an ore crushing circuit, a corrugated board line, a bottle washing and filling line and a sand sorting plant, with animated process pictures, limits on every tag and ISA-18.2 alarms (raise, acknowledge, return, clear). The values are a model, not a plant.', source: { repo: 'fsharp-wasm-scada', path: 'demos/Scada' } },
   { id: 'mining', title: 'Mining control room', group: 'graphics', icon: 'tabler:building-factory-2', output: 'canvas', summary: 'The control room of a copper concentrator: an overview of the whole plant, one page for each area (crushing, milling, flotation, thickening, utilities) with its process picture and the faceplate of the drive you pick, the ISA-18.2 alarm summary, trends and a simulator. The plant is a model, not a plant.', source: { repo: 'fsharp-wasm-scada', path: 'demos/Mining' } },
-  { id: 'plc', title: 'PLC: Structured Text', group: 'graphics', icon: 'tabler:cpu', output: 'canvas', summary: 'A soft PLC for IEC 61131-3 Structured Text, the language of CODESYS, compiled to WebAssembly GC with the page: an editor, scan cycles, TON, TOF, SR, CTU and PID, a process image, write and force, online change that keeps the state, and a supervisor that restarts a task that faults. It drives a sand sorting plant. The values are a model, not a plant.', source: { repo: 'fsharp-wasm-scada', path: 'demos/Plc' } },
+  { id: 'plc', title: 'PLC: Structured Text', group: 'earlier', icon: 'tabler:cpu', output: 'canvas', summary: 'A soft PLC for IEC 61131-3 Structured Text, the language of CODESYS, compiled to WebAssembly GC with the page: an editor, scan cycles, TON, TOF, SR, CTU and PID, a process image, write and force, online change that keeps the state, and a supervisor that restarts a task that faults. It drives a sand sorting plant. The values are a model, not a plant.', source: { repo: 'fsharp-wasm-scada', path: 'demos/Plc' } },
   { id: 'wasmos', title: 'WasmOS', group: 'graphics', icon: 'tabler:app-window', output: 'html', summary: 'One F# program as Windows, macOS, Android or a Linux desktop: windows you drag, resize and minimise, a launcher, a menu and five apps.' },
   { id: 'plot', title: 'Plot', group: 'graphics', icon: 'tabler:chart-donut', output: 'canvas', summary: 'The charts of a report or a dashboard (bars, lines, areas, scatter, pie, donut, radar, gauge, funnel, treemap, waterfall) described by one value and drawn by the scene graph. The numbers are columns of one document: new data or an undo makes the chart slide to it.', source: { repo: 'fsharp-wasm-graphics', path: 'demo/FSharp.Graphics.Browser.Plot' } },
   { id: 'charts', title: 'Charts', group: 'graphics', icon: 'tabler:chart-line', output: 'canvas', summary: 'A line of ten million samples, a stream, a density map of five million points and 200 000 candles: a frame costs the pixels, not the points.' },
@@ -328,7 +328,7 @@ export const totals = {
   kernels: kernels.length,
 };
 
-/** The big demos shown with a picture on the landing page and on /demos: WasmOS leads. */
+/** The big demos shown with a picture on the landing page and on /demos: WasmOS leads.  The first SCADA demos (four plants, the PLC) are in the list of earlier demos, below: the Mining control room is the SCADA demo to start with. */
 export const featuredDemos = [
   {
     title: 'WasmOS: one F# program, four systems',
@@ -339,26 +339,6 @@ export const featuredDemos = [
     alt: 'WasmOS on four systems at once: Windows, macOS, Android and a Linux desktop',
     href: `${pages}/demos/wasmos/`,
     source: 'https://github.com/fsharp-wasm/fsharp-wasm-embedded',
-  },
-  {
-    title: 'SCADA: four plants',
-    badge: 'Animated, with alarms',
-    summary:
-      'An ore crushing circuit, a corrugated board line, a bottle washing and filling line and a sand sorting plant, drawn from F#: belts that run with their speed, a crusher or a screen that shakes harder as it draws current, and tags with limits whose alarms follow ISA-18.2. Press <b>Provoke a fault</b>.',
-    image: '/img/demos/scada.jpg',
-    alt: 'The SCADA demo with the sand sorting plant in a fault: four alarms in red next to the picture of the screen, the belts, the stockpiles and the settling pond',
-    href: `${pages}/demos/scada/`,
-    source: sourceUrl('fsharp-wasm-scada', 'demos/Scada'),
-  },
-  {
-    title: 'PLC: Structured Text',
-    badge: 'Programmable, like CODESYS',
-    summary:
-      'A soft PLC for IEC 61131-3 Structured Text, compiled to WebAssembly GC with the page: edit the program, watch and force the process image, and apply an <b>online change</b> that keeps the state of the timers and counters. TON, TOF, SR, CTU and PID are there, and a supervisor restarts a task that faults. It drives the sand sorting plant. The values are a model, not a plant.',
-    image: '/img/demos/plc.jpg',
-    alt: 'The PLC demo: the sand sorting plant with its lamps, the hopper, the belt, the screen, the pond and the three stockpiles, driven by a Structured Text program',
-    href: `${pages}/demos/plc/`,
-    source: sourceUrl('fsharp-wasm-scada', 'demos/Plc'),
   },
   {
     title: 'Mining control room',
