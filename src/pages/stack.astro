@@ -1,0 +1,148 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { Icon } from 'astro-icon/components';
+import { pillars, steps, measures, checkedOn } from '~/data/stack';
+import map from '~/data/stack-map.json';
+
+const metadata = {
+  title: 'The stack: one basis',
+  description:
+    'Data, projects, columns, events, loops and orchestration on one basis, written in F# and compiled to WebAssembly GC: what is built, what is not, and what every application builds on.',
+};
+
+const label = { built: 'Built', partly: 'Partly built', open: 'Not built yet' } as const;
+const tone = {
+  built: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100',
+  partly: 'bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100',
+  open: 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100',
+} as const;
+
+// the libraries every application stands on: the core layer, with who builds on each (● directly, ○ through another library, ▪ its own)
+const core = map.libraries.filter((l) => l.layer === 'core');
+const meaning = { '●': 'builds on it directly', '○': 'reaches it through another library', '▪': 'its own', '·': 'does not' } as const;
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="The stack"
+    title="One basis under data, projects, columns, events, loops and orchestration"
+    subtitle={`An application of this platform does not bring its own model, its own history or its own event log: it builds on the same few libraries, and a library that no application builds on is on its way to its first one or is removed. This page says how far that is built (checked ${checkedOn}), and what is not.`}
+    callToAction={{ variant: 'primary', text: 'The plan, in the core', href: 'https://github.com/fsharp-wasm/fsharp-wasm-core/blob/main/docs/data-layer.md', icon: 'tabler:brand-github' }}
+    callToAction2={{ variant: 'secondary', text: 'Live demos', href: '/demos', icon: 'tabler:player-play' }}
+  />
+
+  <WidgetWrapper id="pillars">
+    <Headline tagline="Six things" title="What every application needs, and where it comes from" subtitle="Each is a library of the core that the applications share. The chip says how far it is built; the last line of each card says what is not." />
+    <div class="max-w-6xl mx-auto grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        pillars.map((p) => (
+          <article class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-6 shadow flex flex-col">
+            <div class="flex items-center gap-3 mb-3">
+              <Icon name={p.icon} class="w-8 h-8 text-primary" />
+              <h3 class="text-xl font-bold text-heading">{p.title}</h3>
+            </div>
+            <p class="mb-3"><span class={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${tone[p.state]}`}>{label[p.state]}</span></p>
+            <p class="text-sm text-muted mb-3"><span class="sr-only">Made of: </span><code>{p.libs}</code></p>
+            <p class="mb-3">{p.built}</p>
+            <p class="mt-auto text-muted"><strong class="text-heading">Not yet: </strong>{p.open}</p>
+          </article>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <WidgetWrapper id="steps">
+    <Headline tagline="The order" title="Where the plan stands" subtitle="The steps of the data layer, in the order they are built; each ships with the applications that use it, and is run under .NET and as WebAssembly GC." />
+    <div class="relative w-full max-w-4xl mx-auto overflow-x-auto">
+      <table class="w-full text-left text-sm border-collapse">
+        <caption class="sr-only">The steps of the data layer, whether each is built, and a note</caption>
+        <thead>
+          <tr class="border-b border-slate-300 dark:border-slate-600">
+            <th scope="col" class="py-2 pr-4">Step</th>
+            <th scope="col" class="py-2 pr-4">State</th>
+            <th scope="col" class="py-2">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            steps.map((s) => (
+              <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
+                <th scope="row" class="py-2 pr-4 font-semibold">{s.step}</th>
+                <td class="py-2 pr-4 whitespace-nowrap"><span class={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tone[s.state]}`}>{label[s.state]}</span></td>
+                <td class="py-2 text-muted">{s.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </WidgetWrapper>
+
+  <WidgetWrapper id="measured">
+    <Headline tagline="Measured" title="Figures, with the day and the way they were taken" subtitle="Nothing on this page is a claim without one of these or a test behind it." />
+    <div class="max-w-5xl mx-auto grid gap-6 md:grid-cols-3">
+      {
+        measures.map((m) => (
+          <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-6 shadow">
+            <p class="text-2xl font-bold text-heading mb-2">{m.figure}</p>
+            <p class="mb-2">{m.what}</p>
+            <p class="text-sm text-muted">{m.how}</p>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <WidgetWrapper id="map">
+    <Headline
+      tagline="Who builds on what"
+      title="The core, and the applications that stand on it"
+      subtitle={`Read from the project files of the repositories on ${map.generatedOn}, not from memory. ${map.idle.length} of the ${map.libraries.length} libraries have no application yet.`}
+    />
+    <div class="relative w-full max-w-6xl mx-auto overflow-x-auto">
+      <table class="w-full text-left text-sm border-collapse">
+        <caption class="sr-only">The libraries of the core, and for each application whether it builds on the library directly, through another library, or not</caption>
+        <thead>
+          <tr class="border-b border-slate-300 dark:border-slate-600">
+            <th scope="col" class="py-2 pr-4">Library</th>
+            {map.apps.map((a) => <th scope="col" class="py-2 px-2 text-center">{a}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            core.map((l) => (
+              <tr class="border-b border-slate-200 dark:border-slate-700">
+                <th scope="row" class="py-2 pr-4 font-mono text-xs font-semibold">{l.name}</th>
+                {map.apps.map((a) => {
+                  const m = l.marks[a as keyof typeof l.marks] as keyof typeof meaning;
+                  return (
+                    <td class="py-2 px-2 text-center" title={`${a} ${meaning[m]}`}>
+                      <span aria-hidden="true">{m}</span>
+                      <span class="sr-only">{`${a}: ${meaning[m]}`}</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="mt-4 text-sm text-muted"><span aria-hidden="true">●</span> builds on it directly · <span aria-hidden="true">○</span> reaches it through another library · <span aria-hidden="true">▪</span> its own · <span aria-hidden="true">·</span> does not</p>
+      <details class="mt-4">
+        <summary class="cursor-pointer font-semibold">The {map.idle.length} libraries that no application builds on yet</summary>
+        <p class="mt-2 text-muted">{map.idle.join(', ')}</p>
+      </details>
+    </div>
+  </WidgetWrapper>
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'See it run', href: '/demos', icon: 'tabler:player-play' },
+      { text: 'The core on GitHub', href: 'https://github.com/fsharp-wasm/fsharp-wasm-core', target: '_blank', icon: 'tabler:brand-github' },
+    ]}
+  />
+</Layout>
