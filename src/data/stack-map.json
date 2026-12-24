@@ -1,5 +1,5 @@
 {
- "generatedOn": "2026-12-22",
+ "generatedOn": "2026-12-24",
  "apps": [
   "accounting",
   "saas",
@@ -8,7 +8,8 @@
   "newsletter",
   "ide",
   "backend",
-  "lumen"
+  "lumen",
+  "ecommerce"
  ],
  "libraries": [
   {
@@ -22,7 +23,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -37,9 +39,10 @@
     "newsletter": "○",
     "ide": "○",
     "backend": "●",
-    "lumen": "○"
+    "lumen": "○",
+    "ecommerce": "○"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "core",
@@ -52,9 +55,10 @@
     "newsletter": "●",
     "ide": "●",
     "backend": "●",
-    "lumen": "·"
+    "lumen": "○",
+    "ecommerce": "●"
    },
-   "apps": 7
+   "apps": 9
   },
   {
    "layer": "core",
@@ -67,7 +71,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -75,16 +80,17 @@
    "layer": "core",
    "name": "FSharp.Wasm.Edit",
    "marks": {
-    "accounting": "·",
-    "saas": "·",
-    "scada": "·",
+    "accounting": "●",
+    "saas": "●",
+    "scada": "○",
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "○",
+    "ecommerce": "●"
    },
-   "apps": 3
+   "apps": 8
   },
   {
    "layer": "core",
@@ -97,7 +103,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -112,9 +119,10 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "●"
+    "lumen": "●",
+    "ecommerce": "●"
    },
-   "apps": 3
+   "apps": 4
   },
   {
    "layer": "core",
@@ -127,7 +135,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -142,9 +151,10 @@
     "newsletter": "●",
     "ide": "●",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "●"
    },
-   "apps": 6
+   "apps": 7
   },
   {
    "layer": "core",
@@ -157,7 +167,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -172,7 +183,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "○"
+    "lumen": "○",
+    "ecommerce": "·"
    },
    "apps": 4
   },
@@ -187,9 +199,42 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "●"
+    "lumen": "●",
+    "ecommerce": "·"
    },
    "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Store",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Store.Files",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
   },
   {
    "layer": "core",
@@ -202,7 +247,8 @@
     "newsletter": "●",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -217,9 +263,10 @@
     "newsletter": "·",
     "ide": "●",
     "backend": "●",
-    "lumen": "●"
+    "lumen": "●",
+    "ecommerce": "●"
    },
-   "apps": 7
+   "apps": 8
   },
   {
    "layer": "graphics",
@@ -232,7 +279,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 3
   },
@@ -247,7 +295,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -262,9 +311,10 @@
     "newsletter": "·",
     "ide": "○",
     "backend": "○",
-    "lumen": "○"
+    "lumen": "○",
+    "ecommerce": "○"
    },
-   "apps": 7
+   "apps": 8
   },
   {
    "layer": "graphics",
@@ -277,7 +327,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -292,7 +343,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -307,7 +359,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -322,9 +375,10 @@
     "newsletter": "·",
     "ide": "●",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "●"
    },
-   "apps": 5
+   "apps": 6
   },
   {
    "layer": "graphics",
@@ -337,7 +391,8 @@
     "newsletter": "●",
     "ide": "●",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 3
   },
@@ -352,7 +407,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 2
   },
@@ -367,7 +423,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -382,9 +439,10 @@
     "newsletter": "·",
     "ide": "○",
     "backend": "○",
-    "lumen": "○"
+    "lumen": "○",
+    "ecommerce": "○"
    },
-   "apps": 7
+   "apps": 8
   },
   {
    "layer": "graphics",
@@ -397,9 +455,10 @@
     "newsletter": "·",
     "ide": "○",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "○"
    },
-   "apps": 4
+   "apps": 5
   },
   {
    "layer": "graphics",
@@ -412,9 +471,10 @@
     "newsletter": "·",
     "ide": "○",
     "backend": "○",
-    "lumen": "○"
+    "lumen": "○",
+    "ecommerce": "○"
    },
-   "apps": 7
+   "apps": 8
   },
   {
    "layer": "graphics",
@@ -427,9 +487,10 @@
     "newsletter": "·",
     "ide": "●",
     "backend": "○",
-    "lumen": "●"
+    "lumen": "●",
+    "ecommerce": "●"
    },
-   "apps": 7
+   "apps": 8
   },
   {
    "layer": "graphics",
@@ -442,9 +503,10 @@
     "newsletter": "·",
     "ide": "●",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "●"
    },
-   "apps": 4
+   "apps": 5
   },
   {
    "layer": "graphics",
@@ -455,11 +517,12 @@
     "scada": "·",
     "workflow": "·",
     "newsletter": "·",
-    "ide": "●",
+    "ide": "·",
     "backend": "●",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
-   "apps": 2
+   "apps": 1
   },
   {
    "layer": "graphics",
@@ -472,9 +535,10 @@
     "newsletter": "○",
     "ide": "○",
     "backend": "○",
-    "lumen": "○"
+    "lumen": "○",
+    "ecommerce": "○"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "gui",
@@ -485,11 +549,12 @@
     "scada": "●",
     "workflow": "●",
     "newsletter": "·",
-    "ide": "·",
+    "ide": "●",
     "backend": "·",
-    "lumen": "●"
+    "lumen": "●",
+    "ecommerce": "●"
    },
-   "apps": 5
+   "apps": 7
   },
   {
    "layer": "gui",
@@ -502,7 +567,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 1
   },
@@ -510,16 +576,33 @@
    "layer": "runtime",
    "name": "FSharpWasmRuntime",
    "marks": {
-    "accounting": "·",
-    "saas": "·",
+    "accounting": "●",
+    "saas": "●",
     "scada": "●",
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
     "backend": "●",
-    "lumen": "●"
+    "lumen": "●",
+    "ecommerce": "●"
    },
-   "apps": 6
+   "apps": 9
+  },
+  {
+   "layer": "runtime",
+   "name": "FSharpWasmRuntime.Store",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 2
   },
   {
    "layer": "workflow",
@@ -532,7 +615,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -547,7 +631,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -562,7 +647,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "·",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -577,7 +663,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -592,7 +679,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -607,7 +695,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -622,7 +711,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -637,7 +727,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -652,7 +743,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -667,7 +759,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -682,7 +775,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -697,7 +791,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -712,7 +807,8 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   },
@@ -727,13 +823,15 @@
     "newsletter": "·",
     "ide": "·",
     "backend": "▪",
-    "lumen": "·"
+    "lumen": "·",
+    "ecommerce": "·"
    },
    "apps": 0
   }
  ],
  "idle": [
   "FSharp.Wasm.Design",
+  "FSharp.Wasm.Store.Files",
   "FSharp.Graphics.Charts.Live",
   "FSharp.Graphics.Host",
   "FSharp.Graphics.Host.Skia",
@@ -756,7 +854,7 @@
  "perApp": [
   {
    "app": "accounting",
-   "direct": 11,
+   "direct": 15,
    "through": 7,
    "own": [
     "Accounting",
@@ -766,7 +864,7 @@
   },
   {
    "app": "saas",
-   "direct": 9,
+   "direct": 13,
    "through": 8,
    "own": [
     "Saas",
@@ -776,7 +874,7 @@
   {
    "app": "scada",
    "direct": 10,
-   "through": 6,
+   "through": 7,
    "own": [
     "Mining",
     "Plc",
@@ -844,11 +942,21 @@
   {
    "app": "lumen",
    "direct": 6,
-   "through": 6,
+   "through": 8,
    "own": [
     "Lumen",
     "Lumen.App",
     "Lumen.Browser"
+   ]
+  },
+  {
+   "app": "ecommerce",
+   "direct": 10,
+   "through": 6,
+   "own": [
+    "Commerce.Domain",
+    "Storefront",
+    "Storefront.Browser"
    ]
   }
  ]
