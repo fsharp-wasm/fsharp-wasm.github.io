@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://fsharp-wasm.github.io/sitemap-index.xml
