@@ -1,0 +1,25 @@
+---
+// Structured data of the site (schema.org): who publishes it and what it is, once per page, read from the site's configuration, so that a search engine and a model that reads the page know what the project is.
+import { SITE } from 'astrowind:config';
+
+const origin = (SITE.site ?? '').replace(/\/$/, '');
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'fsharp-wasm', url: origin || undefined, sameAs: ['https://github.com/fsharp-wasm'] },
+    { '@type': 'WebSite', '@id': `${origin}/#website`, name: SITE.name, url: origin || undefined, description: 'F# compiled to WebAssembly GC, and the libraries, the runtime and the applications built on it.', publisher: { '@id': `${origin}/#organization` }, inLanguage: 'en' },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${origin}/#compiler`,
+      name: 'fsharp-wasm',
+      codeRepository: 'https://github.com/fsharp-wasm/fsharp-wasm',
+      programmingLanguage: 'F#',
+      runtimePlatform: 'WebAssembly GC',
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      publisher: { '@id': `${origin}/#organization` },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} is:inline />

@@ -8,7 +8,6 @@ tags:
 ---
 
 # Getting started
-
 From nothing to an F# program running as WebAssembly GC, then to a program that uses a library from NuGet.
 
 **What was verified, and when (2026-11-27):** steps 1, 2 and 4 were run in an empty `HOME` with an empty NuGet packages folder, against nuget.org: `FSharp.Wasm.Cli` and `FSharp.Wasm.Templates`
@@ -99,7 +98,8 @@ let total () : int =
 ```
 
 `fsharp-wasm . --outDir out` restores the package, takes its sources (they are in the package under `fable/`, next to the dll that .NET uses) into `out/fable_modules/` and compiles them with your code; `total ()` is 19.
-The libraries of the platform are packages in this way: `FSharp.Wasm.Core`, `Data`, `Ui`, `Edit`, `Frame`, `Graph`, `Live`, `FSharp.Graphics.*` (charts, diagrams, widgets) and `GlyphAura`.
+The libraries of the platform are packages in this way: `FSharp.Wasm.Core`, `Data`, `Ui`, `Edit`, `Frame`, `Graph`, `Live`, `FSharp.Graphics.*` (charts, diagrams, widgets) and `GlyphAura`. (State 2026-12-25: the
+versions on nuget.org are those of 2026-11; the libraries added since, the GUI layer, the stores and Wasmecto are packable and wait for a release, see [packages.md](/docs/packages).)
 
 ## 5. In the browser, with a canvas
 
@@ -107,6 +107,24 @@ The runtime is an npm package (`@fsharp-wasm/runtime`: the Elmish loop, the `Bro
 [charts](https://fsharp-wasm.github.io/fsharp-wasm-runtime/demos/charts/) (400 000 points, a live histogram on the data graph, contours, a diagram of the graph itself),
 [widget editor](https://fsharp-wasm.github.io/fsharp-wasm-runtime/demos/widget-editor/), [accounting grid](https://fsharp-wasm.github.io/fsharp-wasm-runtime/demos/accounting-grid/)
 (a million lines), [WasmOS](https://fsharp-wasm.github.io/fsharp-wasm-runtime/demos/wasmos/); each is a few hundred kilobytes of WebAssembly.
+
+## 6. An application of the platform
+
+The applications (the widget editor, the newsletter designer, the accounting grid, the SaaS demo, workflow, SCADA, the shop) are repositories of their own. **State 2026-12-25:** the platform's libraries are on nuget.org
+at 0.2.1-preview, the glue is `@fsharp-wasm/runtime` on npm, the compiler is the .NET tool `FSharp.Wasm.Cli`; eight applications are on them (the SaaS demo, the shop, workflow, medical, Lumen, SCADA, the widget editor and the newsletter designer),
+the layers (core, graphics, GUI) and the backend are on them too (2026-12-26); what is left is listed in [packages.md](packages.md).
+
+```bash
+# an application on packages (SaaS demo): no submodules, no environment variables
+git clone https://github.com/fsharp-wasm/fsharp-wasm-saas.git && cd fsharp-wasm-saas
+dotnet run --project tests/Saas.Tests -c Release   # the suites under .NET
+bash build/build.sh                                # dotnet tool restore, then dist/SaasApp.wasm (wasm-tools on the PATH)
+npm install && bash build/serve.sh                 # the glue from npm; http://127.0.0.1:8080/web/
+```
+
+Measured on the SaaS demo (2026-12-25, empty home and empty NuGet folder, SDK 10): the module builds in 42 s, 77 suites pass under .NET, 47 + 19 end-to-end checks pass in Chromium. A contributor who changes a layer and an
+application at once builds against the latest state of the layers instead of their release: `eval "$(bash ../fsharp-wasm-core/tools/fw/latest.sh --export)"` packs the layers that are checked out beside into a local
+feed and makes the build use it (AGENTS.md section 16; `--fetch` clones the ones that are not there). CI does the same on `develop` as a second leg, `latest`, next to the `pinned` one that `main` is decided by.
 
 ## When something does not work
 

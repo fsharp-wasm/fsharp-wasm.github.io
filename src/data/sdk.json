@@ -1,0 +1,1322 @@
+{
+ "generatedOn": "2026-12-29",
+ "groups": [
+  {
+   "name": "Language and host",
+   "about": "What a program compiled to WebAssembly GC stands on: the compiler, the base library and the glue to the browser"
+  },
+  {
+   "name": "Data layer",
+   "about": "Documents, tables, formulas and their history: one model under every application"
+  },
+  {
+   "name": "Storage, accounts and API",
+   "about": "Where documents are kept, who may see them and how they cross the wire"
+  },
+  {
+   "name": "Processes and simulation",
+   "about": "Processes with supervisors, and simulation that replays: orchestration without threads"
+  },
+  {
+   "name": "Look",
+   "about": "The look of the platform as data: tokens, icons, typed CSS and HTML"
+  },
+  {
+   "name": "Scene graph and rendering",
+   "about": "Geometry, the scene graph, picking, rendering and the hosts that draw it"
+  },
+  {
+   "name": "Charts and diagrams",
+   "about": "Charts, graphs, maps and diagrams on the scene graph"
+  },
+  {
+   "name": "Widgets and app shell",
+   "about": "The widgets of applications and the shell that hosts them"
+  },
+  {
+   "name": "Tests",
+   "about": "Tests that run under .NET and as WebAssembly GC"
+  },
+  {
+   "name": "Domain libraries",
+   "about": "What one field needs: parts that are shared by the applications of that field"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "FSharp.Wasm.Cli",
+   "layer": "compiler",
+   "repo": "fsharp-wasm",
+   "path": "tools/FSharp.Wasm.Cli/FSharp.Wasm.Cli.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "WasmGC compiler driver for fsharp-wasm — wraps Fable + WasmGc backend.",
+   "files": 6,
+   "lines": 2142,
+   "apps": null,
+   "uses": [
+    "Fable.Compiler",
+    "Fable.Transforms",
+    "WasmGc"
+   ]
+  },
+  {
+   "name": "WasmGc",
+   "layer": "compiler",
+   "repo": "fsharp-wasm",
+   "path": "src/WasmGc.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "WasmGC backend for the Fable F# compiler.",
+   "files": 82,
+   "lines": 28722,
+   "apps": null,
+   "uses": [
+    "Fable.AST",
+    "Fable.Compiler",
+    "Fable.Transforms",
+    "WasmGc.Bcl",
+    "WasmGc.Builder",
+    "WasmGc.Core",
+    "WasmGc.Emit",
+    "WasmGc.Ir",
+    "WasmGc.Patterns",
+    "WasmGc.Quotations"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Core",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Core/FSharp.Wasm.Core.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "F# base library (System.* surface, Option, Result, collections, math helpers, host-interop attributes) for programs compiled by fsharp-wasm to WebAssembly GC.",
+   "files": 19,
+   "lines": 2726,
+   "apps": 12,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Interop",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Interop/FSharp.Wasm.Interop.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "The host-interop attributes of programs compiled by fsharp-wasm to WebAssembly GC: Import, Export and nativeOnly (module Fable.Core, the name the front end looks for).",
+   "files": 0,
+   "lines": 0,
+   "apps": null,
+   "uses": []
+  },
+  {
+   "name": "FSharpWasmRuntime",
+   "layer": "runtime",
+   "repo": "fsharp-wasm-runtime",
+   "path": "src/FSharpWasmRuntime.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "F# browser runtime for WebAssembly GC: typed DOM, Canvas, Fetch, storage, the Elmish loop and the Browser.Html DSL. Needs the fsharp-wasm compiler.",
+   "files": 32,
+   "lines": 2181,
+   "apps": 12,
+   "uses": []
+  },
+  {
+   "name": "FSharpWasmRuntime.Accounts",
+   "layer": "runtime",
+   "repo": "fsharp-wasm-runtime",
+   "path": "src/Accounts/FSharpWasmRuntime.Accounts.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "The browser ports of FSharp.Wasm.Accounts: Web Crypto and fetch. Needs the fsharp-wasm compiler.",
+   "files": 1,
+   "lines": 25,
+   "apps": 1,
+   "uses": [
+    "FSharpWasmRuntime"
+   ]
+  },
+  {
+   "name": "FSharpWasmRuntime.Store",
+   "layer": "runtime",
+   "repo": "fsharp-wasm-runtime",
+   "path": "src/Store/FSharpWasmRuntime.Store.fsproj",
+   "packed": true,
+   "group": "Language and host",
+   "does": "The browser stores of FSharp.Wasm.Store: localStorage, IndexedDB and HTTP (SurrealDB), chosen by the page's URL. Needs the fsharp-wasm compiler.",
+   "files": 1,
+   "lines": 71,
+   "apps": 6,
+   "uses": [
+    "FSharpWasmRuntime"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Data",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Data/FSharp.Wasm.Data.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "JSON, CSV, amounts, calendar days, base64 and XLSX workbooks: written out, with positions for the first problem. No dependencies; runs under .NET and as WebAssembly GC.",
+   "files": 12,
+   "lines": 1643,
+   "apps": 13,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Documents",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Documents/FSharp.Wasm.Documents.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Word (DOCX) and PDF documents as Markdown, with their comments and annotations on the passages they mean.",
+   "files": 10,
+   "lines": 2557,
+   "apps": 2,
+   "uses": [
+    "FSharp.Wasm.Data",
+    "FSharp.Wasm.Edit",
+    "FSharp.Wasm.Markdown",
+    "FSharp.Wasm.Review"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Edit",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Edit/FSharp.Wasm.Edit.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "The edits of a document as data: operations that can be undone, where a drop lands, a history, an edit in place. No geometry, no rendering; runs under .NET and as WebAssembly GC.",
+   "files": 4,
+   "lines": 770,
+   "apps": 11,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Formula",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Formula/FSharp.Wasm.Formula.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "The formulas of a spreadsheet: a parser with positions, an evaluator with spreadsheet errors, and a sheet whose cells are calcs of the FSharp.Wasm.Graph engine.",
+   "files": 3,
+   "lines": 812,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Data",
+    "FSharp.Wasm.Graph"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Frame",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Frame/FSharp.Wasm.Frame.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Tables of facts summed along hierarchies: cubes of prefix sums, pivoting, drill-down, formulas over measures, the formatting of amounts, typed tables and graph algorithms.",
+   "files": 5,
+   "lines": 1138,
+   "apps": 4,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Data"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Graph",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Graph/FSharp.Wasm.Graph.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "An incremental data graph: an engine that runs calcs again only when something they read changed, and a document of versioned, invertible patches with a history.",
+   "files": 3,
+   "lines": 1000,
+   "apps": 4,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Persist"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Info",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Info/FSharp.Wasm.Info.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Documents as graphs: one tree shape for every format, kept in an incremental data graph, updated by the smallest patch so that node ids stay.",
+   "files": 2,
+   "lines": 261,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Graph"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Info.Markdown",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Info.Markdown/FSharp.Wasm.Info.Markdown.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Markdown read into and written from the elements of FSharp.Wasm.Info.",
+   "files": 1,
+   "lines": 209,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Graph",
+    "FSharp.Wasm.Info",
+    "FSharp.Wasm.Markdown"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Live",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Live/FSharp.Wasm.Live.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "The operations of a table as incremental calcs of the graph engine: filter, group by, pivot, plans over a cube, fold.",
+   "files": 2,
+   "lines": 240,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Frame",
+    "FSharp.Wasm.Graph"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Markdown",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Markdown/FSharp.Wasm.Markdown.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Markdown (CommonMark subset, tables, task lists) with the source position of every block and run.",
+   "files": 5,
+   "lines": 631,
+   "apps": 2,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Persist",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Persist/FSharp.Wasm.Persist.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Persistent structures for snapshots: a 32-way vector, an int map, a text map and a JSON tree with path copying, structural sharing and a diff that skips what two versions share, and an append-only journal with a chain per key.",
+   "files": 5,
+   "lines": 761,
+   "apps": 7,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Data"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Registers",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Registers/FSharp.Wasm.Registers.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Registers as data: columns, links, record numbering, typed values, derived columns and pivots, over a graph document.",
+   "files": 3,
+   "lines": 366,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Data",
+    "FSharp.Wasm.Graph",
+    "FSharp.Wasm.Icons"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Review",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Review/FSharp.Wasm.Review.fsproj",
+   "packed": true,
+   "group": "Data layer",
+   "does": "Comments anchored to passages of a text: instructions for a person or a model of language, with undo, export and a checked import of revisions.",
+   "files": 5,
+   "lines": 822,
+   "apps": 2,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Data",
+    "FSharp.Wasm.Edit",
+    "FSharp.Wasm.Graph",
+    "FSharp.Wasm.Markdown",
+    "FSharp.Wasm.Store"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Auth",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Auth/FSharp.Wasm.Auth.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Capabilities and roles on the functions of a backend module, and the guard that enforces them (.NET reference). To be merged with the fsharp-wasm-auth repository.",
+   "files": 7,
+   "lines": 842,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Host",
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Components",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Components/FSharp.Wasm.Components.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The components of a backend module: key-value store, durable state, queue, storage and model-of-language calls (.NET reference).",
+   "files": 6,
+   "lines": 635,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Ghost",
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Contract",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Contract/FSharp.Wasm.Contract.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Contracts as attributed unions from which REST, GraphQL, gRPC and TypeScript are generated (.NET reference). FSharp.Wasm.Api of the core describes an API as values for both ways.",
+   "files": 7,
+   "lines": 1282,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Host"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Dev",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Dev/FSharp.Wasm.Dev.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The development loop: file changes, rebuild and reload of a backend module (.NET reference).",
+   "files": 6,
+   "lines": 706,
+   "apps": null,
+   "uses": [
+    "FSharp.Wasm.Ghost",
+    "FSharp.Wasm.Observability",
+    "FSharp.Wasm.Protocol",
+    "FSharp.Wasm.Sdk"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Ghost",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Ghost/FSharp.Wasm.Ghost.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The shadow graph: what a client keeps of a server's document and applies the patches to (.NET reference).",
+   "files": 6,
+   "lines": 734,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Host",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Host/FSharp.Wasm.Host.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The host's side of a backend module: HTTP methods, requests, the imports a module is given (.NET reference).",
+   "files": 5,
+   "lines": 836,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Observability",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Observability/FSharp.Wasm.Observability.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Metrics, traces and logs of a backend module (.NET reference).",
+   "files": 6,
+   "lines": 729,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Protocol",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Protocol/FSharp.Wasm.Protocol.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The GGBP patch format (Ghost-Graph Binary Patch): the wire of a document's edits between a server and its clients (.NET reference; FSharp.Wasm.Server is the portable one, byte for byte the same format).",
+   "files": 4,
+   "lines": 485,
+   "apps": 0,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Reactive",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Reactive/FSharp.Wasm.Reactive.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Signals and computed values for a backend module (.NET reference).",
+   "files": 5,
+   "lines": 802,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Ghost",
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Sdk",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Sdk/FSharp.Wasm.Sdk.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The build pipeline of a backend module: targets, WIT, project structure (.NET reference).",
+   "files": 6,
+   "lines": 881,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Host",
+    "FSharp.Wasm.Protocol"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Server",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Server/FSharp.Wasm.Server.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The portable layer of backend modules: HTTP types and the GGBP wire format. Runs under .NET and as WebAssembly GC from the same sources.",
+   "files": 3,
+   "lines": 376,
+   "apps": 3,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Server.Api",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Server.Api/FSharp.Wasm.Server.Api.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Typed APIs (FSharp.Wasm.Api) on the portable server layer: dispatch of a request to the handlers of a contract, its OpenAPI document and its tools.",
+   "files": 1,
+   "lines": 23,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Server"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Server.Graph",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Server.Graph/FSharp.Wasm.Server.Graph.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The patches of the data layer (FSharp.Wasm.Graph) over Ghost, replicas of a document and the documents of a person.",
+   "files": 3,
+   "lines": 573,
+   "apps": 2,
+   "uses": [
+    "FSharp.Wasm.Server"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Server.Host",
+   "layer": "backend",
+   "repo": "fsharp-wasm-backend",
+   "path": "src/FSharp.Wasm.Server.Host/FSharp.Wasm.Server.Host.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "What a module that runs on a host of fsharp-wasm-edge needs of it: the imports, the key-value store and the request loop. WebAssembly GC.",
+   "files": 1,
+   "lines": 101,
+   "apps": 2,
+   "uses": [
+    "FSharp.Wasm.Server"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Accounts",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Accounts/FSharp.Wasm.Accounts.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Accounts, roles and end-to-end sealed offline sync: a policy as data, the client state machine, the server rules.",
+   "files": 6,
+   "lines": 1139,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Data",
+    "FSharp.Wasm.Store"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Api",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Api/FSharp.Wasm.Api.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "A JSON API as F# values: codecs that write, read and describe a type from one definition, endpoints that server and client share, OpenAPI 3.1 and model tools from the same contracts.",
+   "files": 6,
+   "lines": 733,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Persist"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Store",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Store/FSharp.Wasm.Store.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "Document stores: one interface for memory, the browser, files and SurrealDB; a debounced autosave; a versioned envelope.",
+   "files": 9,
+   "lines": 662,
+   "apps": 6,
+   "uses": [
+    "FSharp.Wasm.Data"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Store.Files",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Store.Files/FSharp.Wasm.Store.Files.fsproj",
+   "packed": true,
+   "group": "Storage, accounts and API",
+   "does": "The stores of a .NET host: a directory of files (atomic writes) and an HttpClient for the SurrealDB store.",
+   "files": 2,
+   "lines": 114,
+   "apps": 2,
+   "uses": [
+    "FSharp.Wasm.Store"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Actors",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Actors/FSharp.Wasm.Actors.fsproj",
+   "packed": true,
+   "group": "Processes and simulation",
+   "does": "Processes the way Erlang/OTP has them, as pure state machines: supervisors with restart strategies and a pool of workers with at-least-once delivery.",
+   "files": 4,
+   "lines": 844,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Core"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Sim",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Sim/FSharp.Wasm.Sim.fsproj",
+   "packed": true,
+   "group": "Processes and simulation",
+   "does": "Deterministic simulation: a seeded random value, a fixed time step, particles and a replay of inputs on the journal.",
+   "files": 4,
+   "lines": 164,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Core",
+    "FSharp.Wasm.Persist"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Design",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Design/FSharp.Wasm.Design.fsproj",
+   "packed": true,
+   "group": "Look",
+   "does": "The look of the platform as data: colour ramps, light and dark roles, scales of space, type, radius and motion, the contrast the roles keep, and the exports to CSS custom properties and JSON.",
+   "files": 3,
+   "lines": 244,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Data",
+    "FSharp.Wasm.Ui"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Icons",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Icons/FSharp.Wasm.Icons.fsproj",
+   "packed": true,
+   "group": "Look",
+   "does": "Icons as typed shapes on a 24 x 24 grid (the Lucide set), drawn the same everywhere: SVG markup, DOM elements, canvas paths.",
+   "files": 2,
+   "lines": 227,
+   "apps": 10,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Ui",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Ui/FSharp.Wasm.Ui.fsproj",
+   "packed": true,
+   "group": "Look",
+   "does": "Typed CSS and HTML for the web and for email: colour, style, a document tree, an inliner and the grid and components of Foundation for Emails. No dependencies; runs under .NET and as WebAssembly GC.",
+   "files": 6,
+   "lines": 963,
+   "apps": 2,
+   "uses": []
+  },
+  {
+   "name": "GlyphAura",
+   "layer": "glyph-aura",
+   "repo": "fsharp-glyph-aura",
+   "path": "src/GlyphAura/GlyphAura.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Zero-alloc OpenType text shaping and SDF layout engine for F#. Targets Wasm-GC backends. Parses cmap/hmtx/kern/GPOS, shapes Latin text, flows glyphs into arbitrary SDF shapes (Circle, Diamond, Triangle, Parallelogram), and emits a WebGPU-ready DrawList.",
+   "files": 15,
+   "lines": 2262,
+   "apps": null,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Graphics.Canvas",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Canvas/FSharp.Graphics.Canvas.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The canvas host: a resolved scene drawn onto one HTML canvas through the runtime's imports, with damage tracking. For programs compiled by fsharp-wasm.",
+   "files": 7,
+   "lines": 1008,
+   "apps": 11,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Core",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Core/FSharp.Graphics.Core.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The vocabulary of the scene graph: paints, strokes, shadows, corner radii and text types.",
+   "files": 6,
+   "lines": 250,
+   "apps": 11,
+   "uses": [
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Host",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Host/FSharp.Graphics.Host.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Desktop host services for .NET only: a protocol decoder, a software rasteriser, fonts and PNG output. Never referenced by the WebAssembly build.",
+   "files": 5,
+   "lines": 1167,
+   "apps": 1,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Render",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Host.Skia",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Host.Skia/FSharp.Graphics.Host.Skia.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "A Skia backend for the desktop hosts of FSharp.Graphics (.NET only). The application references the native assets of SkiaSharp for its platforms.",
+   "files": 1,
+   "lines": 264,
+   "apps": 1,
+   "uses": [
+    "FSharp.Graphics.Host"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Host.Window",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Host.Window/FSharp.Graphics.Host.Window.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The native window of a desktop application (.NET only): Silk.NET and GLFW with a Skia canvas, keyboard and mouse as events of the scene graph. The application references the native assets of SkiaSharp for its platforms.",
+   "files": 2,
+   "lines": 263,
+   "apps": 1,
+   "uses": [
+    "FSharp.Graphics.Host",
+    "FSharp.Graphics.Host.Skia",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Icons",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Icons/FSharp.Graphics.Icons.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The icons of FSharp.Wasm.Icons (Lucide) drawn on a canvas: SVG path data flattened into round-ended strokes in the scene graph.",
+   "files": 2,
+   "lines": 308,
+   "apps": 9,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Interact",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Interact/FSharp.Graphics.Interact.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Where a drag lands: drop slots, drag sessions, the same drag by keyboard and edge scrolling; pure geometry shared by canvas and DOM editors.",
+   "files": 2,
+   "lines": 647,
+   "apps": 11,
+   "uses": [
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Primitives",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Primitives/FSharp.Graphics.Primitives.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Signed-distance-field shapes, a shape cache and the draw list that renderers consume.",
+   "files": 4,
+   "lines": 378,
+   "apps": 11,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Render",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Render/FSharp.Graphics.Render.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The render pipeline: diffing of scenes, cached nodes and the protocol that carries a frame to a renderer.",
+   "files": 5,
+   "lines": 709,
+   "apps": 5,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Scene",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Scene/FSharp.Graphics.Scene.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The scene graph: animation, layout, resolution to absolute geometry, picking (hit testing) and routing, and the semantic tree for accessibility.",
+   "files": 9,
+   "lines": 1146,
+   "apps": 11,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.SceneDsl",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.SceneDsl/FSharp.Graphics.SceneDsl.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Builders and operators that write a scene as F# expressions, with an optimiser pass.",
+   "files": 4,
+   "lines": 426,
+   "apps": 11,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Tea",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Tea/FSharp.Graphics.Tea.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "The Elmish architecture (model, update, view, commands) for scene-graph programs.",
+   "files": 3,
+   "lines": 161,
+   "apps": 5,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Render",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Widgets",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Widgets/FSharp.Graphics.Widgets.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Widgets drawn by the scene graph: theme, controls, property widgets, tabs and a grid, with keyboard and accessibility semantics.",
+   "files": 8,
+   "lines": 1390,
+   "apps": 1,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Graphics.SceneDsl",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Math",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Math/FSharp.Math.fsproj",
+   "packed": true,
+   "group": "Scene graph and rendering",
+   "does": "Vectors, rectangles, 2D and 3D matrices, Bezier curves and colour: the geometry the scene graph computes with.",
+   "files": 9,
+   "lines": 502,
+   "apps": 12,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Graphics.Charts",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Charts/FSharp.Graphics.Charts.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "Charts drawn by the scene graph with data structures that make a frame cost the pixels, not the points: min/max pyramids and summed-area tables.",
+   "files": 10,
+   "lines": 1525,
+   "apps": 5,
+   "uses": [
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Charts.Live",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Charts.Live/FSharp.Graphics.Charts.Live.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "Charts on an incremental data graph: columns of a document as pyramids, histograms and scenes that are calcs, so an appended sample costs the sample and a pan costs the pixels.",
+   "files": 1,
+   "lines": 165,
+   "apps": 0,
+   "uses": [
+    "FSharp.Graphics.Charts",
+    "FSharp.Graphics.Diagrams"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Diagrams",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Diagrams/FSharp.Graphics.Diagrams.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "Node-link diagrams from the scene graph: a layered layout (cycles broken, crossings reduced, boxes kept apart by least squares) and the links routed through it.",
+   "files": 2,
+   "lines": 370,
+   "apps": 2,
+   "uses": [
+    "FSharp.Graphics.Charts"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Figures",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Figures/FSharp.Graphics.Figures.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "Graphs (force, tree, radial, layered, arc, matrix, chord, sankey), hierarchies, statistical and financial charts and maps over the tables of FSharp.Wasm.Frame: composable figures that animate, link and export alike.",
+   "files": 9,
+   "lines": 2005,
+   "apps": 1,
+   "uses": [
+    "FSharp.Graphics.Diagrams",
+    "FSharp.Graphics.Plot"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Plot",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Plot/FSharp.Graphics.Plot.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "Declarative charts on the scene graph: line, area, bar, scatter, bubble, waterfall, pie, donut, polar, radar, gauge, funnel and treemap, with animated transitions between data.",
+   "files": 12,
+   "lines": 1924,
+   "apps": 4,
+   "uses": [
+    "FSharp.Graphics.Charts",
+    "FSharp.Graphics.Core",
+    "FSharp.Graphics.Primitives",
+    "FSharp.Graphics.Scene",
+    "FSharp.Math"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.Plot.Live",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.Plot.Live/FSharp.Graphics.Plot.Live.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "Animated charts bound to an incremental data graph: an edit of a column moves the chart to the new data, a frame costs the scene only.",
+   "files": 1,
+   "lines": 124,
+   "apps": 0,
+   "uses": [
+    "FSharp.Graphics.Charts.Live",
+    "FSharp.Graphics.Plot"
+   ]
+  },
+  {
+   "name": "FSharp.Graphics.World",
+   "layer": "graphics",
+   "repo": "fsharp-wasm-graphics",
+   "path": "src/FSharp.Graphics.World/FSharp.Graphics.World.fsproj",
+   "packed": true,
+   "group": "Charts and diagrams",
+   "does": "The countries of the world (Natural Earth, 1:110m) for the maps of FSharp.Graphics.Figures.",
+   "files": 1,
+   "lines": 20,
+   "apps": 1,
+   "uses": [
+    "FSharp.Graphics.Figures"
+   ]
+  },
+  {
+   "name": "FSharp.Gui",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui/FSharp.Gui.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "The widgets of the platform, drawn by the scene graph: theme, controls, property widgets, tabs, a tree, a grid, a board, a timeline, a record form, KPI tiles, a split pane and a code editor, with keyboard and accessibility semantics.",
+   "files": 28,
+   "lines": 5264,
+   "apps": 10,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Gui.Accounts",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Accounts/FSharp.Gui.Accounts.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "Sign-in and account forms, the card of a space and its code, the list of people and the audit log, over FSharp.Wasm.Accounts, in the widget toolkit.",
+   "files": 2,
+   "lines": 240,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui"
+   ]
+  },
+  {
+   "name": "FSharp.Gui.Brand",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Brand/FSharp.Gui.Brand.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "The theme of the widgets from the design tokens of the platform (FSharp.Wasm.Design), light and dark.",
+   "files": 1,
+   "lines": 26,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui"
+   ]
+  },
+  {
+   "name": "FSharp.Gui.Charts",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Charts/FSharp.Gui.Charts.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "Charts on a page of the widget toolkit: the colours of a chart from the page's theme, and a chart that follows the pointer.",
+   "files": 1,
+   "lines": 44,
+   "apps": 3,
+   "uses": [
+    "FSharp.Gui"
+   ]
+  },
+  {
+   "name": "FSharp.Gui.Document",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Document/FSharp.Gui.Document.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "A document view for the widget toolkit: any document of FSharp.Wasm.Info set on a page, with source positions (select and mark in the view).",
+   "files": 2,
+   "lines": 502,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui"
+   ]
+  },
+  {
+   "name": "FSharp.Gui.Markdown",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Markdown/FSharp.Gui.Markdown.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "Markdown syntax colours for the code editor of the widget toolkit.",
+   "files": 1,
+   "lines": 93,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui"
+   ]
+  },
+  {
+   "name": "FSharp.Gui.Qr",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Qr/FSharp.Gui.Qr.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "A QR code as a widget of the toolkit.",
+   "files": 1,
+   "lines": 30,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui"
+   ]
+  },
+  {
+   "name": "FSharp.Gui.Review",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Review/FSharp.Gui.Review.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "Comments on a text in the widget toolkit: a comment tree under the headings, a box to write them in, the revision of a model checked comment by comment, and the export.",
+   "files": 3,
+   "lines": 630,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui",
+    "FSharp.Gui.Document"
+   ]
+  },
+  {
+   "name": "Wasmecto",
+   "layer": "wasmecto",
+   "repo": "fsharp-wasmecto",
+   "path": "src/Wasmecto.fsproj",
+   "packed": true,
+   "group": "Tests",
+   "does": "A small Expecto-style test framework: suites written once run under .NET and as WebAssembly GC (compiled by fsharp-wasm).",
+   "files": 5,
+   "lines": 491,
+   "apps": null,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Payroll",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Payroll/FSharp.Wasm.Payroll.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "Payroll of a month from dated rules: shares with a ceiling, progressive bands, employee and employer parts, proration; the rules of Zambia.",
+   "files": 2,
+   "lines": 139,
+   "apps": 1,
+   "uses": [
+    "FSharp.Wasm.Data"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Qr",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Qr/FSharp.Wasm.Qr.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "QR code encoder (byte mode, versions 1-40, levels L, M, Q, H).",
+   "files": 1,
+   "lines": 280,
+   "apps": 1,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Finance.Http",
+   "layer": "finance-connectors",
+   "repo": "fsharp-wasm-finance-connectors",
+   "path": "src/FSharp.Wasm.Finance.Http/FSharp.Wasm.Finance.Http.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "Calls to payment and tax providers in continuation style, as WebAssembly GC needs them: the transport is a function, so the same code runs under .NET, in Node and in a test.",
+   "files": 1,
+   "lines": 152,
+   "apps": null,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Finance.MobileMoney",
+   "layer": "finance-connectors",
+   "repo": "fsharp-wasm-finance-connectors",
+   "path": "src/FSharp.Wasm.Finance.MobileMoney/FSharp.Wasm.Finance.MobileMoney.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "Mobile money of Zambia behind one interface: MTN MoMo, Airtel Money, and Zamtel (and the others) through pawaPay.",
+   "files": 5,
+   "lines": 557,
+   "apps": null,
+   "uses": [
+    "FSharp.Wasm.Finance.Http"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Finance.SmartInvoice",
+   "layer": "finance-connectors",
+   "repo": "fsharp-wasm-finance-connectors",
+   "path": "src/FSharp.Wasm.Finance.SmartInvoice/FSharp.Wasm.Finance.SmartInvoice.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "Zambia Revenue Authority Smart Invoice: tax categories, the invoice, and the requests and answers of a VSDC.",
+   "files": 4,
+   "lines": 497,
+   "apps": null,
+   "uses": [
+    "FSharp.Wasm.Finance.Http"
+   ]
+  },
+  {
+   "name": "FSharp.Wasm.Medical",
+   "layer": "medical",
+   "repo": "fsharp-wasm-medical",
+   "path": "src/FSharp.Wasm.Medical/FSharp.Wasm.Medical.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "The planning core of a medical information and planning system: minutes and civil dates, intervals, opening hours, resources and a schedule that refuses double bookings and finds common free time.",
+   "files": 3,
+   "lines": 254,
+   "apps": null,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Plc",
+   "layer": "scada",
+   "repo": "fsharp-wasm-scada",
+   "path": "src/FSharp.Wasm.Plc/FSharp.Wasm.Plc.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "A soft PLC for IEC 61131-3 Structured Text (the language of CODESYS): lexer, parser, type check, compiler, scan cycles with cyclic tasks, standard function blocks, process image, forcing and online change.",
+   "files": 8,
+   "lines": 3266,
+   "apps": null,
+   "uses": []
+  },
+  {
+   "name": "FSharp.Wasm.Telemetry",
+   "layer": "scada",
+   "repo": "fsharp-wasm-scada",
+   "path": "src/FSharp.Wasm.Telemetry/FSharp.Wasm.Telemetry.fsproj",
+   "packed": true,
+   "group": "Domain libraries",
+   "does": "What a dashboard or SCADA screen needs that is not drawing: samples with quality, the ISA-18.2 alarm state machine and the compression of a history by deadband.",
+   "files": 4,
+   "lines": 354,
+   "apps": null,
+   "uses": []
+  }
+ ]
+}
