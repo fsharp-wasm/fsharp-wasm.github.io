@@ -1,0 +1,119 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import sdk from '~/data/sdk.json';
+
+const metadata = {
+  title: 'The SDK: every library',
+  description:
+    'Every library of the fsharp-wasm platform: which repository it lives in, what it does, how big it is and how many applications build on it. Generated from the project files of the repositories.',
+};
+
+type Lib = (typeof sdk.libraries)[number];
+const groups = sdk.groups.map((g) => ({ ...g, libs: sdk.libraries.filter((l) => l.group === g.name) })).filter((g) => g.libs.length > 0);
+const lines = sdk.libraries.reduce((n, l) => n + l.lines, 0);
+const packed = sdk.libraries.filter((l) => l.packed).length;
+const org = 'https://github.com/fsharp-wasm';
+const nuget = (l: Lib) => `https://www.nuget.org/packages/${l.name}`;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const number = (n: number) => n.toLocaleString('en-US').replace(/,/g, '\u202f');
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="The SDK"
+    title="Every library of the platform, where it is and what it does"
+    subtitle={`${sdk.libraries.length} libraries in ${new Set(sdk.libraries.map((l) => l.repo)).size} repositories, ${number(lines)} lines of F# (tests not counted), ${packed} of them packed on nuget.org. Read from the project files and the sources on ${sdk.generatedOn}; nothing here is typed by hand except the names of the groups.`}
+    callToAction={{ variant: 'primary', text: 'Who builds on what', href: '/stack#map', icon: 'tabler:hierarchy-2' }}
+    callToAction2={{ variant: 'secondary', text: 'Findings and proposals', href: 'https://github.com/fsharp-wasm/fsharp-wasm/blob/develop/docs/sdk-reorg.md', target: '_blank', icon: 'tabler:brand-github' }}
+  />
+
+  <WidgetWrapper id="groups">
+    <Headline tagline="Nine groups" title="From the compiler up to the widgets" subtitle="A library belongs to the lowest layer all its users can reach; a dependency never points upward." />
+    <ul class="max-w-5xl mx-auto grid gap-4 md:grid-cols-3">
+      {
+        groups.map((g) => (
+          <li class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-5 shadow">
+            <h3 class="text-lg font-bold text-heading"><a href={`#${slug(g.name)}`}>{g.name}</a></h3>
+            <p class="text-sm text-muted my-2">{g.about}.</p>
+            <p class="text-sm"><strong>{g.libs.length}</strong> libraries · {number(g.libs.reduce((n, l) => n + l.lines, 0))} lines</p>
+          </li>
+        ))
+      }
+    </ul>
+  </WidgetWrapper>
+
+  {
+    groups.map((g) => (
+      <WidgetWrapper id={slug(g.name)}>
+        <Headline tagline={`${g.libs.length} libraries`} title={g.name} subtitle={`${g.about}.`} />
+        <ul class="md:hidden max-w-xl mx-auto grid gap-3">
+          {
+            g.libs.map((l) => (
+              <li class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-4">
+                <p class="font-mono text-sm font-semibold break-all">{l.packed ? <a href={nuget(l)}>{l.name}</a> : l.name}</p>
+                <p class="text-xs text-muted my-1">
+                  <a href={`${org}/${l.repo}`}>{l.repo}</a> · {number(l.lines)} lines · {l.apps === null ? 'apps –' : `${l.apps} apps`} · {l.packed ? 'packed' : 'not packed'}
+                </p>
+                <p class="text-sm">{l.does}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="hidden md:block relative w-full max-w-6xl mx-auto overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <caption class="sr-only">{`The libraries of the group ${g.name}: repository, size, number of applications and what each does`}</caption>
+            <thead>
+              <tr class="border-b border-slate-300 dark:border-slate-600">
+                <th scope="col" class="py-2 pr-4">Library</th>
+                <th scope="col" class="py-2 pr-4">Repository</th>
+                <th scope="col" class="py-2 pr-4 text-right">Lines</th>
+                <th scope="col" class="py-2 pr-4 text-right">Apps</th>
+                <th scope="col" class="py-2">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                g.libs.map((l) => (
+                  <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
+                    <th scope="row" class="py-2 pr-4 font-mono text-xs font-semibold">
+                      {l.packed ? <a href={nuget(l)}>{l.name}</a> : l.name}
+                      {!l.packed && <span class="block font-sans font-normal text-muted">not packed</span>}
+                    </th>
+                    <td class="py-2 pr-4"><a href={`${org}/${l.repo}`}>{l.repo}</a></td>
+                    <td class="py-2 pr-4 text-right whitespace-nowrap">{number(l.lines)}</td>
+                    <td class="py-2 pr-4 text-right" title={l.apps === null ? 'the stack map does not know this library' : `${l.apps} applications build on it`}>{l.apps ?? '–'}</td>
+                    <td class="py-2 text-muted">{l.does}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </WidgetWrapper>
+    ))
+  }
+
+  <WidgetWrapper id="twice">
+    <Headline
+      tagline="Honest about it"
+      title="What exists twice, and what should move"
+      subtitle="Reading the sources showed nine places where the same thing is built twice or stands in the wrong layer: Smart Invoice in two repositories, three Elmish loops, two histories, two widget sets, three Auth libraries and more. They are proposals, each an issue in the repository it concerns; nothing is removed before its replacement runs."
+    />
+    <p class="max-w-3xl mx-auto text-center">
+      <a href="https://github.com/fsharp-wasm/fsharp-wasm/blob/develop/docs/sdk-reorg.md">The findings with their measurements</a> ·
+      <a href="https://github.com/fsharp-wasm/fsharp-wasm/issues/60">The open work, one issue per task</a> ·
+      <a href="https://github.com/fsharp-wasm/fsharp-wasm/blob/develop/docs/sdk-catalogue.md">The catalogue as a document</a>
+    </p>
+  </WidgetWrapper>
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'The stack: what is built', href: '/stack', icon: 'tabler:stack-2' },
+      { text: 'See it run', href: '/demos', icon: 'tabler:player-play' },
+    ]}
+  />
+</Layout>

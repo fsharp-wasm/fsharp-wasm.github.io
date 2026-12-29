@@ -27,6 +27,7 @@ export const headerData = {
         { text: 'Backend benchmarks', href: getPermalink('/benchmarks/backend') },
         { text: 'Tests', href: getPermalink('/tests') },
         { text: 'The stack', href: getPermalink('/stack') },
+        { text: 'The SDK', href: getPermalink('/sdk') },
         { text: 'Status', href: getPermalink('/status') },
         { text: 'Backend on the edge', href: getPermalink('/backend') },
         { text: 'Packages', href: getPermalink('/docs/packages') },
