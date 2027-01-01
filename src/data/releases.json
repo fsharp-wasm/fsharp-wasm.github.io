@@ -1,0 +1,477 @@
+{
+ "generatedOn": "2027-01-01",
+ "releases": [
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.8-preview",
+   "name": "v0.2.8-preview",
+   "date": "2027-01-01",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.8-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.8-preview",
+   "name": "v0.2.8-preview",
+   "date": "2027-01-01",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.8-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.8-preview",
+   "name": "v0.2.8-preview",
+   "date": "2026-12-31",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.8-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasm-backend",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-backend/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasm-gui",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-gui/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-wasmecto",
+   "tag": "v0.2.7-preview",
+   "name": "v0.2.7-preview",
+   "date": "2026-12-30",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasmecto/releases/tag/v0.2.7-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-backend",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-backend/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-backend",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-backend/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-ecommerce",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-ecommerce/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-edge",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-edge/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-gui",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-gui/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-gui",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-gui/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-wasmecto",
+   "tag": "v0.2.6-preview",
+   "name": "v0.2.6-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasmecto/releases/tag/v0.2.6-preview"
+  },
+  {
+   "repo": "fsharp-wasmecto",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-29",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasmecto/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-28",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-28",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-28",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.2.5-preview",
+   "name": "v0.2.5-preview",
+   "date": "2026-12-28",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.2.5-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-wasm-gui",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-gui/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-wasmecto",
+   "tag": "v0.2.3-preview",
+   "name": "v0.2.3-preview",
+   "date": "2026-12-26",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasmecto/releases/tag/v0.2.3-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.2.0-preview",
+   "name": "v0.2.0-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.2.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.2-preview",
+   "name": "v0.2.2-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.2-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.2.0-preview",
+   "name": "v0.2.0-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.2.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.2.0-preview",
+   "name": "v0.2.0-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.2.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm-gui",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-gui/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-wasm-gui",
+   "tag": "v0.2.0-preview",
+   "name": "v0.2.0-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-gui/releases/tag/v0.2.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.2.0-preview",
+   "name": "v0.2.0-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.2.0-preview"
+  },
+  {
+   "repo": "fsharp-wasmecto",
+   "tag": "v0.2.1-preview",
+   "name": "v0.2.1-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasmecto/releases/tag/v0.2.1-preview"
+  },
+  {
+   "repo": "fsharp-wasmecto",
+   "tag": "v0.2.0-preview",
+   "name": "v0.2.0-preview",
+   "date": "2026-12-25",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasmecto/releases/tag/v0.2.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.1.1-preview",
+   "name": "v0.1.1-preview",
+   "date": "2026-11-28",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.1.1-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.1.1-preview",
+   "name": "v0.1.1-preview",
+   "date": "2026-11-28",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.1.1-preview"
+  },
+  {
+   "repo": "fsharp-glyph-aura",
+   "tag": "v0.1.0-preview",
+   "name": "v0.1.0-preview",
+   "date": "2026-11-27",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-glyph-aura/releases/tag/v0.1.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.1.0-preview",
+   "name": "v0.1.0-preview",
+   "date": "2026-11-27",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.1.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm-core",
+   "tag": "v0.1.0-preview",
+   "name": "v0.1.0-preview",
+   "date": "2026-11-27",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-core/releases/tag/v0.1.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm-graphics",
+   "tag": "v0.1.0-preview",
+   "name": "v0.1.0-preview",
+   "date": "2026-11-27",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-graphics/releases/tag/v0.1.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm-runtime",
+   "tag": "v0.1.0-preview",
+   "name": "v0.1.0-preview",
+   "date": "2026-11-27",
+   "prerelease": true,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm-runtime/releases/tag/v0.1.0-preview"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.1.24-experimental",
+   "name": "v0.1.24-experimental",
+   "date": "2026-04-06",
+   "prerelease": false,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.1.24-experimental"
+  },
+  {
+   "repo": "fsharp-wasm",
+   "tag": "v0.1-experimental",
+   "name": "v0.1-experimental",
+   "date": "2026-04-04",
+   "prerelease": false,
+   "url": "https://github.com/fsharp-wasm/fsharp-wasm/releases/tag/v0.1-experimental"
+  }
+ ]
+}

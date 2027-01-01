@@ -71,9 +71,9 @@ if (only.has("sdk")) {
 }
 
 if (only.has("releases")) {
-  // the GitHub releases of every public repository that has any, newest first; the body is the text the release workflow wrote
+  // the GitHub releases of every public repository that has any, newest first; the bodies are not kept (generated text with the names of people in it)
   const out = [];
-  for (const r of repos) for (const x of await pages(`repos/${org}/${r.name}/releases`)) if (!x.draft) out.push({ repo: r.name, tag: x.tag_name, name: x.name || x.tag_name, date: x.published_at.slice(0, 10), prerelease: x.prerelease, url: x.html_url, body: x.body ?? "" });
+  for (const r of repos) for (const x of await pages(`repos/${org}/${r.name}/releases`)) if (!x.draft) out.push({ repo: r.name, tag: x.tag_name, name: x.name || x.tag_name, date: x.published_at.slice(0, 10), prerelease: x.prerelease, url: x.html_url });
   out.sort((a, b) => b.date.localeCompare(a.date) || a.repo.localeCompare(b.repo));
   save("releases.json", { generatedOn: today, releases: out });
   console.error(`releases.json: ${out.length} releases in ${new Set(out.map((x) => x.repo)).size} repositories`);
