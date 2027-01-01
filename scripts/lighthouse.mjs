@@ -17,23 +17,27 @@ const shifts = [];
 let red = 0;
 for (const path of pages)
   for (const preset of ['mobile', 'desktop']) {
-    const file = join(out, `${preset}${path.replace(/\W+/g, '_')}.json`);
-    execFileSync(
-      'npx',
-      [
-        '--yes',
-        'lighthouse@12',
-        base + path,
-        `--output=json`,
-        `--output-path=${file}`,
-        '--quiet',
-        '--chrome-flags=--headless --no-sandbox',
-        ...(preset === 'desktop' ? ['--preset=desktop'] : []),
-        '--only-categories=performance,accessibility,best-practices,seo',
-      ],
-      { stdio: ['ignore', 'ignore', 'inherit'] }
-    );
-    const r = JSON.parse(readFileSync(file, 'utf8'));
+    // three runs, the one with the median performance score is reported: a shared CI machine is noisy (the same page measured 77, 94 and 98 in three runs of one day)
+    const runs = [0, 1, 2].map((i) => {
+      const file = join(out, `${preset}${path.replace(/\W+/g, '_')}-${i}.json`);
+      execFileSync(
+        'npx',
+        [
+          '--yes',
+          'lighthouse@12',
+          base + path,
+          `--output=json`,
+          `--output-path=${file}`,
+          '--quiet',
+          '--chrome-flags=--headless --no-sandbox',
+          ...(preset === 'desktop' ? ['--preset=desktop'] : []),
+          '--only-categories=performance,accessibility,best-practices,seo',
+        ],
+        { stdio: ['ignore', 'ignore', 'inherit'] }
+      );
+      return JSON.parse(readFileSync(file, 'utf8'));
+    });
+    const r = runs.sort((x, y) => x.categories.performance.score - y.categories.performance.score)[1];
     const sc = Object.fromEntries(Object.keys(floor).map((k) => [k, Math.round(r.categories[k].score * 100)]));
     const low = Object.keys(floor).filter((k) => sc[k] < floor[k]);
     const a = r.audits;
