@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+// Lighthouse of a running copy of the site on a few pages, phone and desktop: performance, accessibility, best practices, SEO.  A score under its floor is red.
+//
+//   node scripts/lighthouse.mjs [http://localhost:4321]        needs Chrome (CHROME_PATH) and `npx lighthouse`
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const base = (process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4321').replace(/\/$/, '');
+const pages = ['/', '/docs/getting-started', '/sdk', '/releases', '/demos', '/status'];
+const floor = { performance: 90, accessibility: 95, 'best-practices': 90, seo: 95 }; // percent; measured 2027-01-01 on the live site: 100 / 96-100 / 96-100 / 100
+const out = mkdtempSync(join(tmpdir(), 'lh-'));
+const rows = [];
+let red = 0;
+for (const path of pages)
+  for (const preset of ['mobile', 'desktop']) {
+    const file = join(out, `${preset}${path.replace(/\W+/g, '_')}.json`);
+    execFileSync(
+      'npx',
+      [
+        '--yes',
+        'lighthouse@12',
+        base + path,
+        `--output=json`,
+        `--output-path=${file}`,
+        '--quiet',
+        '--chrome-flags=--headless --no-sandbox',
+        ...(preset === 'desktop' ? ['--preset=desktop'] : []),
+        '--only-categories=performance,accessibility,best-practices,seo',
+      ],
+      { stdio: ['ignore', 'ignore', 'inherit'] }
+    );
+    const r = JSON.parse(readFileSync(file, 'utf8'));
+    const sc = Object.fromEntries(Object.keys(floor).map((k) => [k, Math.round(r.categories[k].score * 100)]));
+    const low = Object.keys(floor).filter((k) => sc[k] < floor[k]);
+    if (low.length) red++;
+    const a = r.audits;
+    rows.push(
+      `| ${path} | ${preset} | ${Object.keys(floor)
+        .map((k) => (sc[k] < floor[k] ? `**${sc[k]}**` : sc[k]))
+        .join(
+          ' | '
+        )} | ${a['largest-contentful-paint'].displayValue} | ${a['cumulative-layout-shift'].displayValue} | ${a['total-blocking-time'].displayValue} |${low.length ? ` under the floor: ${low.join(', ')}` : ''}`
+    );
+  }
+const report = [
+  `### Lighthouse of ${base}`,
+  '',
+  `Floors: ${Object.entries(floor)
+    .map(([k, v]) => `${k} ${v}`)
+    .join(', ')}. ${red} of ${rows.length} runs under a floor.`,
+  '',
+  '| page | device | perf | a11y | best practices | SEO | LCP | CLS | TBT | |',
+  '|---|---|---|---|---|---|---|---|---|---|',
+  ...rows,
+  '',
+].join('\n');
+console.log(report);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');
+process.exit(red ? 1 : 0);

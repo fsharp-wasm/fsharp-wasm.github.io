@@ -1,0 +1,38 @@
+name: Checks
+# The site, built and served as it would be published, checked: every link (internal broken = red; external 404/410/unknown host = red, timeouts = warning),
+# Lighthouse on six pages at phone and desktop width (a score under its floor = red), with the numbers in the summary.
+on:
+  push:
+    branches: [ develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: 'npm'
+      - run: npm install --legacy-peer-deps
+      - name: Generate the data
+        run: node scripts/refresh.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run build
+      - name: Serve the built site
+        run: |
+          nohup npx astro preview --port 4321 > preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4321/ > /dev/null && exit 0; sleep 1; done
+          cat preview.log; exit 1
+      - name: Links
+        run: node scripts/linkcheck.mjs http://localhost:4321
+      - name: Lighthouse
+        if: always()
+        run: node scripts/lighthouse.mjs http://localhost:4321
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
