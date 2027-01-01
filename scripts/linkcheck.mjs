@@ -45,7 +45,7 @@ for (const p of pages) {
   for (const m of (await r.text()).matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
     if (/^(mailto:|tel:|data:|javascript:)/.test(m[1])) continue;
     try {
-      const u = new URL(m[1].replaceAll('&amp;', '&'), p).href.replace(/^https:\/\/fsharp-wasm\.github\.io(?=\/|$)/, base); // the site's own address is the copy that is being checked
+      const u = new URL(m[1].replaceAll('&amp;', '&'), p).href.replace(/^https:\/\/fsharp-wasm\.github\.io(?!\/fsharp-)(\/[^?#]*?)\/?(?=[?#]|$)/, (_m, path) => base + path); // the site's own pages (not the sites of the repositories) are the copy being checked, without the slash that the preview does not serve
       if (!refs.has(u)) refs.set(u, p);
     } catch {
       /* not a URL */
