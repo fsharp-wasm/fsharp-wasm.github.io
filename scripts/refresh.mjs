@@ -9,14 +9,14 @@
 // from the tools of the compiler repository (tools/stack-map), run over the checkouts; a library gets a nuget.org link only when nuget.org answers for it.
 // GITHUB_TOKEN, when set, is used for the rate limit only.  Every file written carries the day it was generated on.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
-const only = new Set((arg("only") ?? "sdk,releases,docs").split(","));
+const only = new Set((arg("only") ?? "sdk,releases,docs,status").split(","));
 const root = resolve(arg("root") ?? join(process.env.RUNNER_TEMP ?? join(site, ".cache"), "fw-root"));
 const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
@@ -122,4 +122,29 @@ The text below is [\`docs/getting-started.md\`](${src}/docs/getting-started.md) 
 
 ${guide}`);
   console.error(`docs: getting-started.md from fsharp-wasm@${sha.slice(0, 7)}`);
+}
+
+if (only.has("status")) {
+  // The repositories and their workflows, read from .github/workflows of every public checkout.  The badges of the page are drawn live by GitHub; what this keeps true is WHICH
+  // repositories and workflows there are.  What a workflow runs ("what") and the choice of branches are kept from the file as it was; a new workflow gets its leading comment, else its name.
+  const file = data("status.json");
+  const old = JSON.parse(readFileSync(file, "utf8"));
+  const out = {};
+  const names = [...Object.keys(old.repos), ...repos.map((r) => r.name).filter((n) => !(n in old.repos)).sort()];
+  for (const name of names) {
+    const dir = join(root, name.toLowerCase(), ".github/workflows");
+    const had = old.repos[name] ?? { workflows: [] };
+    if (!existsSync(dir)) { if (name in old.repos && !repos.some((r) => r.name === name)) out[name] = had; else { const about = repos.find((r) => r.name === name)?.description ?? had.about; out[name] = { ...(about && { about }), workflows: [], ...(had.gate && { gate: had.gate }) }; } continue; }
+    const workflows = readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort().map((f) => {
+      const text = readFileSync(join(dir, f), "utf8");
+      const wname = text.match(/^name:\s*["']?(.+?)["']?\s*$/m)?.[1] ?? f;
+      const lead = text.split("\n").filter((l) => l.trim() !== "").slice(0, 6).filter((l, i, a) => a.slice(0, i + 1).every((x) => x.startsWith("#"))).map((l) => l.replace(/^#\s?/, "")).join(" ");
+      const kept = had.workflows.find((w) => w.file === f);
+      return kept ?? { file: f, name: wname, what: lead || wname, ...(/release|publish|deploy|pages/i.test(`${f} ${wname}`) && { badge: false }) };
+    });
+    const about = repos.find((r) => r.name === name)?.description ?? had.about;
+    out[name] = { ...(about && { about }), workflows, ...(had.gate && { gate: had.gate }) };
+  }
+  save("status.json", { ...old, updatedOn: today, repos: out });
+  console.error(`status.json: ${Object.keys(out).length} repositories, ${Object.values(out).reduce((n, e) => n + e.workflows.length, 0)} workflows`);
 }
