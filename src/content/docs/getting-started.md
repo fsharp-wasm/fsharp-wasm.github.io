@@ -112,7 +112,7 @@ The runtime is an npm package (`@fsharp-wasm/runtime`: the Elmish loop, the `Bro
 
 The applications (the widget editor, the newsletter designer, the accounting grid, the SaaS demo, workflow, SCADA, the shop) are repositories of their own. **State 2026-12-25:** the platform's libraries are on nuget.org
 at 0.2.1-preview, the glue is `@fsharp-wasm/runtime` on npm, the compiler is the .NET tool `FSharp.Wasm.Cli`; eight applications are on them (the SaaS demo, the shop, workflow, medical, Lumen, SCADA, the widget editor and the newsletter designer),
-the layers (core, graphics, GUI) and the backend are on them too (2026-12-26); what is left is listed in [packages.md](packages.md).
+the layers (core, graphics, GUI) and the backend are on them too (2026-12-26); what is left is listed in [the packages page](/docs/packages).
 
 ```bash
 # an application on packages (SaaS demo): no submodules, no environment variables
