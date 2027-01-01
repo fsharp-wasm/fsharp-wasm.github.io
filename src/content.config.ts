@@ -71,6 +71,9 @@ const docsCollection = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     order: z.number().optional(),
+    group: z.string().optional(),
+    source: z.string().url().optional(),
+    generatedOn: z.coerce.date().optional(),
     tags: z.array(z.string()).optional(),
   }),
 });

@@ -25,7 +25,11 @@ const md = await createMarkdownProcessor();
 const carried = new Map<string, { html: string; note: string }>();
 for (const r of data.releases) {
   const sec = (changelog.repos as Record<string, { version: string; note: string; text: string }[]>)[r.repo]?.find((x) => `v${x.version}` === r.tag);
-  if (sec) carried.set(`${r.repo} ${r.tag}`, { html: (await md.render(sec.text)).code, note: sec.note });
+  if (sec) {
+  // a relative link in a changelog is a link into its repository
+  const text = sec.text.replace(/\]\((?!([a-z]+:|\/|#))([^)\s]+)\)/gi, (_all, _p, href) => `](${org}/${r.repo}/blob/develop/${href.replace(/^\.\//, '')})`);
+  carried.set(`${r.repo} ${r.tag}`, { html: (await md.render(text)).code, note: sec.note });
+  }
 }
 const key = (r: Rel) => `${r.date} ${r.tag}`;
 const previous = (r: Rel) => data.releases.filter((x) => x.repo === r.repo && key(x) < key(r)).sort((a, b) => key(b).localeCompare(key(a)))[0];

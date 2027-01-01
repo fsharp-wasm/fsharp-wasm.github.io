@@ -4,9 +4,10 @@ import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Features3 from '~/components/widgets/Features3.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { groupDocs } from '~/utils/docs';
 
 const docs = await getCollection('docs');
-const sorted = docs.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const groups = groupDocs(docs);
 
 const metadata = {
   title: 'Documentation',
@@ -17,23 +18,23 @@ const metadata = {
   <HeroText
     tagline="Docs"
     title="FSharp WasmGC Documentation"
-    subtitle="Everything you need to compile F# to WebAssembly GC — from installation to compiler internals."
+    subtitle="From installation to the libraries. The pages of the libraries and the compiler are made from the docs folders of their repositories; each says which file and which commit."
   />
 
-  <Features3
-    title="Documentation guides"
-    subtitle="Each guide is self-contained and can be read independently. Start with Getting Started if you are new to the project."
-    columns={3}
-    items={sorted.map((doc) => ({
-      title: doc.data.title,
-      description: doc.data.description ?? '',
-      icon: 'tabler:file-text',
-      callToAction: {
-        text: 'Read →',
-        href: `/docs/${doc.id}`,
-      },
-    }))}
-  />
+  {
+    groups.map((g) => (
+      <Features3
+        title={g.name}
+        columns={3}
+        items={g.docs.map((doc) => ({
+          title: doc.data.title,
+          description: doc.data.description ?? '',
+          icon: 'tabler:file-text',
+          callToAction: { text: 'Read →', href: `/docs/${doc.id}` },
+        }))}
+      />
+    ))
+  }
 
   <CallToAction
     title="Something missing?"

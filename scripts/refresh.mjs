@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
-const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog").split(","));
+const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts").split(","));
 const root = resolve(arg("root") ?? join(process.env.RUNNER_TEMP ?? join(site, ".cache"), "fw-root"));
 const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
@@ -88,8 +88,10 @@ if (only.has("docs")) {
   if (!m) throw new Error("the smoke test of release.yml was not found: the step was renamed or moved");
   const dedent = (t) => { const ls = t.replace(/\n+$/, "").split("\n"); const n = Math.min(...ls.filter(Boolean).map((l) => l.match(/^ */)[0].length)); return ls.map((l) => l.slice(n)).join("\n"); };
   const why = dedent(m[1].replace(/^ *# ?/gm, ""));
-  const guide = readFileSync(join(c, "docs/getting-started.md"), "utf8").replace(/^# .*\n+/, "");
   const src = `https://github.com/${org}/fsharp-wasm/blob/${sha}`;
+  // a relative link of the guide is a link into the compiler's repository at that commit (the guide is at docs/)
+  const guide = readFileSync(join(c, "docs/getting-started.md"), "utf8").replace(/^# .*\n+/, "")
+    .replace(/\]\((?![a-z]+:|\/|#)([^)\s#]+)(#[^)\s]*)?\)/gi, (_all, href, hash = "") => `](${src}/${href.startsWith("../") ? href.slice(3) : `docs/${href.replace(/^\.\//, "")}`}${hash})`);
   writeFileSync(join(site, "src/content/docs/getting-started.md"), `---
 title: Getting Started
 description: From nothing to an F# program running as WebAssembly GC, then to one that uses a library from NuGet. The path that the release workflow tests, as it runs it, and the guide of the compiler repository.
@@ -161,4 +163,70 @@ if (only.has("changelog")) {
   }
   save("changelog.json", { generatedOn: today, repos: out });
   console.error(`changelog.json: ${Object.values(out).reduce((n, s) => n + s.length, 0)} sections in ${Object.keys(out).length} repositories`);
+}
+
+if (only.has("concepts")) {
+  // The concept and reference documents of the repositories (docs/*.md), made into pages of /docs: the title is the first heading, the description the first paragraph, a link to a
+  // sibling document is a link to its page (or to GitHub where it is not published here).  Never edited by hand: change the source.  A text that names a private repository or
+  // its customers stops the step.
+  const SETS = [
+    // [repository, short name of the slug, group, order base, files (null = all but the excluded)]
+    ["fsharp-wasm-core", "core", "Libraries: base and data", 20, null, ["consolidation"]],
+    ["fsharp-wasm-workflow", "workflow", "Libraries: processes and workflows", 60, null, []],
+    ["fsharp-wasm-graphics", "graphics", "Libraries: graphics and charts", 70, ["ARCHITECTURE", "accessibility", "charts", "which-chart", "figures", "dashboards", "performance"], []],
+    ["fsharp-wasm", "compiler", "The compiler", 10, ["type-mapping", "host-interop", "component-model", "bcl-coverage", "wasm-gc-backend", "faq"], []],
+    ["fsharp-wasm-runtime", "runtime", "The browser runtime", 80, ["BrowserApi", "Dsl", "Advanced"], []],
+  ];
+  // the school and the logistics application may be named as what they are, never by repository; anything else private stops that document (it is skipped and said)
+  const KIND = [[/fsharp-wasm-teach|\bTeach\b/g, "the school application"], [/fsharp-wasm-logistic|\bLogistic\b/g, "the logistics application"], [/(?<=, )teach(?=[,;])/g, "school"], [/(?<=, )logistic(?=[,;])/g, "logistics"]];
+  const kind = (t) => KIND.reduce((x, [re, to]) => x.replace(new RegExp(`\\s*\\(\`?(?:${re.source})\`?\\)`, "g"), "").replace(re, to), t);
+  const PRIVATE = /fsharp-wasm-(finance-connectors|outreach)|\bZRA\b|Smart Invoice/i;
+  const dest = join(site, "src/content/docs");
+  const slugOf = (short, f) => `${short}-${f.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  const published = new Map();
+  for (const [repo, short, , , files, skip] of SETS) {
+    const dir = join(root, repo, "docs");
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).map((x) => x.slice(0, -3)).filter((x) => (files ?? [x]).includes(x) && !skip.includes(x))) published.set(`${repo}/${f.toLowerCase()}`, slugOf(short, f));
+  }
+  let n = 0;
+  for (const [repo, short, group, base, files, skip] of SETS) {
+    const dir = join(root, repo, "docs");
+    if (!existsSync(dir)) continue;
+    const sha = git(join(root, repo), "rev-parse", "HEAD").trim();
+    const blob = `https://github.com/${org}/${repo}/blob/${sha}`;
+    const names = [...published.keys()].filter((k) => k.startsWith(`${repo}/`));
+    for (const [i, key] of names.sort().entries()) {
+      const file = readdirSync(dir).find((x) => x.toLowerCase() === `${key.split("/")[1]}.md`);
+      const raw = kind(readFileSync(join(dir, file), "utf8"));
+      if (PRIVATE.test(raw)) { console.error(`concepts: ${repo}/docs/${file} names a private repository or its customers: not published`); continue; }
+      const title = raw.match(/^# (.+)$/m)?.[1].replace(/`/g, "") ?? file.slice(0, -3);
+      const para = raw.replace(/^# .*\n/, "").split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !/^(#|```|\||[-*] |>|<)/.test(p)) ?? "";
+      const description = para.replace(/\s+/g, " ").replace(/[*_`]|\[([^\]]+)\]\([^)]*\)/g, "$1").slice(0, 200);
+      const body = raw.replace(/\]\(([^)#\s]+?)(#[^)\s]*)?\)/g, (all, href, hash = "") => {
+        if (/^([a-z]+:|\/|#)/i.test(href)) return all;
+        const hit = published.get(`${repo}/${href.replace(/\.md$/, "").toLowerCase()}`);
+        return hit && href.endsWith(".md") ? `](/docs/${hit}${hash})` : `](${blob}/docs/${href.replace(/^\.\//, "")}${hash})`;
+      });
+      writeFileSync(join(dest, `${published.get(key)}.md`), `---
+title: ${JSON.stringify(title)}
+description: ${JSON.stringify(description)}
+order: ${base + i / 100}
+group: ${JSON.stringify(group)}
+source: ${JSON.stringify(`${blob}/docs/${file}`)}
+generatedOn: ${today}
+---
+
+<!-- Generated by scripts/refresh.mjs from ${repo}/docs/${file}@${sha.slice(0, 7)} on ${today}; do not edit: change the source. -->
+
+${body}
+
+---
+
+*From [\`${repo}/docs/${file}\`](${blob}/docs/${file}) at commit \`${sha.slice(0, 7)}\`, made into this page on ${today}.*
+`);
+      n++;
+    }
+  }
+  console.error(`concepts: ${n} documents`);
 }
