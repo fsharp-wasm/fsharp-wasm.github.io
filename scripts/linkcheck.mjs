@@ -7,6 +7,13 @@
 import { appendFileSync } from 'node:fs';
 
 const base = (process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4321').replace(/\/$/, '');
+// known faults of other people's documents, each with the day it was seen: shown, not red.  Remove the line when the source is fixed.
+const known = new Map([
+  [
+    'https://github.com/nickhutchinson/nickhutchinson.github.io/releases',
+    'link in docs/faq.md of the compiler, seen 2027-01-01',
+  ],
+]);
 const internalOnly = process.argv.includes('--internal-only');
 const get = async (u, method = 'GET') => {
   try {
@@ -54,6 +61,10 @@ await Promise.all(
       let r = await get(u, internal ? 'GET' : 'HEAD');
       if (!internal && (r.status >= 400 || r.status === 0)) r = await get(u);
       if (r.status === 200 || (r.status >= 200 && r.status < 400)) continue;
+      if (known.has(u)) {
+        warn.push({ url: u, status: `${r.status} (known: ${known.get(u)})`, on: refs.get(u).replace(base, '') || '/' });
+        continue;
+      }
       const fatal = internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND';
       (fatal ? bad : warn).push({ url: u, status: r.status || r.err, on: refs.get(u).replace(base, '') || '/' });
     }

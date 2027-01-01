@@ -10,6 +10,7 @@ import { join } from 'node:path';
 const base = (process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4321').replace(/\/$/, '');
 const pages = ['/', '/docs/getting-started', '/sdk', '/releases', '/demos', '/status'];
 const floor = { performance: 90, accessibility: 95, 'best-practices': 90, seo: 95 }; // percent; measured 2027-01-01 on the live site: 100 / 96-100 / 96-100 / 100
+const maxCls = 0.1; // "good" by Web Vitals; the site is meant to have no layout shift
 const out = mkdtempSync(join(tmpdir(), 'lh-'));
 const rows = [];
 let red = 0;

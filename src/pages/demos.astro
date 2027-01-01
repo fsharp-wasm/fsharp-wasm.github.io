@@ -80,7 +80,7 @@ const groups: Array<{ group: DemoGroup; tagline: string; title: string; subtitle
     columns={2}
     items={notLive.map((n) => ({
       title: n.title,
-      description: `${n.what}. Source: <a href="${sourceUrl(n.source.repo, n.source.path)}">${n.source.repo}</a>.`,
+      description: `${n.what}. Source: <a href="${sourceUrl(n.source.repo, n.source.path).replace('/tree/main/', '/tree/develop/')}">${n.source.repo}</a>.`,
       icon: 'tabler:clock',
     }))}
   />
