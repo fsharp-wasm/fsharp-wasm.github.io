@@ -58,7 +58,8 @@
     "Fable.Compiler",
     "Fable.Transforms",
     "WasmGc"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "WasmGc",
@@ -82,7 +83,8 @@
     "WasmGc.Ir",
     "WasmGc.Patterns",
     "WasmGc.Quotations"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Core",
@@ -95,7 +97,8 @@
    "files": 19,
    "lines": 2726,
    "apps": 12,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Interop",
@@ -108,7 +111,8 @@
    "files": 0,
    "lines": 0,
    "apps": null,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharpWasmRuntime",
@@ -121,7 +125,8 @@
    "files": 32,
    "lines": 2181,
    "apps": 12,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.8-preview"
   },
   {
    "name": "FSharpWasmRuntime.Accounts",
@@ -136,7 +141,8 @@
    "apps": 1,
    "uses": [
     "FSharpWasmRuntime"
-   ]
+   ],
+   "nuget": "0.2.8-preview"
   },
   {
    "name": "FSharpWasmRuntime.Store",
@@ -151,7 +157,8 @@
    "apps": 6,
    "uses": [
     "FSharpWasmRuntime"
-   ]
+   ],
+   "nuget": "0.2.8-preview"
   },
   {
    "name": "FSharp.Wasm.Data",
@@ -164,7 +171,8 @@
    "files": 12,
    "lines": 1643,
    "apps": 13,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Documents",
@@ -182,7 +190,8 @@
     "FSharp.Wasm.Edit",
     "FSharp.Wasm.Markdown",
     "FSharp.Wasm.Review"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Edit",
@@ -195,7 +204,8 @@
    "files": 4,
    "lines": 770,
    "apps": 11,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Formula",
@@ -212,7 +222,8 @@
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Graph"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Frame",
@@ -228,7 +239,8 @@
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Data"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Graph",
@@ -244,7 +256,8 @@
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Persist"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Info",
@@ -260,7 +273,8 @@
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Graph"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Info.Markdown",
@@ -278,7 +292,8 @@
     "FSharp.Wasm.Graph",
     "FSharp.Wasm.Info",
     "FSharp.Wasm.Markdown"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Live",
@@ -295,7 +310,8 @@
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Frame",
     "FSharp.Wasm.Graph"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Markdown",
@@ -308,7 +324,8 @@
    "files": 5,
    "lines": 631,
    "apps": 2,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Persist",
@@ -324,7 +341,8 @@
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Data"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Registers",
@@ -341,7 +359,8 @@
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Graph",
     "FSharp.Wasm.Icons"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Review",
@@ -361,7 +380,8 @@
     "FSharp.Wasm.Graph",
     "FSharp.Wasm.Markdown",
     "FSharp.Wasm.Store"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Auth",
@@ -377,7 +397,8 @@
    "uses": [
     "FSharp.Wasm.Host",
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Components",
@@ -393,7 +414,8 @@
    "uses": [
     "FSharp.Wasm.Ghost",
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Contract",
@@ -408,7 +430,8 @@
    "apps": 0,
    "uses": [
     "FSharp.Wasm.Host"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Dev",
@@ -426,7 +449,8 @@
     "FSharp.Wasm.Observability",
     "FSharp.Wasm.Protocol",
     "FSharp.Wasm.Sdk"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Ghost",
@@ -441,7 +465,8 @@
    "apps": 0,
    "uses": [
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Host",
@@ -456,7 +481,8 @@
    "apps": 0,
    "uses": [
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Observability",
@@ -471,7 +497,8 @@
    "apps": 0,
    "uses": [
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Protocol",
@@ -484,7 +511,8 @@
    "files": 4,
    "lines": 485,
    "apps": 0,
-   "uses": []
+   "uses": [],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Reactive",
@@ -500,7 +528,8 @@
    "uses": [
     "FSharp.Wasm.Ghost",
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Sdk",
@@ -516,7 +545,8 @@
    "uses": [
     "FSharp.Wasm.Host",
     "FSharp.Wasm.Protocol"
-   ]
+   ],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Server",
@@ -529,7 +559,8 @@
    "files": 3,
    "lines": 376,
    "apps": 3,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Server.Api",
@@ -544,7 +575,8 @@
    "apps": 0,
    "uses": [
     "FSharp.Wasm.Server"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Server.Graph",
@@ -559,7 +591,8 @@
    "apps": 2,
    "uses": [
     "FSharp.Wasm.Server"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Server.Host",
@@ -574,7 +607,8 @@
    "apps": 2,
    "uses": [
     "FSharp.Wasm.Server"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Accounts",
@@ -590,7 +624,8 @@
    "uses": [
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Store"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Api",
@@ -605,7 +640,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Persist"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Store",
@@ -620,7 +656,8 @@
    "apps": 6,
    "uses": [
     "FSharp.Wasm.Data"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Store.Files",
@@ -635,7 +672,8 @@
    "apps": 2,
    "uses": [
     "FSharp.Wasm.Store"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Actors",
@@ -650,7 +688,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Core"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Sim",
@@ -666,7 +705,8 @@
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Persist"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Design",
@@ -682,7 +722,8 @@
    "uses": [
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Ui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Icons",
@@ -695,7 +736,8 @@
    "files": 2,
    "lines": 227,
    "apps": 10,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Ui",
@@ -708,7 +750,8 @@
    "files": 6,
    "lines": 963,
    "apps": 2,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "GlyphAura",
@@ -721,7 +764,8 @@
    "files": 15,
    "lines": 2262,
    "apps": null,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.8-preview"
   },
   {
    "name": "FSharp.Graphics.Canvas",
@@ -739,7 +783,8 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Core",
@@ -754,7 +799,8 @@
    "apps": 11,
    "uses": [
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Host",
@@ -773,7 +819,8 @@
     "FSharp.Graphics.Render",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Host.Skia",
@@ -788,7 +835,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Graphics.Host"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Host.Window",
@@ -806,7 +854,8 @@
     "FSharp.Graphics.Host.Skia",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Icons",
@@ -824,7 +873,8 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Interact",
@@ -839,7 +889,8 @@
    "apps": 11,
    "uses": [
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Primitives",
@@ -855,7 +906,8 @@
    "uses": [
     "FSharp.Graphics.Core",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Render",
@@ -873,7 +925,8 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Scene",
@@ -890,7 +943,8 @@
     "FSharp.Graphics.Core",
     "FSharp.Graphics.Primitives",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.SceneDsl",
@@ -908,7 +962,8 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Tea",
@@ -927,7 +982,8 @@
     "FSharp.Graphics.Render",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Widgets",
@@ -946,7 +1002,8 @@
     "FSharp.Graphics.Scene",
     "FSharp.Graphics.SceneDsl",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Math",
@@ -959,7 +1016,8 @@
    "files": 9,
    "lines": 502,
    "apps": 12,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Charts",
@@ -977,7 +1035,8 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Charts.Live",
@@ -993,7 +1052,8 @@
    "uses": [
     "FSharp.Graphics.Charts",
     "FSharp.Graphics.Diagrams"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Diagrams",
@@ -1008,7 +1068,8 @@
    "apps": 2,
    "uses": [
     "FSharp.Graphics.Charts"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Figures",
@@ -1024,7 +1085,8 @@
    "uses": [
     "FSharp.Graphics.Diagrams",
     "FSharp.Graphics.Plot"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Plot",
@@ -1043,7 +1105,8 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Graphics.Plot.Live",
@@ -1059,7 +1122,8 @@
    "uses": [
     "FSharp.Graphics.Charts.Live",
     "FSharp.Graphics.Plot"
-   ]
+   ],
+   "nuget": "0.2.6-preview"
   },
   {
    "name": "FSharp.Graphics.World",
@@ -1074,7 +1138,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Graphics.Figures"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui",
@@ -1087,7 +1152,8 @@
    "files": 28,
    "lines": 5264,
    "apps": 10,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Accounts",
@@ -1102,7 +1168,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Gui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Brand",
@@ -1117,7 +1184,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Gui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Charts",
@@ -1132,7 +1200,8 @@
    "apps": 3,
    "uses": [
     "FSharp.Gui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Document",
@@ -1147,7 +1216,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Gui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Markdown",
@@ -1162,7 +1232,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Gui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Qr",
@@ -1177,7 +1248,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Gui"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Gui.Review",
@@ -1193,7 +1265,8 @@
    "uses": [
     "FSharp.Gui",
     "FSharp.Gui.Document"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "Wasmecto",
@@ -1206,7 +1279,8 @@
    "files": 5,
    "lines": 491,
    "apps": null,
-   "uses": []
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Payroll",
@@ -1221,7 +1295,8 @@
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Data"
-   ]
+   ],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Qr",
@@ -1234,50 +1309,8 @@
    "files": 1,
    "lines": 280,
    "apps": 1,
-   "uses": []
-  },
-  {
-   "name": "FSharp.Wasm.Finance.Http",
-   "layer": "finance-connectors",
-   "repo": "fsharp-wasm-finance-connectors",
-   "path": "src/FSharp.Wasm.Finance.Http/FSharp.Wasm.Finance.Http.fsproj",
-   "packed": true,
-   "group": "Domain libraries",
-   "does": "Calls to payment and tax providers in continuation style, as WebAssembly GC needs them: the transport is a function, so the same code runs under .NET, in Node and in a test.",
-   "files": 1,
-   "lines": 152,
-   "apps": null,
-   "uses": []
-  },
-  {
-   "name": "FSharp.Wasm.Finance.MobileMoney",
-   "layer": "finance-connectors",
-   "repo": "fsharp-wasm-finance-connectors",
-   "path": "src/FSharp.Wasm.Finance.MobileMoney/FSharp.Wasm.Finance.MobileMoney.fsproj",
-   "packed": true,
-   "group": "Domain libraries",
-   "does": "Mobile money of Zambia behind one interface: MTN MoMo, Airtel Money, and Zamtel (and the others) through pawaPay.",
-   "files": 5,
-   "lines": 557,
-   "apps": null,
-   "uses": [
-    "FSharp.Wasm.Finance.Http"
-   ]
-  },
-  {
-   "name": "FSharp.Wasm.Finance.SmartInvoice",
-   "layer": "finance-connectors",
-   "repo": "fsharp-wasm-finance-connectors",
-   "path": "src/FSharp.Wasm.Finance.SmartInvoice/FSharp.Wasm.Finance.SmartInvoice.fsproj",
-   "packed": true,
-   "group": "Domain libraries",
-   "does": "Zambia Revenue Authority Smart Invoice: tax categories, the invoice, and the requests and answers of a VSDC.",
-   "files": 4,
-   "lines": 497,
-   "apps": null,
-   "uses": [
-    "FSharp.Wasm.Finance.Http"
-   ]
+   "uses": [],
+   "nuget": "0.2.7-preview"
   },
   {
    "name": "FSharp.Wasm.Medical",
@@ -1290,7 +1323,8 @@
    "files": 3,
    "lines": 254,
    "apps": null,
-   "uses": []
+   "uses": [],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Plc",
@@ -1303,7 +1337,8 @@
    "files": 8,
    "lines": 3266,
    "apps": null,
-   "uses": []
+   "uses": [],
+   "nuget": null
   },
   {
    "name": "FSharp.Wasm.Telemetry",
@@ -1316,7 +1351,9 @@
    "files": 4,
    "lines": 354,
    "apps": null,
-   "uses": []
+   "uses": [],
+   "nuget": "0.1.1-preview"
   }
- ]
+ ],
+ "nugetCheckedOn": "2027-01-01"
 }

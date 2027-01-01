@@ -129,5 +129,5 @@ export const footerData = {
       href: 'https://github.com/fsharp-wasm',
     },
   ],
-  footNote: `Brought to you by the <a class="text-violet-600 underline dark:text-violet-400" href="https://github.com/fsharp-wasm">fsharp-wasm organization</a>. Sponsored by <a class="text-violet-600 underline dark:text-violet-400" href="https://www.amano.services/" target="_blank" rel="noopener">Amano Services</a>.`,
+  footNote: `Brought to you by the <a class="text-violet-600 underline dark:text-violet-400" href="https://github.com/fsharp-wasm">fsharp-wasm organization</a>. Sponsored by Amano Services.`,
 };
