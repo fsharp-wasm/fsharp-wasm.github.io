@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
-const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts").split(","));
+const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts,demos").split(","));
 const root = resolve(arg("root") ?? join(process.env.RUNNER_TEMP ?? join(site, ".cache"), "fw-root"));
 const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
@@ -229,4 +229,25 @@ ${body}
     }
   }
   console.error(`concepts: ${n} documents`);
+}
+
+if (only.has("demos")) {
+  // Which demos answer today, and when their site was deployed (the Last-Modified of the page: GitHub Pages sets it when the site is published).  The list of demos is src/data/catalog.ts.
+  const { demos, notLive, demoUrl } = await import(join(site, "src/data/catalog.ts"));
+  const probe = async (url) => {
+    for (let t = 1; ; t++) {
+      try {
+        const r = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(20000) });
+        const lm = r.headers.get("last-modified");
+        return { status: r.status, deployed: r.ok && lm ? new Date(lm).toISOString().slice(0, 10) : null };
+      } catch (e) { if (t === 3) return { status: 0, deployed: null }; await new Promise((ok) => setTimeout(ok, 1500 * t)); }
+    }
+  };
+  const out = {};
+  for (const d of demos) out[d.id] = await probe(demoUrl(d));
+  const missing = {};
+  for (const n of notLive) missing[n.title] = await probe(n.url);
+  save("demos-live.json", { generatedOn: today, demos: out, notLive: missing });
+  const bad = Object.entries(out).filter(([, v]) => v.status !== 200).map(([k, v]) => `${k} ${v.status}`);
+  console.error(`demos-live.json: ${demos.length} demos, ${bad.length} not answering${bad.length ? ": " + bad.join(", ") : ""}; not live: ${Object.entries(missing).map(([k, v]) => `${k} ${v.status}`).join(", ")}`);
 }
