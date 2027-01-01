@@ -86,7 +86,7 @@ export const footerData = {
         { text: 'Discussions', href: 'https://github.com/fsharp-wasm/fsharp-wasm/discussions' },
         {
           text: 'Contributing',
-          href: 'https://github.com/fsharp-wasm/fsharp-wasm/blob/main/CONTRIBUTING.md',
+          href: getPermalink('/docs/contributing'),
         },
         {
           text: 'Security',
