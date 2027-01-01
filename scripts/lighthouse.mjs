@@ -13,6 +13,7 @@ const floor = { performance: 90, accessibility: 95, 'best-practices': 90, seo: 9
 const maxCls = 0.1; // "good" by Web Vitals; the site is meant to have no layout shift
 const out = mkdtempSync(join(tmpdir(), 'lh-'));
 const rows = [];
+const shifts = [];
 let red = 0;
 for (const path of pages)
   for (const preset of ['mobile', 'desktop']) {
@@ -35,8 +36,13 @@ for (const path of pages)
     const r = JSON.parse(readFileSync(file, 'utf8'));
     const sc = Object.fromEntries(Object.keys(floor).map((k) => [k, Math.round(r.categories[k].score * 100)]));
     const low = Object.keys(floor).filter((k) => sc[k] < floor[k]);
-    if (low.length) red++;
     const a = r.audits;
+    const cls = a["cumulative-layout-shift"].numericValue;
+    if (cls > maxCls) {
+      low.push(`CLS ${cls.toFixed(3)} > ${maxCls}`);
+      for (const i of a["layout-shifts"]?.details?.items ?? []) shifts.push(`- ${preset} ${path}: ${i.score.toFixed(3)} \`${(i.node?.selector ?? "").slice(0, 120)}\``);
+    }
+    if (low.length) red++;
     rows.push(
       `| ${path} | ${preset} | ${Object.keys(floor)
         .map((k) => (sc[k] < floor[k] ? `**${sc[k]}**` : sc[k]))
@@ -55,6 +61,8 @@ const report = [
   '| page | device | perf | a11y | best practices | SEO | LCP | CLS | TBT | |',
   '|---|---|---|---|---|---|---|---|---|---|',
   ...rows,
+  '',
+  ...(shifts.length ? ['#### What shifted', '', ...shifts] : []),
   '',
 ].join('\n');
 console.log(report);

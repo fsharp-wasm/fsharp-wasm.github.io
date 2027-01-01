@@ -45,7 +45,7 @@ for (const p of pages) {
   for (const m of (await r.text()).matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
     if (/^(mailto:|tel:|data:|javascript:)/.test(m[1])) continue;
     try {
-      const u = new URL(m[1].replaceAll('&amp;', '&'), p).href;
+      const u = new URL(m[1].replaceAll('&amp;', '&'), p).href.replace(/^https:\/\/fsharp-wasm\.github\.io(?=\/|$)/, base); // the site's own address is the copy that is being checked
       if (!refs.has(u)) refs.set(u, p);
     } catch {
       /* not a URL */
@@ -65,7 +65,9 @@ await Promise.all(
         warn.push({ url: u, status: `${r.status} (known: ${known.get(u)})`, on: refs.get(u).replace(base, '') || '/' });
         continue;
       }
-      const fatal = internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND';
+      // the repository's own files on main are not there before the pull request has merged (new generated pages)
+      const ownMain = u.startsWith('https://github.com/fsharp-wasm/fsharp-wasm.github.io/blob/main/');
+      const fatal = !ownMain && (internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND');
       (fatal ? bad : warn).push({ url: u, status: r.status || r.err, on: refs.get(u).replace(base, '') || '/' });
     }
   })
