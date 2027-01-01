@@ -20,6 +20,7 @@ interface Workflow {
   branches?: string[];
 }
 interface Entry {
+  about?: string;
   workflows: Workflow[];
   gate?: string;
 }
@@ -27,7 +28,7 @@ interface Entry {
 const org = status.org;
 const entries = status.repos as Record<string, Entry>;
 const projects = layers.flatMap((l) => l.projects);
-const describe = (repo: string) => projects.find((p) => p.repo === repo)?.what ?? 'The source of this site.';
+const describe = (repo: string, e: Entry) => e.about ?? projects.find((p) => p.repo === repo)?.what ?? (repo === `${org}.github.io` ? 'The source of this site.' : '');
 
 // the badge of one workflow on one branch: an image GitHub draws from the last run, linking to the runs on that branch
 const badge = (repo: string, w: Workflow, branch: string) => {
@@ -41,11 +42,11 @@ const cell = (repo: string, e: Entry, branch: string) => {
 };
 const runs = (e: Entry) =>
   e.workflows.length
-    ? e.workflows.map((w) => `<strong>${w.name}</strong>: ${w.what}`).join('<br>')
+    ? e.workflows.map((w) => (w.what === w.name ? `<strong>${w.name}</strong>` : `<strong>${w.name}</strong>: ${w.what}`)).join('<br>')
     : (e.gate ?? '');
 
 const rows = Object.entries(entries).map(([repo, e]) => [
-  `<a class="underline" href="https://github.com/${org}/${repo}">${repo}</a><span class="block max-w-xs whitespace-normal text-sm font-normal text-muted">${describe(repo)}</span>`,
+  `<a class="underline" href="https://github.com/${org}/${repo}">${repo}</a><span class="block max-w-xs whitespace-normal text-sm font-normal text-muted">${describe(repo, e)}</span>`,
   cell(repo, e, 'develop'),
   cell(repo, e, 'main'),
   runs(e),
@@ -64,7 +65,7 @@ const rows = Object.entries(entries).map(([repo, e]) => [
   <Table
     tagline="Continuous integration"
     title="The workflows, branch by branch"
-    subtitle={`Written ${status.updatedOn}. A dash is a branch the workflow does not run on, or a repository that has none.`}
+    subtitle={`The list of repositories and workflows was read from the repositories on ${status.updatedOn}. A dash is a branch the workflow does not run on, or a repository that has none.`}
     columns={['Repository', 'develop', 'main', 'What it runs']}
     rows={rows}
     note={'The forks of the F# compiler and of Fable keep the workflows of their upstream and are not badged here. A badge that shows "no status" has not run on that branch yet.'}
