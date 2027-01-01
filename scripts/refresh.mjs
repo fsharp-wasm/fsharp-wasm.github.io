@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
-const only = new Set((arg("only") ?? "sdk,releases,docs,status").split(","));
+const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog").split(","));
 const root = resolve(arg("root") ?? join(process.env.RUNNER_TEMP ?? join(site, ".cache"), "fw-root"));
 const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
@@ -147,4 +147,18 @@ if (only.has("status")) {
   }
   save("status.json", { ...old, updatedOn: today, repos: out });
   console.error(`status.json: ${Object.keys(out).length} repositories, ${Object.values(out).reduce((n, e) => n + e.workflows.length, 0)} workflows`);
+}
+
+if (only.has("changelog")) {
+  // The sections of every CHANGELOG.md: `## [version] - date (note)` up to the next `## `.  The unreleased part is not kept (it changes with every commit; the page links the file).
+  const out = {};
+  for (const r of repos) {
+    const f = join(root, r.name.toLowerCase(), "CHANGELOG.md");
+    if (!existsSync(f)) continue;
+    const parts = readFileSync(f, "utf8").split(/^## /m).slice(1);
+    const sections = parts.map((p) => { const [head, ...body] = p.split("\n"); const m = head.match(/^\[([^\]]+)\](?: - (\d{4}-\d{2}-\d{2}))?\s*(.*)$/); return m && { version: m[1], date: m[2] ?? null, note: m[3], text: body.join("\n").trim() }; }).filter((x) => x && x.version !== "Unreleased");
+    if (sections.length) out[r.name] = sections;
+  }
+  save("changelog.json", { generatedOn: today, repos: out });
+  console.error(`changelog.json: ${Object.values(out).reduce((n, s) => n + s.length, 0)} sections in ${Object.keys(out).length} repositories`);
 }

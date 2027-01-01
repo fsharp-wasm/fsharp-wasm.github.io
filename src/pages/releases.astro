@@ -3,7 +3,9 @@ import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import data from '~/data/releases.json';
+import changelog from '~/data/changelog.json';
 
 const metadata = {
   title: 'Releases',
@@ -18,6 +20,13 @@ const versions = [...new Set(data.releases.map((r) => r.tag))].map((tag) => {
   return { tag, date: rels.map((r) => r.date).sort()[0], rels: rels.sort((a, b) => (a.repo === 'fsharp-wasm' ? -1 : b.repo === 'fsharp-wasm' ? 1 : a.repo.localeCompare(b.repo))) };
 }).sort((a, b) => b.date.localeCompare(a.date) || b.tag.localeCompare(a.tag, 'en', { numeric: true }));
 // the tag before this one in the same repository, for the compare link
+// what a release carried: the section of the CHANGELOG.md of its repository that is named by its tag (`## [0.2.8-preview] - date`), where the repository has one
+const md = await createMarkdownProcessor();
+const carried = new Map<string, { html: string; note: string }>();
+for (const r of data.releases) {
+  const sec = (changelog.repos as Record<string, { version: string; note: string; text: string }[]>)[r.repo]?.find((x) => `v${x.version}` === r.tag);
+  if (sec) carried.set(`${r.repo} ${r.tag}`, { html: (await md.render(sec.text)).code, note: sec.note });
+}
 const key = (r: Rel) => `${r.date} ${r.tag}`;
 const previous = (r: Rel) => data.releases.filter((x) => x.repo === r.repo && key(x) < key(r)).sort((a, b) => key(b).localeCompare(key(a)))[0];
 const compare = (r: Rel) => { const p = previous(r); return p ? `${org}/${r.repo}/compare/${p.tag}...${r.tag}` : null; };
@@ -32,10 +41,10 @@ const compare = (r: Rel) => { const p = previous(r); return p ? `${org}/${r.repo
 
   <WidgetWrapper id="notes">
     <p class="max-w-3xl mx-auto text-muted">
-      What a release carried is in the changes between two tags (the link after each release), and in the <code>CHANGELOG.md</code> of the
-      <a href={`${org}/fsharp-wasm/blob/main/CHANGELOG.md`}>compiler</a> and of the <a href={`${org}/fsharp-wasm-core/blob/main/CHANGELOG.md`}>core</a>. Those changelogs keep one
-      list of what is not released yet and do not have a section per version; the notes GitHub writes for a release only count commits. So this page lists the facts it can read: the
-      version, the day, the repositories and the links.
+      Where a repository keeps a <code>CHANGELOG.md</code> with a section per release, the section is shown under the release ({`${changelog.generatedOn}`}; the compiler and the core have them from 0.2.8 on,
+      and a section may say which earlier releases it covers). Elsewhere the notes GitHub writes only count commits, so this page lists what it can read: the version, the day, the
+      repository and the links. What is not released yet is in the changelog itself:
+      <a href={`${org}/fsharp-wasm/blob/develop/CHANGELOG.md`}>compiler</a>, <a href={`${org}/fsharp-wasm-core/blob/develop/CHANGELOG.md`}>core</a>.
     </p>
   </WidgetWrapper>
 
@@ -51,6 +60,12 @@ const compare = (r: Rel) => { const p = previous(r); return p ? `${org}/${r.repo
                 {r.date}
                 {compare(r) && <span> · <a class="inline-block py-3" href={compare(r)!}>changes since {previous(r)!.tag}</a></span>}
               </span>
+              {carried.has(`${r.repo} ${r.tag}`) && (
+                <details class="basis-full mt-2">
+                  <summary class="cursor-pointer py-3 text-sm font-semibold">What it carried{carried.get(`${r.repo} ${r.tag}`)!.note ? ` ${carried.get(`${r.repo} ${r.tag}`)!.note}` : ''}</summary>
+                  <div class="carried text-sm" set:html={carried.get(`${r.repo} ${r.tag}`)!.html} />
+                </details>
+              )}
             </li>
           ))}
         </ul>
@@ -58,3 +73,11 @@ const compare = (r: Rel) => { const p = previous(r); return p ? `${org}/${r.repo
     ))
   }
 </Layout>
+
+<style is:global>
+  .carried h3, .carried h4 { font-weight: 600; margin: 0.9rem 0 0.3rem; }
+  .carried ul { list-style: disc; padding-left: 1.25rem; margin: 0.3rem 0; }
+  .carried li { margin: 0.35rem 0; }
+  .carried code { font-size: 0.85em; overflow-wrap: anywhere; }
+  .carried p { margin: 0.4rem 0; }
+</style>
