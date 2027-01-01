@@ -21,7 +21,7 @@ jobs:
       - name: Generate the data
         run: |
           set -o pipefail
-          node scripts/refresh.mjs --only=sdk,releases,docs,status,changelog,concepts,demos 2>&1 | tee refresh.log
+          node scripts/refresh.mjs --only=sdk,releases,docs,status,changelog,concepts,demos,brand 2>&1 | tee refresh.log
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Build

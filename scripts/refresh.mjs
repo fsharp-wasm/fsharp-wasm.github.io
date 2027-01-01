@@ -9,14 +9,14 @@
 // from the tools of the compiler repository (tools/stack-map), run over the checkouts; a library gets a nuget.org link only when nuget.org answers for it.
 // GITHUB_TOKEN, when set, is used for the rate limit only.  Every file written carries the day it was generated on.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
-const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts,demos").split(","));
+const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts,demos,brand").split(","));
 const root = resolve(arg("root") ?? join(process.env.RUNNER_TEMP ?? join(site, ".cache"), "fw-root"));
 const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
@@ -270,4 +270,17 @@ if (only.has("demos")) {
   save("demos-live.json", { generatedOn: today, demos: out, notLive: missing });
   const bad = Object.entries(out).filter(([, v]) => v.status !== 200).map(([k, v]) => `${k} ${v.status}`);
   console.error(`demos-live.json: ${demos.length} demos, ${bad.length} not answering${bad.length ? ": " + bad.join(", ") : ""}; not live: ${Object.entries(missing).map(([k, v]) => `${k} ${v.status}`).join(", ")}`);
+}
+
+if (only.has("brand")) {
+  // The design tokens are made in fsharp-wasm-core (design/tokens.json and tokens.css, FSharp.Wasm.Design); the page /brand, the downloads and the page's contrast table read the copies.
+  const core = join(root, "fsharp-wasm-core");
+  const d = join(core, "design");
+  copyFileSync(join(d, "tokens.json"), data("brand-tokens.json"));
+  mkdirSync(join(site, "public/brand"), { recursive: true });
+  for (const f of ["tokens.json", "tokens.css"]) copyFileSync(join(d, f), join(site, "public/brand", f));
+  const commit = git(core, "log", "-1", "--format=%H %cs", "--", "design/tokens.json").trim().split(" ");
+  // a shallow checkout knows only its head: the commit then is the head's, which is said
+  save("brand-source.json", { repo: "fsharp-wasm-core", commit: commit[0] || git(core, "rev-parse", "HEAD").trim(), date: commit[1] ?? today, generatedOn: today });
+  console.error(`brand: tokens of fsharp-wasm-core@${(commit[0] ?? "").slice(0, 7)}`);
 }

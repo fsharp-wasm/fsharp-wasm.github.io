@@ -4,9 +4,10 @@ import HeroText from '~/components/widgets/HeroText.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import tokens from '~/data/brand-tokens.json';
+import source from '~/data/brand-source.json';
 
-// The values on this page are design/tokens.json of fsharp-wasm-core (FSharp.Wasm.Design, commit d637971, 2026-11-24), copied here and to /brand/tokens.json
-// and /brand/tokens.css.  Change them there (docs/design.md says how), generate, and copy the two files again.
+// The values on this page are design/tokens.json of fsharp-wasm-core (FSharp.Wasm.Design), copied by `node scripts/refresh.mjs --only=brand` here and to /brand/tokens.json
+// and /brand/tokens.css (src/data/brand-source.json says from which commit).  Change them there (docs/design.md says how); never here.
 const metadata = {
   title: 'Brand',
   description:
@@ -25,6 +26,26 @@ const ramps = Object.entries(theme.ramps);
 const steps = Object.keys(ramps[0][1]);
 const roleNames = Object.keys(theme.light);
 const ratio = (n: number) => n.toFixed(2);
+
+// WCAG 2.x contrast, computed here from the colours of the two roles, so that the table cannot say more than the colours do.  The build stops when a pair is under its minimum
+// or when the number that the tokens file states for it is not what the colours give (a token changed without its check being made again).
+const channel = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => channel(parseInt(hex.slice(i, i + 2), 16)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (fore: string, back: string) => {
+  const [a, b] = [luminance(fore), luminance(back)].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05);
+};
+const checks = theme.checks.map((c) => ({ ...c, light: contrast(theme.light[c.fore], theme.light[c.back]), dark: contrast(theme.dark[c.fore], theme.dark[c.back]) }));
+const faults = theme.checks.flatMap((c, i) =>
+  modes.flatMap((m) => [
+    ...(checks[i][m] < c.minimum ? [`${c.fore} on ${c.back} (${m}): ${checks[i][m].toFixed(2)} is under ${c.minimum}`] : []),
+    ...(Math.abs(checks[i][m] - c[m]) > 0.02 ? [`${c.fore} on ${c.back} (${m}): the tokens state ${c[m]}, the colours give ${checks[i][m].toFixed(2)}`] : []),
+  ])
+);
+if (faults.length) throw new Error(`brand: contrast of the tokens\n${faults.join('\n')}`);
 const px = (n: number) => `${n / 16}rem`;
 const sizes = Object.entries(theme.scale.size as Record<string, number>);
 const weights = Object.entries(theme.scale.weight as Record<string, number>);
@@ -115,6 +136,10 @@ const org = 'https://github.com/fsharp-wasm';
       ))}
     </div>
     <p class="mt-6 text-sm text-muted max-w-3xl">
+      The tokens are those of <a href={`${org}/${source.repo}/tree/${source.commit}/design`}>{source.repo} at commit <code>{source.commit.slice(0, 7)}</code></a>, read on {source.generatedOn}. Every ratio in the
+      contrast table is computed when the site is built, from the two colours; the build stops when a pair is under its minimum or when a stated ratio is not what the colours give.
+    </p>
+    <p class="mt-3 text-sm text-muted max-w-3xl">
       One decision the roles record: white on the violet used for text (500) is 4.23 : 1, which is not enough for a button label, so the fill of a button is a step darker (600 in the dark theme, 5.68 : 1) and the violet as text is a role of its own, <code>link</code>.
     </p>
   </WidgetWrapper>
@@ -125,22 +150,22 @@ const org = 'https://github.com/fsharp-wasm';
       <table class="w-full text-sm text-left">
         <thead class="text-xs uppercase text-muted">
           <tr>
-            <th class="py-2 pr-4">Foreground</th>
-            <th class="py-2 pr-4">on</th>
-            <th class="py-2 pr-4 hidden md:table-cell">For</th>
-            <th class="py-2 pr-4 text-right">Min</th>
-            <th class="py-2 pr-4 text-right">Light</th>
+            <th class="py-2 pr-2 md:pr-4">Foreground</th>
+            <th class="py-2 pr-2 md:pr-4">on</th>
+            <th class="py-2 pr-2 md:pr-4 hidden md:table-cell">For</th>
+            <th class="py-2 pr-2 md:pr-4 text-right">Min</th>
+            <th class="py-2 pr-2 md:pr-4 text-right">Light</th>
             <th class="py-2 text-right">Dark</th>
           </tr>
         </thead>
         <tbody>
-          {theme.checks.map((c) => (
+          {checks.map((c) => (
             <tr class="border-t border-black/10 dark:border-white/10">
-              <td class="py-2 pr-4 font-medium">{c.fore}</td>
-              <td class="py-2 pr-4">{c.back}</td>
-              <td class="py-2 pr-4 text-muted hidden md:table-cell">{c.why}</td>
-              <td class="py-2 pr-4 text-right tabular-nums">{c.minimum.toFixed(1)}</td>
-              <td class="py-2 pr-4 text-right tabular-nums">
+              <td class="py-2 pr-2 md:pr-4 font-medium">{c.fore}</td>
+              <td class="py-2 pr-2 md:pr-4">{c.back}</td>
+              <td class="py-2 pr-2 md:pr-4 text-muted hidden md:table-cell">{c.why}</td>
+              <td class="py-2 pr-2 md:pr-4 text-right tabular-nums">{c.minimum.toFixed(1)}</td>
+              <td class="py-2 pr-2 md:pr-4 text-right tabular-nums">
                 <span class="inline-flex items-center gap-2 justify-end">
                   <span class="px-1.5 rounded text-xs font-semibold" style={`background:${theme.light[c.back]};color:${theme.light[c.fore]};border:1px solid ${theme.light.line}`}>Aa</span>
                   {ratio(c.light)}
@@ -252,7 +277,7 @@ const org = 'https://github.com/fsharp-wasm';
   <WidgetWrapper id="use" containerClass="max-w-6xl">
     <Headline tagline="Use it" title="Tokens for a page, a canvas and an email" subtitle="The source is the F# library FSharp.Wasm.Design in fsharp-wasm-core; the files below are what it generates." />
     <div class="grid gap-6 md:grid-cols-2">
-      <div>
+      <div class="min-w-0">
         <h3 class="font-semibold mb-2 font-heading">CSS</h3>
         <pre class="rounded-xl p-4 text-sm overflow-x-auto bg-black/5 dark:bg-white/5"><code>{`<link rel="stylesheet" href="/brand/tokens.css">
 
@@ -263,7 +288,7 @@ const org = 'https://github.com/fsharp-wasm';
   padding: var(--fw-space-4);
 }`}</code></pre>
       </div>
-      <div>
+      <div class="min-w-0">
         <h3 class="font-semibold mb-2 font-heading">F#</h3>
         <pre class="rounded-xl p-4 text-sm overflow-x-auto bg-black/5 dark:bg-white/5"><code>{`open FSharp.Wasm.Design
 
