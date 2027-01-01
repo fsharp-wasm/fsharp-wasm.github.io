@@ -89,6 +89,23 @@ if (only.has("docs")) {
   const dedent = (t) => { const ls = t.replace(/\n+$/, "").split("\n"); const n = Math.min(...ls.filter(Boolean).map((l) => l.match(/^ */)[0].length)); return ls.map((l) => l.slice(n)).join("\n"); };
   const why = dedent(m[1].replace(/^ *# ?/gm, ""));
   const src = `https://github.com/${org}/fsharp-wasm/blob/${sha}`;
+  // the record of the last run by hand (src/data/verified.json), shown first and dated; the page claims nothing that it does not say
+  const v = JSON.parse(readFileSync(data("verified.json"), "utf8"));
+  const verified = `## Verified on ${v.version}, ${v.on}
+
+Run by hand (${v.where}):
+
+\`\`\`bash
+${v.ran.join("\n")}
+\`\`\`
+
+${v.result}
+
+**What the run found:** ${v.findings.join(" ")}
+
+**Not verified:** ${v.notVerified.join("; ")}.
+
+`;
   // a relative link of the guide is a link into the compiler's repository at that commit (the guide is at docs/)
   const guide = readFileSync(join(c, "docs/getting-started.md"), "utf8").replace(/^# .*\n+/, "")
     .replace(/\]\((?![a-z]+:|\/|#)([^)\s#]+)(#[^)\s]*)?\)/gi, (_all, href, hash = "") => `](${src}/${href.startsWith("../") ? href.slice(3) : `docs/${href.replace(/^\.\//, "")}`}${hash})`);
@@ -105,9 +122,9 @@ tags:
 
 # Getting started
 
-*Made on ${today} from the compiler repository at commit [\`${sha.slice(0, 7)}\`](${src}). Nothing on this page is typed into the site.*
+*Made on ${today} from the compiler repository at commit [\`${sha.slice(0, 7)}\`](${src}). Nothing on this page is typed into the site except the record of the run by hand, which has its own day.*
 
-## The path that every release is tested on
+${verified}## The path that every release is tested on
 
 ${why}
 
