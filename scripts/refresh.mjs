@@ -51,9 +51,20 @@ const tool = (name, ...a) => JSON.parse(execFileSync("node", [join(root, "fsharp
 
 if (only.has("sdk")) {
   const sdk = tool("catalogue.mjs");
-  // nuget.org is asked for every packed library: no answer, no link
-  const nuget = async (name) => { const r = await fetch(`https://api.nuget.org/v3-flatcontainer/${name.toLowerCase()}/index.json`); return r.ok ? (await r.json()).versions.at(-1) : null; };
-  await Promise.all(sdk.libraries.map(async (l) => { l.nuget = l.packed ? await nuget(l.name) : null; }));
+  // nuget.org is asked for every packed library, a few at a time: 404 means "not published" (no link); any other failure is retried and then stops the run (a timeout is not "not published")
+  const nuget = async (name) => {
+    for (let t = 1; ; t++) {
+      try {
+        const r = await fetch(`https://api.nuget.org/v3-flatcontainer/${name.toLowerCase()}/index.json`, { signal: AbortSignal.timeout(20000) });
+        if (r.status === 404) return null;
+        if (r.ok) return (await r.json()).versions.at(-1);
+        throw new Error(`HTTP ${r.status}`);
+      } catch (e) { if (t === 4) throw new Error(`nuget.org for ${name}: ${e.message}`); await new Promise((ok) => setTimeout(ok, 2000 * t)); }
+    }
+  };
+  const queue = sdk.libraries.filter((l) => l.packed);
+  for (const l of sdk.libraries) l.nuget = null;
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let l; (l = queue.pop()); ) l.nuget = await nuget(l.name); }));
   save("sdk.json", { ...sdk, generatedOn: today, nugetCheckedOn: today });
   save("stack-map.json", { ...tool("stack-map.mjs"), generatedOn: today });
   console.error(`sdk.json: ${sdk.libraries.length} libraries, ${sdk.libraries.filter((l) => l.nuget).length} on nuget.org`);
