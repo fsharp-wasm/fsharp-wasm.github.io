@@ -1,0 +1,60 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import data from '~/data/releases.json';
+
+const metadata = {
+  title: 'Releases',
+  description: 'Every release of the fsharp-wasm platform: the version, the day, and which repositories released it. Generated from the GitHub releases.',
+};
+
+type Rel = (typeof data.releases)[number];
+const org = 'https://github.com/fsharp-wasm';
+// a platform release is one tag on every layer; the compiler's tag names it
+const versions = [...new Set(data.releases.map((r) => r.tag))].map((tag) => {
+  const rels = data.releases.filter((r) => r.tag === tag);
+  return { tag, date: rels.map((r) => r.date).sort()[0], rels: rels.sort((a, b) => (a.repo === 'fsharp-wasm' ? -1 : b.repo === 'fsharp-wasm' ? 1 : a.repo.localeCompare(b.repo))) };
+}).sort((a, b) => b.date.localeCompare(a.date) || b.tag.localeCompare(a.tag, 'en', { numeric: true }));
+// the tag before this one in the same repository, for the compare link
+const key = (r: Rel) => `${r.date} ${r.tag}`;
+const previous = (r: Rel) => data.releases.filter((x) => x.repo === r.repo && key(x) < key(r)).sort((a, b) => key(b).localeCompare(key(a)))[0];
+const compare = (r: Rel) => { const p = previous(r); return p ? `${org}/${r.repo}/compare/${p.tag}...${r.tag}` : null; };
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Releases"
+    title="What was released, and when"
+    subtitle={`${data.releases.length} releases of ${new Set(data.releases.map((r) => r.repo)).size} repositories, read from the GitHub releases on ${data.generatedOn}. The platform is released layer by layer at one version: the compiler, the base library and GlyphAura first, then graphics, the runtime, Wasmecto and the backend, then the GUI.`}
+  />
+
+  <WidgetWrapper id="notes">
+    <p class="max-w-3xl mx-auto text-muted">
+      What a release carried is in the changes between two tags (the link after each release), and in the <code>CHANGELOG.md</code> of the
+      <a href={`${org}/fsharp-wasm/blob/main/CHANGELOG.md`}>compiler</a> and of the <a href={`${org}/fsharp-wasm-core/blob/main/CHANGELOG.md`}>core</a>. Those changelogs keep one
+      list of what is not released yet and do not have a section per version; the notes GitHub writes for a release only count commits. So this page lists the facts it can read: the
+      version, the day, the repositories and the links.
+    </p>
+  </WidgetWrapper>
+
+  {
+    versions.map((v) => (
+      <WidgetWrapper id={v.tag}>
+        <Headline tagline={v.date} title={v.tag} subtitle={`${v.rels.length} ${v.rels.length === 1 ? 'repository' : 'repositories'}${v.rels.some((r) => r.prerelease) ? ', marked as a preview on GitHub' : ''}`} />
+        <ul class="max-w-3xl mx-auto grid gap-2">
+          {v.rels.map((r) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-x-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 px-4 py-3">
+              <a class="font-mono text-sm font-semibold inline-block py-3" href={r.url}>{r.repo}</a>
+              <span class="text-sm text-muted">
+                {r.date}
+                {compare(r) && <span> · <a class="inline-block py-3" href={compare(r)!}>changes since {previous(r)!.tag}</a></span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </WidgetWrapper>
+    ))
+  }
+</Layout>

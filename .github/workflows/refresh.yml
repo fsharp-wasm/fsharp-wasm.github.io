@@ -1,0 +1,35 @@
+name: Refresh check
+# Runs the generator of scripts/refresh.mjs on develop (when it or the workflow changes, and by hand) and builds the site from its result: red when the
+# generator or the build breaks, with the counts in the summary.  deploy.yml does the same on main before it publishes.
+on:
+  push:
+    branches: [ develop ]
+    paths: [ 'scripts/refresh.mjs', '.github/workflows/refresh.yml', 'src/pages/**', 'src/data/**' ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: 'npm'
+      - run: npm install --legacy-peer-deps
+      - name: Generate the data
+        run: |
+          set -o pipefail
+          node scripts/refresh.mjs --only=sdk,releases 2>&1 | tee refresh.log
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build
+        run: npm run build
+      - name: Summary
+        run: |
+          { echo '### Generated data'; echo '```'; cat refresh.log; echo '```'; git diff --stat -- src/data | tail -5; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: data
+          path: src/data/*.json

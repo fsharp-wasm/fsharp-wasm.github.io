@@ -1,5 +1,5 @@
 {
- "generatedOn": "2026-12-24",
+ "generatedOn": "2027-01-01",
  "apps": [
   "accounting",
   "saas",
@@ -7,11 +7,29 @@
   "workflow",
   "newsletter",
   "ide",
+  "plan-editor",
   "backend",
   "lumen",
   "ecommerce"
  ],
  "libraries": [
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Accounts",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
   {
    "layer": "core",
    "name": "FSharp.Wasm.Actors",
@@ -22,7 +40,25 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Api",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "●",
     "lumen": "·",
     "ecommerce": "·"
    },
@@ -38,11 +74,12 @@
     "workflow": "○",
     "newsletter": "○",
     "ide": "○",
+    "plan-editor": "○",
     "backend": "●",
     "lumen": "○",
-    "ecommerce": "○"
+    "ecommerce": "●"
    },
-   "apps": 9
+   "apps": 10
   },
   {
    "layer": "core",
@@ -54,15 +91,33 @@
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "●",
     "lumen": "○",
     "ecommerce": "●"
    },
-   "apps": 9
+   "apps": 10
   },
   {
    "layer": "core",
    "name": "FSharp.Wasm.Design",
+   "marks": {
+    "accounting": "○",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Documents",
    "marks": {
     "accounting": "·",
     "saas": "·",
@@ -70,11 +125,12 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "●",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 0
+   "apps": 1
   },
   {
    "layer": "core",
@@ -86,11 +142,29 @@
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "·",
     "lumen": "○",
     "ecommerce": "●"
    },
-   "apps": 8
+   "apps": 9
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Forecast",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
   },
   {
    "layer": "core",
@@ -99,14 +173,15 @@
     "accounting": "●",
     "saas": "·",
     "scada": "·",
-    "workflow": "·",
+    "workflow": "●",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 1
+   "apps": 2
   },
   {
    "layer": "core",
@@ -118,6 +193,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "●",
     "ecommerce": "●"
@@ -131,14 +207,15 @@
     "accounting": "●",
     "saas": "·",
     "scada": "·",
-    "workflow": "·",
+    "workflow": "○",
     "newsletter": "·",
     "ide": "·",
-    "backend": "·",
+    "plan-editor": "○",
+    "backend": "●",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 1
+   "apps": 4
   },
   {
    "layer": "core",
@@ -150,11 +227,46 @@
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "●"
    },
-   "apps": 7
+   "apps": 8
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Info",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Info.Markdown",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
   },
   {
    "layer": "core",
@@ -166,6 +278,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
@@ -174,19 +287,105 @@
   },
   {
    "layer": "core",
+   "name": "FSharp.Wasm.Markdown",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Payroll",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "core",
    "name": "FSharp.Wasm.Persist",
    "marks": {
-    "accounting": "○",
+    "accounting": "●",
     "saas": "·",
     "scada": "●",
     "workflow": "●",
     "newsletter": "·",
     "ide": "·",
-    "backend": "·",
+    "plan-editor": "○",
+    "backend": "○",
     "lumen": "○",
     "ecommerce": "·"
    },
-   "apps": 4
+   "apps": 6
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Qr",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Registers",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Review",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
   },
   {
    "layer": "core",
@@ -198,6 +397,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "●",
     "ecommerce": "·"
@@ -214,6 +414,41 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "●",
+    "backend": "●",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 4
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Store.Files",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "●",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "core",
+   "name": "FSharp.Wasm.Ui",
+   "marks": {
+    "accounting": "○",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "●",
+    "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
@@ -222,7 +457,7 @@
   },
   {
    "layer": "core",
-   "name": "FSharp.Wasm.Store.Files",
+   "name": "Office.Docx",
    "marks": {
     "accounting": "·",
     "saas": "·",
@@ -230,27 +465,12 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
    "apps": 0
-  },
-  {
-   "layer": "core",
-   "name": "FSharp.Wasm.Ui",
-   "marks": {
-    "accounting": "·",
-    "saas": "·",
-    "scada": "·",
-    "workflow": "·",
-    "newsletter": "●",
-    "ide": "·",
-    "backend": "·",
-    "lumen": "·",
-    "ecommerce": "·"
-   },
-   "apps": 1
   },
   {
    "layer": "graphics",
@@ -262,27 +482,29 @@
     "workflow": "●",
     "newsletter": "·",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "●",
     "lumen": "●",
     "ecommerce": "●"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "graphics",
    "name": "FSharp.Graphics.Charts",
    "marks": {
-    "accounting": "·",
+    "accounting": "○",
     "saas": "○",
     "scada": "●",
     "workflow": "●",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 3
+   "apps": 4
   },
   {
    "layer": "graphics",
@@ -294,6 +516,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
@@ -310,22 +533,41 @@
     "workflow": "○",
     "newsletter": "·",
     "ide": "○",
+    "plan-editor": "○",
     "backend": "○",
     "lumen": "○",
     "ecommerce": "○"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "graphics",
    "name": "FSharp.Graphics.Diagrams",
    "marks": {
-    "accounting": "·",
+    "accounting": "○",
     "saas": "·",
     "scada": "·",
     "workflow": "●",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Figures",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
@@ -336,33 +578,52 @@
    "layer": "graphics",
    "name": "FSharp.Graphics.Host",
    "marks": {
-    "accounting": "·",
+    "accounting": "●",
     "saas": "·",
     "scada": "·",
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 0
+   "apps": 1
   },
   {
    "layer": "graphics",
    "name": "FSharp.Graphics.Host.Skia",
    "marks": {
-    "accounting": "·",
+    "accounting": "○",
     "saas": "·",
     "scada": "·",
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 0
+   "apps": 1
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.Host.Window",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
   },
   {
    "layer": "graphics",
@@ -374,59 +635,46 @@
     "workflow": "●",
     "newsletter": "·",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "●"
    },
-   "apps": 6
+   "apps": 7
   },
   {
    "layer": "graphics",
    "name": "FSharp.Graphics.Interact",
    "marks": {
-    "accounting": "·",
-    "saas": "·",
-    "scada": "·",
+    "accounting": "○",
+    "saas": "○",
+    "scada": "○",
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
+    "plan-editor": "○",
     "backend": "·",
-    "lumen": "·",
-    "ecommerce": "·"
+    "lumen": "○",
+    "ecommerce": "○"
    },
-   "apps": 3
+   "apps": 9
   },
   {
    "layer": "graphics",
    "name": "FSharp.Graphics.Plot",
    "marks": {
-    "accounting": "·",
+    "accounting": "●",
     "saas": "○",
     "scada": "●",
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 2
-  },
-  {
-   "layer": "graphics",
-   "name": "FSharp.Graphics.Plot.Live",
-   "marks": {
-    "accounting": "·",
-    "saas": "·",
-    "scada": "·",
-    "workflow": "·",
-    "newsletter": "·",
-    "ide": "·",
-    "backend": "·",
-    "lumen": "·",
-    "ecommerce": "·"
-   },
-   "apps": 0
+   "apps": 3
   },
   {
    "layer": "graphics",
@@ -438,22 +686,24 @@
     "workflow": "○",
     "newsletter": "·",
     "ide": "○",
+    "plan-editor": "○",
     "backend": "○",
     "lumen": "○",
     "ecommerce": "○"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "graphics",
    "name": "FSharp.Graphics.Render",
    "marks": {
-    "accounting": "○",
+    "accounting": "●",
     "saas": "○",
     "scada": "·",
     "workflow": "○",
     "newsletter": "·",
     "ide": "○",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "○"
@@ -470,11 +720,12 @@
     "workflow": "○",
     "newsletter": "·",
     "ide": "○",
+    "plan-editor": "○",
     "backend": "○",
     "lumen": "○",
     "ecommerce": "○"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "graphics",
@@ -486,11 +737,12 @@
     "workflow": "●",
     "newsletter": "·",
     "ide": "●",
+    "plan-editor": "○",
     "backend": "○",
     "lumen": "●",
     "ecommerce": "●"
    },
-   "apps": 8
+   "apps": 9
   },
   {
    "layer": "graphics",
@@ -502,6 +754,7 @@
     "workflow": "●",
     "newsletter": "·",
     "ide": "●",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "●"
@@ -518,7 +771,25 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "●",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "graphics",
+   "name": "FSharp.Graphics.World",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
@@ -534,11 +805,12 @@
     "workflow": "○",
     "newsletter": "○",
     "ide": "○",
+    "plan-editor": "○",
     "backend": "○",
     "lumen": "○",
     "ecommerce": "○"
    },
-   "apps": 9
+   "apps": 10
   },
   {
    "layer": "gui",
@@ -550,27 +822,148 @@
     "workflow": "●",
     "newsletter": "·",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "·",
     "lumen": "●",
     "ecommerce": "●"
    },
-   "apps": 7
+   "apps": 8
   },
   {
    "layer": "gui",
-   "name": "FSharp.Gui.Charts",
+   "name": "FSharp.Gui.Accounts",
    "marks": {
     "accounting": "·",
-    "saas": "●",
+    "saas": "·",
     "scada": "·",
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Brand",
+   "marks": {
+    "accounting": "●",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
    },
    "apps": 1
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Charts",
+   "marks": {
+    "accounting": "●",
+    "saas": "●",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Document",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Markdown",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Qr",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "gui",
+   "name": "FSharp.Gui.Review",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "●",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
+  },
+  {
+   "layer": "runtime",
+   "name": "FSharpWasmRuntime.Accounts",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
   },
   {
    "layer": "runtime",
@@ -582,11 +975,12 @@
     "workflow": "●",
     "newsletter": "●",
     "ide": "●",
+    "plan-editor": "●",
     "backend": "●",
     "lumen": "●",
     "ecommerce": "●"
    },
-   "apps": 9
+   "apps": 10
   },
   {
    "layer": "runtime",
@@ -598,11 +992,12 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
-    "backend": "·",
+    "plan-editor": "●",
+    "backend": "●",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 2
+   "apps": 4
   },
   {
    "layer": "workflow",
@@ -614,6 +1009,24 @@
     "workflow": "▪",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow.Connectors",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
@@ -630,6 +1043,75 @@
     "workflow": "▪",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow.Process",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow.Server",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow.Server.Host",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "workflow",
+   "name": "Workflow.Server.Module",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "▪",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
     "lumen": "·",
     "ecommerce": "·"
@@ -646,7 +1128,76 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "·",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "ApiTodoDesktop",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "▪",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "ApiTodo",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "▪",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "ApiTodoWeb",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "▪",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 0
+  },
+  {
+   "layer": "backend",
+   "name": "Probe",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "·",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
    },
@@ -662,6 +1213,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -678,6 +1230,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -694,6 +1247,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -710,6 +1264,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -726,6 +1281,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -742,6 +1298,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -758,6 +1315,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -774,6 +1332,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -790,6 +1349,7 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -803,9 +1363,27 @@
     "accounting": "·",
     "saas": "·",
     "scada": "·",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "○",
+    "backend": "▪",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 2
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Server.Api",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "·",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
@@ -814,7 +1392,7 @@
   },
   {
    "layer": "backend",
-   "name": "FSharp.Wasm.Server.Host",
+   "name": "FSharp.Wasm.Server.Graph",
    "marks": {
     "accounting": "·",
     "saas": "·",
@@ -822,23 +1400,53 @@
     "workflow": "·",
     "newsletter": "·",
     "ide": "·",
+    "plan-editor": "●",
     "backend": "▪",
     "lumen": "·",
     "ecommerce": "·"
    },
-   "apps": 0
+   "apps": 1
+  },
+  {
+   "layer": "backend",
+   "name": "FSharp.Wasm.Server.Host",
+   "marks": {
+    "accounting": "·",
+    "saas": "·",
+    "scada": "·",
+    "workflow": "●",
+    "newsletter": "·",
+    "ide": "·",
+    "plan-editor": "·",
+    "backend": "▪",
+    "lumen": "·",
+    "ecommerce": "·"
+   },
+   "apps": 1
   }
  ],
  "idle": [
-  "FSharp.Wasm.Design",
-  "FSharp.Wasm.Store.Files",
+  "FSharp.Wasm.Accounts",
+  "FSharp.Wasm.Payroll",
+  "FSharp.Wasm.Qr",
+  "FSharp.Wasm.Registers",
+  "Office.Docx",
   "FSharp.Graphics.Charts.Live",
-  "FSharp.Graphics.Host",
-  "FSharp.Graphics.Host.Skia",
-  "FSharp.Graphics.Plot.Live",
+  "FSharp.Gui.Accounts",
+  "FSharp.Gui.Qr",
+  "FSharpWasmRuntime.Accounts",
   "Workflow",
+  "Workflow.Connectors",
   "Workflow.Editor",
+  "Workflow.Process",
+  "Workflow.Server",
+  "Workflow.Server.Host",
+  "Workflow.Server.Module",
   "Saas",
+  "ApiTodoDesktop",
+  "ApiTodo",
+  "ApiTodoWeb",
+  "Probe",
   "FSharp.Wasm.Auth",
   "FSharp.Wasm.Components",
   "FSharp.Wasm.Contract",
@@ -848,24 +1456,27 @@
   "FSharp.Wasm.Protocol",
   "FSharp.Wasm.Reactive",
   "FSharp.Wasm.Sdk",
-  "FSharp.Wasm.Server",
-  "FSharp.Wasm.Server.Host"
+  "FSharp.Wasm.Server.Api"
  ],
  "perApp": [
   {
    "app": "accounting",
-   "direct": 15,
-   "through": 7,
+   "direct": 26,
+   "through": 11,
    "own": [
     "Accounting",
     "Accounting.Browser",
-    "Accounting.Workbench.Browser"
+    "Accounting.Desktop",
+    "Accounting.Workbench.Browser",
+    "Forecast",
+    "Forecast.Browser",
+    "Forecast.Charts"
    ]
   },
   {
    "app": "saas",
    "direct": 13,
-   "through": 8,
+   "through": 9,
    "own": [
     "Saas",
     "Saas.Browser"
@@ -874,7 +1485,7 @@
   {
    "app": "scada",
    "direct": 10,
-   "through": 7,
+   "through": 8,
    "own": [
     "Mining",
     "Plc",
@@ -890,12 +1501,17 @@
   },
   {
    "app": "workflow",
-   "direct": 13,
-   "through": 6,
+   "direct": 16,
+   "through": 7,
    "own": [
     "Workflow",
     "Workflow.Browser",
-    "Workflow.Editor"
+    "Workflow.Connectors",
+    "Workflow.Editor",
+    "Workflow.Process",
+    "Workflow.Server",
+    "Workflow.Server.Host",
+    "Workflow.Server.Module"
    ]
   },
   {
@@ -918,13 +1534,26 @@
    ]
   },
   {
-   "app": "backend",
-   "direct": 5,
-   "through": 5,
+   "app": "plan-editor",
+   "direct": 18,
+   "through": 10,
    "own": [
+    "FSharp.Wasm.PlanEditor",
+    "FSharp.Wasm.PlanEditor.Browser"
+   ]
+  },
+  {
+   "app": "backend",
+   "direct": 10,
+   "through": 6,
+   "own": [
+    "ApiTodoDesktop",
+    "ApiTodo",
+    "ApiTodoWeb",
     "GhostTodo",
     "GhostTodoCanvas",
     "GhostTodoCore",
+    "Probe",
     "FSharp.Wasm.Auth",
     "FSharp.Wasm.Components",
     "FSharp.Wasm.Contract",
@@ -936,13 +1565,15 @@
     "FSharp.Wasm.Reactive",
     "FSharp.Wasm.Sdk",
     "FSharp.Wasm.Server",
+    "FSharp.Wasm.Server.Api",
+    "FSharp.Wasm.Server.Graph",
     "FSharp.Wasm.Server.Host"
    ]
   },
   {
    "app": "lumen",
    "direct": 6,
-   "through": 8,
+   "through": 9,
    "own": [
     "Lumen",
     "Lumen.App",
@@ -951,7 +1582,7 @@
   },
   {
    "app": "ecommerce",
-   "direct": 10,
+   "direct": 11,
    "through": 6,
    "own": [
     "Commerce.Domain",

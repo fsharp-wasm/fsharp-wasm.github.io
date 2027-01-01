@@ -2,6 +2,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
+  # the generated data (the SDK catalogue, the stack map, ...) is made again from the repositories at every build, so the site cannot go stale: daily,
+  # when a platform release says so (repository_dispatch, type platform-release), and by hand
+  schedule:
+    - cron: '17 4 * * *'
+  repository_dispatch:
+    types: [ platform-release ]
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
@@ -20,6 +27,10 @@ jobs:
       - name: Install dependencies
         # @astrojs/tailwind 6 declares a peer range that excludes the Astro of this project; npm refuses without the flag
         run: npm install --legacy-peer-deps
+      - name: Refresh the generated data from the public repositories
+        run: node scripts/refresh.mjs --only=sdk,releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build Astro
         run: npm run build
       - name: Upload artifact
