@@ -1,0 +1,123 @@
+{
+ "generatedOn": "2027-01-01",
+ "demos": {
+  "counter": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "todo": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "full-dashboard": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "web-component": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "saas": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "storefront": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "lumen": {
+   "status": 200,
+   "deployed": "2026-12-29"
+  },
+  "plan-editor": {
+   "status": 200,
+   "deployed": "2026-12-29"
+  },
+  "newsletter": {
+   "status": 200,
+   "deployed": "2026-12-29"
+  },
+  "indexeddb-crud": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "realtime-pubsub": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "worker-actor": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "actor-orchestra": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "webgpu-basic": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "canvas-draw": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "canvas-mandelbrot": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "graphics-gallery": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "widget-editor": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "scada": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "mining": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "plc": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "wasmos": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "plot": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "charts": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "accounting-grid": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "bench": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  },
+  "webgpu-direct": {
+   "status": 200,
+   "deployed": "2026-12-30"
+  }
+ },
+ "notLive": {
+  "Forecast": {
+   "status": 404,
+   "deployed": null
+  },
+  "Workflow editor": {
+   "status": 404,
+   "deployed": null
+  }
+ }
+}

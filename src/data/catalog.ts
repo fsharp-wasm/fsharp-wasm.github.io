@@ -25,7 +25,12 @@ export type Repo =
   | 'fsharp-wasm-backend'
   | 'fsharp-wasm-edge'
   | 'fsharp-wasm-scada'
-  | 'fsharp-wasmecto';
+  | 'fsharp-wasmecto'
+  | 'fsharp-wasm-saas'
+  | 'fsharp-wasm-ecommerce'
+  | 'fsharp-wasm-lumen'
+  | 'fsharp-wasm-plan-editor'
+  | 'fsharp-wasm-workflow';
 
 export const repoUrl = (repo: Repo) => `${org}/${repo}`;
 export const sourceUrl = (repo: Repo, path: string) => `${org}/${repo}/tree/main/${path}`;
@@ -45,8 +50,11 @@ export interface Demo {
   page?: string;
   /** where the source is, when it is not `demos/<id>` of the runtime */
   source?: { repo: Repo; path: string };
+  /** where the demo runs, when it is not `demos/<id>/` of the runtime's site */
+  url?: string;
 }
-export const demoUrl = (d: Demo) => `${pages}/demos/${d.id}/`;
+const site = 'https://fsharp-wasm.github.io';
+export const demoUrl = (d: Demo) => d.url ?? `${pages}/demos/${d.id}/`;
 export const demoSource = (d: Demo) => d.source ? sourceUrl(d.source.repo, d.source.path) : sourceUrl('fsharp-wasm-runtime', `demos/${d.id}`);
 
 export const demos: Demo[] = [
@@ -54,6 +62,11 @@ export const demos: Demo[] = [
   { id: 'todo', title: 'Todo list', group: 'apps', icon: 'tabler:checklist', output: 'html', summary: 'Add, complete and remove todos: the full model-update-view cycle in F#.' },
   { id: 'full-dashboard', title: 'Full dashboard', group: 'apps', icon: 'tabler:layout-dashboard', output: 'html', summary: 'The counter, the todo list, a canvas, a message bus and storage in one tabbed layout.' },
   { id: 'web-component', title: 'Web component', group: 'apps', icon: 'tabler:components', output: 'html', summary: 'A custom element, <code>&lt;fs-counter&gt;</code>, defined entirely in F#: embed it anywhere.' },
+  { id: 'saas', title: 'SaaS boilerplate', group: 'apps', icon: 'tabler:building-store', output: 'canvas', source: { repo: 'fsharp-wasm-saas', path: '' }, summary: 'Sign-in with four demo accounts and their roles, a dashboard with charts, a data view of 1 800 customers (sort, filter, search, CSV export), plans and settings: the whole interface drawn on one canvas.' },
+  { id: 'storefront', title: 'Storefront and cockpit', group: 'apps', icon: 'tabler:shopping-cart', output: 'canvas', source: { repo: 'fsharp-wasm-ecommerce', path: '' }, summary: 'A shop: furniture configured by rules (wood, width, legs, finish), a picture drawn from the choice, a price that follows, a cart with promotion codes, and the owner&rsquo;s cockpit of orders.' },
+  { id: 'lumen', title: 'Lumen', group: 'apps', icon: 'tabler:device-gamepad-2', output: 'canvas', url: `${site}/fsharp-wasm-lumen/`, source: { repo: 'fsharp-wasm-lumen', path: '' }, summary: 'A breakout game: a lantern bounces between the player&rsquo;s paddle and the glass; mouse, finger or keyboard; a scene graph in WebAssembly GC, with a JavaScript version beside it.' },
+  { id: 'plan-editor', title: 'Plan Editor', group: 'apps', icon: 'tabler:markdown', output: 'canvas', url: `${site}/fsharp-wasm-plan-editor/`, source: { repo: 'fsharp-wasm-plan-editor', path: '' }, summary: 'A Markdown editor for plans that are reviewed: the source beside its preview, comments on any passage, and the comments as instructions for a model. Documents stay in the browser.' },
+  { id: 'newsletter', title: 'Newsletter Designer', group: 'apps', icon: 'tabler:mail-opened', output: 'html', url: `${site}/fsharp-wasm-newsletter/`, source: { repo: 'fsharp-wasm-newsletter', path: '' }, summary: 'Blocks (heading, text, image, button, quote, columns, footer) added to a newsletter with undo and redo, and a live preview.' },
   { id: 'indexeddb-crud', title: 'IndexedDB CRUD', group: 'platform', icon: 'tabler:database', output: 'html', summary: 'Create, read, update and delete records in IndexedDB, wired from F#.' },
   { id: 'realtime-pubsub', title: 'Realtime pub/sub', group: 'platform', icon: 'tabler:broadcast', output: 'html', summary: 'A message bus over a BroadcastChannel: open the page in two tabs and watch messages cross.' },
   { id: 'worker-actor', title: 'Worker actor', group: 'platform', icon: 'tabler:cpu', output: 'html + worker', summary: 'An actor running inside a Web Worker; the main thread sends messages and gets replies, all in F#.' },
@@ -386,4 +399,10 @@ export const featuredDemos = [
     alt: 'The accounting grid: a pivot table of accounts by periods with totals',
     href: `${pages}/demos/accounting-grid/`,
   },
+];
+
+/** What has no page to open yet, and what was seen when: the address answered 404 on the day.  Checked by `scripts/refresh.mjs` (step demos), not written from memory. */
+export const notLive: { title: string; what: string; url: string; source: { repo: Repo; path: string } }[] = [
+  { title: 'Forecast', what: 'the forecast model of a company over time, as an application', url: `${pages}/demos/forecast/`, source: { repo: 'fsharp-wasm-runtime', path: 'demos/forecast' } },
+  { title: 'Workflow editor', what: 'the editor of flows: steps joined by typed wires', url: `${site}/fsharp-wasm-workflow/`, source: { repo: 'fsharp-wasm-workflow', path: '' } },
 ];

@@ -54,9 +54,9 @@ const number = (n: number) => n.toLocaleString('en-US').replace(/,/g, '\u202f');
           {
             g.libs.map((l) => (
               <li class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-4">
-                <p class="font-mono text-sm font-semibold break-all">{l.nuget ? <a href={nuget(l)}>{l.name}</a> : l.name}</p>
+                <p class="font-mono text-sm font-semibold break-all">{l.nuget ? <a class="inline-block py-2" href={nuget(l)}>{l.name}</a> : l.name}</p>
                 <p class="text-xs text-muted my-1">
-                  <a href={`${org}/${l.repo}`}>{l.repo}</a> · {number(l.lines)} lines · {l.apps === null ? 'apps –' : `${l.apps} apps`} · {l.nuget ? `nuget.org ${l.nuget}` : l.packed ? 'not on nuget.org yet' : 'not packed'}
+                  <a class="inline-block py-2" href={`${org}/${l.repo}`}>{l.repo}</a> · {number(l.lines)} lines · {l.apps === null ? 'apps –' : `${l.apps} apps`} · {l.nuget ? `nuget.org ${l.nuget}` : l.packed ? 'not on nuget.org yet' : 'not packed'}
                 </p>
                 <p class="text-sm">{l.does}</p>
               </li>
@@ -80,7 +80,7 @@ const number = (n: number) => n.toLocaleString('en-US').replace(/,/g, '\u202f');
                 g.libs.map((l) => (
                   <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
                     <th scope="row" class="py-2 pr-4 font-mono text-xs font-semibold">
-                      {l.nuget ? <a href={nuget(l)}>{l.name}</a> : l.name}
+                      {l.nuget ? <a class="inline-block py-2" href={nuget(l)}>{l.name}</a> : l.name}
                       {!l.nuget && <span class="block font-sans font-normal text-muted">{l.packed ? 'not on nuget.org yet' : 'not packed'}</span>}
                     </th>
                     <td class="py-2 pr-4"><a href={`${org}/${l.repo}`}>{l.repo}</a></td>

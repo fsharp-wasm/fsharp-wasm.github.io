@@ -9,14 +9,14 @@
 // from the tools of the compiler repository (tools/stack-map), run over the checkouts; a library gets a nuget.org link only when nuget.org answers for it.
 // GITHUB_TOKEN, when set, is used for the rate limit only.  Every file written carries the day it was generated on.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
-const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts").split(","));
+const only = new Set((arg("only") ?? "sdk,releases,docs,status,changelog,concepts,demos,brand").split(","));
 const root = resolve(arg("root") ?? join(process.env.RUNNER_TEMP ?? join(site, ".cache"), "fw-root"));
 const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
@@ -89,6 +89,23 @@ if (only.has("docs")) {
   const dedent = (t) => { const ls = t.replace(/\n+$/, "").split("\n"); const n = Math.min(...ls.filter(Boolean).map((l) => l.match(/^ */)[0].length)); return ls.map((l) => l.slice(n)).join("\n"); };
   const why = dedent(m[1].replace(/^ *# ?/gm, ""));
   const src = `https://github.com/${org}/fsharp-wasm/blob/${sha}`;
+  // the record of the last run by hand (src/data/verified.json), shown first and dated; the page claims nothing that it does not say
+  const v = JSON.parse(readFileSync(data("verified.json"), "utf8"));
+  const verified = `## Verified on ${v.version}, ${v.on}
+
+Run by hand (${v.where}):
+
+\`\`\`bash
+${v.ran.join("\n")}
+\`\`\`
+
+${v.result}
+
+**What the run found:** ${v.findings.join(" ")}
+
+**Not verified:** ${v.notVerified.join("; ")}.
+
+`;
   // a relative link of the guide is a link into the compiler's repository at that commit (the guide is at docs/)
   const guide = readFileSync(join(c, "docs/getting-started.md"), "utf8").replace(/^# .*\n+/, "")
     .replace(/\]\((?![a-z]+:|\/|#)([^)\s#]+)(#[^)\s]*)?\)/gi, (_all, href, hash = "") => `](${src}/${href.startsWith("../") ? href.slice(3) : `docs/${href.replace(/^\.\//, "")}`}${hash})`);
@@ -105,9 +122,9 @@ tags:
 
 # Getting started
 
-*Made on ${today} from the compiler repository at commit [\`${sha.slice(0, 7)}\`](${src}). Nothing on this page is typed into the site.*
+*Made on ${today} from the compiler repository at commit [\`${sha.slice(0, 7)}\`](${src}). Nothing on this page is typed into the site except the record of the run by hand, which has its own day.*
 
-## The path that every release is tested on
+${verified}## The path that every release is tested on
 
 ${why}
 
@@ -176,22 +193,25 @@ if (only.has("concepts")) {
     ["fsharp-wasm-graphics", "graphics", "Libraries: graphics and charts", 70, ["ARCHITECTURE", "accessibility", "charts", "which-chart", "figures", "dashboards", "performance"], []],
     ["fsharp-wasm", "compiler", "The compiler", 10, ["type-mapping", "host-interop", "component-model", "bcl-coverage", "wasm-gc-backend", "faq"], []],
     ["fsharp-wasm-runtime", "runtime", "The browser runtime", 80, ["BrowserApi", "Dsl", "Advanced"], []],
+    // the organisation's guide for contributors: a file of the root of the .github repository, not of a docs/ folder
+    [".github", "", "Start", 1.5, ["CONTRIBUTING"], []],
   ];
+  const sub = (repo) => (repo === ".github" ? "" : "docs/");
   // the school and the logistics application may be named as what they are, never by repository; anything else private stops that document (it is skipped and said)
   const KIND = [[/fsharp-wasm-teach|\bTeach\b/g, "the school application"], [/fsharp-wasm-logistic|\bLogistic\b/g, "the logistics application"], [/(?<=, )teach(?=[,;])/g, "school"], [/(?<=, )logistic(?=[,;])/g, "logistics"]];
   const kind = (t) => KIND.reduce((x, [re, to]) => x.replace(new RegExp(`\\s*\\(\`?(?:${re.source})\`?\\)`, "g"), "").replace(re, to), t);
   const PRIVATE = /fsharp-wasm-(finance-connectors|outreach)|\bZRA\b|Smart Invoice/i;
   const dest = join(site, "src/content/docs");
-  const slugOf = (short, f) => `${short}-${f.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  const slugOf = (short, f) => `${short ? `${short}-` : ""}${f.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const published = new Map();
   for (const [repo, short, , , files, skip] of SETS) {
-    const dir = join(root, repo, "docs");
+    const dir = join(root, repo, sub(repo));
     if (!existsSync(dir)) continue;
     for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).map((x) => x.slice(0, -3)).filter((x) => (files ?? [x]).includes(x) && !skip.includes(x))) published.set(`${repo}/${f.toLowerCase()}`, slugOf(short, f));
   }
   let n = 0;
   for (const [repo, short, group, base, files, skip] of SETS) {
-    const dir = join(root, repo, "docs");
+    const dir = join(root, repo, sub(repo));
     if (!existsSync(dir)) continue;
     const sha = git(join(root, repo), "rev-parse", "HEAD").trim();
     const blob = `https://github.com/${org}/${repo}/blob/${sha}`;
@@ -199,34 +219,68 @@ if (only.has("concepts")) {
     for (const [i, key] of names.sort().entries()) {
       const file = readdirSync(dir).find((x) => x.toLowerCase() === `${key.split("/")[1]}.md`);
       const raw = kind(readFileSync(join(dir, file), "utf8"));
-      if (PRIVATE.test(raw)) { console.error(`concepts: ${repo}/docs/${file} names a private repository or its customers: not published`); continue; }
+      if (PRIVATE.test(raw)) { console.error(`concepts: ${repo}/${sub(repo)}${file} names a private repository or its customers: not published`); continue; }
       const title = raw.match(/^# (.+)$/m)?.[1].replace(/`/g, "") ?? file.slice(0, -3);
       const para = raw.replace(/^# .*\n/, "").split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !/^(#|```|\||[-*] |>|<)/.test(p)) ?? "";
       const description = para.replace(/\s+/g, " ").replace(/[*_`]|\[([^\]]+)\]\([^)]*\)/g, "$1").slice(0, 200);
       const body = raw.replace(/\]\(([^)#\s]+?)(#[^)\s]*)?\)/g, (all, href, hash = "") => {
         if (/^([a-z]+:|\/|#)/i.test(href)) return all;
         const hit = published.get(`${repo}/${href.replace(/\.md$/, "").toLowerCase()}`);
-        return hit && href.endsWith(".md") ? `](/docs/${hit}${hash})` : `](${blob}/docs/${href.replace(/^\.\//, "")}${hash})`;
+        return hit && href.endsWith(".md") ? `](/docs/${hit}${hash})` : `](${blob}/${sub(repo)}${href.replace(/^\.\//, "")}${hash})`;
       });
       writeFileSync(join(dest, `${published.get(key)}.md`), `---
 title: ${JSON.stringify(title)}
 description: ${JSON.stringify(description)}
 order: ${base + i / 100}
 group: ${JSON.stringify(group)}
-source: ${JSON.stringify(`${blob}/docs/${file}`)}
+source: ${JSON.stringify(`${blob}/${sub(repo)}${file}`)}
 generatedOn: ${today}
 ---
 
-<!-- Generated by scripts/refresh.mjs from ${repo}/docs/${file}@${sha.slice(0, 7)} on ${today}; do not edit: change the source. -->
+<!-- Generated by scripts/refresh.mjs from ${repo}/${sub(repo)}${file}@${sha.slice(0, 7)} on ${today}; do not edit: change the source. -->
 
 ${body}
 
 ---
 
-*From [\`${repo}/docs/${file}\`](${blob}/docs/${file}) at commit \`${sha.slice(0, 7)}\`, made into this page on ${today}.*
+*From [\`${repo}/${sub(repo)}${file}\`](${blob}/${sub(repo)}${file}) at commit \`${sha.slice(0, 7)}\`, made into this page on ${today}.*
 `);
       n++;
     }
   }
   console.error(`concepts: ${n} documents`);
+}
+
+if (only.has("demos")) {
+  // Which demos answer today, and when their site was deployed (the Last-Modified of the page: GitHub Pages sets it when the site is published).  The list of demos is src/data/catalog.ts.
+  const { demos, notLive, demoUrl } = await import(join(site, "src/data/catalog.ts"));
+  const probe = async (url) => {
+    for (let t = 1; ; t++) {
+      try {
+        const r = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(20000) });
+        const lm = r.headers.get("last-modified");
+        return { status: r.status, deployed: r.ok && lm ? new Date(lm).toISOString().slice(0, 10) : null };
+      } catch (e) { if (t === 3) return { status: 0, deployed: null }; await new Promise((ok) => setTimeout(ok, 1500 * t)); }
+    }
+  };
+  const out = {};
+  for (const d of demos) out[d.id] = await probe(demoUrl(d));
+  const missing = {};
+  for (const n of notLive) missing[n.title] = await probe(n.url);
+  save("demos-live.json", { generatedOn: today, demos: out, notLive: missing });
+  const bad = Object.entries(out).filter(([, v]) => v.status !== 200).map(([k, v]) => `${k} ${v.status}`);
+  console.error(`demos-live.json: ${demos.length} demos, ${bad.length} not answering${bad.length ? ": " + bad.join(", ") : ""}; not live: ${Object.entries(missing).map(([k, v]) => `${k} ${v.status}`).join(", ")}`);
+}
+
+if (only.has("brand")) {
+  // The design tokens are made in fsharp-wasm-core (design/tokens.json and tokens.css, FSharp.Wasm.Design); the page /brand, the downloads and the page's contrast table read the copies.
+  const core = join(root, "fsharp-wasm-core");
+  const d = join(core, "design");
+  copyFileSync(join(d, "tokens.json"), data("brand-tokens.json"));
+  mkdirSync(join(site, "public/brand"), { recursive: true });
+  for (const f of ["tokens.json", "tokens.css"]) copyFileSync(join(d, f), join(site, "public/brand", f));
+  const commit = git(core, "log", "-1", "--format=%H %cs", "--", "design/tokens.json").trim().split(" ");
+  // a shallow checkout knows only its head: the commit then is the head's, which is said
+  save("brand-source.json", { repo: "fsharp-wasm-core", commit: commit[0] || git(core, "rev-parse", "HEAD").trim(), date: commit[1] ?? today, generatedOn: today });
+  console.error(`brand: tokens of fsharp-wasm-core@${(commit[0] ?? "").slice(0, 7)}`);
 }
