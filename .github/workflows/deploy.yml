@@ -28,7 +28,7 @@ jobs:
         # @astrojs/tailwind 6 declares a peer range that excludes the Astro of this project; npm refuses without the flag
         run: npm install --legacy-peer-deps
       - name: Refresh the generated data from the public repositories
-        run: node scripts/refresh.mjs --only=sdk,releases,docs,status,changelog
+        run: node scripts/refresh.mjs --only=sdk,releases,docs,status,changelog,concepts
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Build Astro
