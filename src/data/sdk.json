@@ -1,5 +1,5 @@
 {
- "generatedOn": "2027-01-01",
+ "generatedOn": "2027-01-02",
  "groups": [
   {
    "name": "Language and host",
@@ -59,7 +59,7 @@
     "Fable.Transforms",
     "WasmGc"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "WasmGc",
@@ -70,7 +70,7 @@
    "group": "Language and host",
    "does": "WasmGC backend for the Fable F# compiler.",
    "files": 83,
-   "lines": 29571,
+   "lines": 29702,
    "apps": null,
    "uses": [
     "Fable.AST",
@@ -84,7 +84,7 @@
     "WasmGc.Patterns",
     "WasmGc.Quotations"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Core",
@@ -98,7 +98,7 @@
    "lines": 3101,
    "apps": 10,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Interop",
@@ -112,7 +112,7 @@
    "lines": 0,
    "apps": null,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharpWasmRuntime",
@@ -122,11 +122,11 @@
    "packed": true,
    "group": "Language and host",
    "does": "F# browser runtime for WebAssembly GC: typed DOM, Canvas, Fetch, storage, the Elmish loop and the Browser.Html DSL. Needs the fsharp-wasm compiler.",
-   "files": 32,
-   "lines": 2181,
+   "files": 33,
+   "lines": 2234,
    "apps": 10,
    "uses": [],
-   "nuget": "0.2.8-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharpWasmRuntime.Accounts",
@@ -142,7 +142,7 @@
    "uses": [
     "FSharpWasmRuntime"
    ],
-   "nuget": "0.2.8-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharpWasmRuntime.Store",
@@ -154,11 +154,11 @@
    "does": "The browser stores of FSharp.Wasm.Store: localStorage, IndexedDB and HTTP (SurrealDB), chosen by the page's URL. Needs the fsharp-wasm compiler.",
    "files": 1,
    "lines": 71,
-   "apps": 4,
+   "apps": 6,
    "uses": [
     "FSharpWasmRuntime"
    ],
-   "nuget": "0.2.8-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Data",
@@ -168,11 +168,11 @@
    "packed": true,
    "group": "Data layer",
    "does": "JSON, CSV, amounts, calendar days, base64 and XLSX workbooks: written out, with positions for the first problem. No dependencies; runs under .NET and as WebAssembly GC.",
-   "files": 12,
-   "lines": 1664,
+   "files": 13,
+   "lines": 1796,
    "apps": 10,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Documents",
@@ -182,17 +182,18 @@
    "packed": true,
    "group": "Data layer",
    "does": "Word (DOCX) and PDF documents as Markdown, with their comments and annotations on the passages they mean.",
-   "files": 12,
-   "lines": 3795,
+   "files": 13,
+   "lines": 3968,
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Edit",
     "FSharp.Wasm.Info.Markdown",
     "FSharp.Wasm.Markdown",
-    "FSharp.Wasm.Review"
+    "FSharp.Wasm.Review",
+    "FSharp.Wasm.Ui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Edit",
@@ -202,11 +203,11 @@
    "packed": true,
    "group": "Data layer",
    "does": "The edits of a document as data: operations that can be undone, where a drop lands, a history, an edit in place. No geometry, no rendering; runs under .NET and as WebAssembly GC.",
-   "files": 4,
-   "lines": 770,
+   "files": 5,
+   "lines": 963,
    "apps": 9,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Formula",
@@ -217,14 +218,14 @@
    "group": "Data layer",
    "does": "The formulas of a spreadsheet: a parser with positions, an evaluator with spreadsheet errors, and a sheet whose cells are calcs of the FSharp.Wasm.Graph engine.",
    "files": 3,
-   "lines": 812,
+   "lines": 885,
    "apps": 2,
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Graph"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Frame",
@@ -235,13 +236,13 @@
    "group": "Data layer",
    "does": "Tables of facts summed along hierarchies: cubes of prefix sums, pivoting, drill-down, formulas over measures, the formatting of amounts, typed tables and graph algorithms.",
    "files": 5,
-   "lines": 1138,
+   "lines": 1103,
    "apps": 4,
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Data"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Graph",
@@ -252,13 +253,13 @@
    "group": "Data layer",
    "does": "An incremental data graph: an engine that runs calcs again only when something they read changed, and a document of versioned, invertible patches with a history.",
    "files": 3,
-   "lines": 1000,
-   "apps": 4,
+   "lines": 1023,
+   "apps": 6,
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Persist"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Info",
@@ -268,15 +269,16 @@
    "packed": true,
    "group": "Data layer",
    "does": "Documents as graphs: one tree shape for every format, kept in an incremental data graph, updated by the smallest patch so that node ids stay.",
-   "files": 6,
-   "lines": 1599,
-   "apps": 1,
+   "files": 9,
+   "lines": 1803,
+   "apps": 4,
    "uses": [
     "FSharp.Wasm.Core",
+    "FSharp.Wasm.Data",
     "FSharp.Wasm.Edit",
     "FSharp.Wasm.Graph"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Info.Markdown",
@@ -287,7 +289,7 @@
    "group": "Data layer",
    "does": "Markdown read into and written from the elements of FSharp.Wasm.Info.",
    "files": 1,
-   "lines": 314,
+   "lines": 326,
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Core",
@@ -295,7 +297,7 @@
     "FSharp.Wasm.Info",
     "FSharp.Wasm.Markdown"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Live",
@@ -313,7 +315,7 @@
     "FSharp.Wasm.Frame",
     "FSharp.Wasm.Graph"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Markdown",
@@ -327,7 +329,7 @@
    "lines": 678,
    "apps": 1,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Persist",
@@ -339,12 +341,12 @@
    "does": "Persistent structures for snapshots: a 32-way vector, an int map, a text map and a JSON tree with path copying, structural sharing and a diff that skips what two versions share, and an append-only journal with a chain per key.",
    "files": 5,
    "lines": 761,
-   "apps": 6,
+   "apps": 8,
    "uses": [
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Data"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Registers",
@@ -362,7 +364,7 @@
     "FSharp.Wasm.Graph",
     "FSharp.Wasm.Icons"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Review",
@@ -383,7 +385,7 @@
     "FSharp.Wasm.Markdown",
     "FSharp.Wasm.Store"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Auth",
@@ -395,12 +397,12 @@
    "does": "Capabilities and roles on the functions of a backend module, and the guard that enforces them (.NET reference). To be merged with the fsharp-wasm-auth repository.",
    "files": 7,
    "lines": 842,
-   "apps": 0,
+   "apps": 1,
    "uses": [
     "FSharp.Wasm.Host",
     "FSharp.Wasm.Protocol"
    ],
-   "nuget": null
+   "nuget": "0.2.10-preview"
   },
   {
    "name": "FSharp.Wasm.Components",
@@ -480,7 +482,7 @@
    "does": "The host's side of a backend module: HTTP methods, requests, the imports a module is given (.NET reference).",
    "files": 5,
    "lines": 836,
-   "apps": 0,
+   "apps": 1,
    "uses": [
     "FSharp.Wasm.Protocol"
    ],
@@ -512,7 +514,7 @@
    "does": "The GGBP patch format (Ghost-Graph Binary Patch): the wire of a document's edits between a server and its clients (.NET reference; FSharp.Wasm.Server is the portable one, byte for byte the same format).",
    "files": 4,
    "lines": 485,
-   "apps": 0,
+   "apps": 1,
    "uses": [],
    "nuget": null
   },
@@ -562,7 +564,7 @@
    "lines": 376,
    "apps": 2,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Server.Api",
@@ -578,7 +580,7 @@
    "uses": [
     "FSharp.Wasm.Server"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Server.Graph",
@@ -594,7 +596,7 @@
    "uses": [
     "FSharp.Wasm.Server"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Server.Host",
@@ -605,12 +607,12 @@
    "group": "Storage, accounts and API",
    "does": "What a module that runs on a host of fsharp-wasm-edge needs of it: the imports, the key-value store, outbound requests, random bytes and the request loop. WebAssembly GC.",
    "files": 1,
-   "lines": 170,
+   "lines": 187,
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Server"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Accounts",
@@ -627,7 +629,7 @@
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Store"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Api",
@@ -639,11 +641,11 @@
    "does": "A JSON API as F# values: codecs that write, read and describe a type from one definition, endpoints that server and client share, OpenAPI 3.1 and model tools from the same contracts.",
    "files": 6,
    "lines": 754,
-   "apps": 1,
+   "apps": 2,
    "uses": [
     "FSharp.Wasm.Persist"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Store",
@@ -655,11 +657,11 @@
    "does": "Document stores: one interface for memory, the browser, files and SurrealDB; a debounced autosave; a versioned envelope.",
    "files": 9,
    "lines": 662,
-   "apps": 4,
+   "apps": 6,
    "uses": [
     "FSharp.Wasm.Data"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Store.Files",
@@ -675,7 +677,7 @@
    "uses": [
     "FSharp.Wasm.Store"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Actors",
@@ -691,7 +693,7 @@
    "uses": [
     "FSharp.Wasm.Core"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Sim",
@@ -708,7 +710,7 @@
     "FSharp.Wasm.Core",
     "FSharp.Wasm.Persist"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Design",
@@ -725,7 +727,7 @@
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Ui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Icons",
@@ -739,7 +741,7 @@
    "lines": 227,
    "apps": 8,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Ui",
@@ -751,9 +753,9 @@
    "does": "Typed CSS and HTML for the web and for email: colour, style, a document tree, an inliner and the grid and components of Foundation for Emails. No dependencies; runs under .NET and as WebAssembly GC.",
    "files": 6,
    "lines": 963,
-   "apps": 2,
+   "apps": 3,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "GlyphAura",
@@ -767,7 +769,7 @@
    "lines": 2262,
    "apps": null,
    "uses": [],
-   "nuget": "0.2.8-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Canvas",
@@ -786,7 +788,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Core",
@@ -802,7 +804,7 @@
    "uses": [
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Host",
@@ -822,7 +824,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Host.Skia",
@@ -838,7 +840,7 @@
    "uses": [
     "FSharp.Graphics.Host"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Host.Window",
@@ -857,7 +859,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Icons",
@@ -876,7 +878,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Interact",
@@ -892,7 +894,7 @@
    "uses": [
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Primitives",
@@ -909,7 +911,7 @@
     "FSharp.Graphics.Core",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Render",
@@ -921,14 +923,14 @@
    "does": "The render pipeline: diffing of scenes, cached nodes and the protocol that carries a frame to a renderer.",
    "files": 5,
    "lines": 709,
-   "apps": 5,
+   "apps": 1,
    "uses": [
     "FSharp.Graphics.Core",
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Scene",
@@ -946,7 +948,7 @@
     "FSharp.Graphics.Primitives",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.SceneDsl",
@@ -965,7 +967,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Tea",
@@ -977,7 +979,7 @@
    "does": "The Elmish architecture (model, update, view, commands) for scene-graph programs.",
    "files": 3,
    "lines": 161,
-   "apps": 5,
+   "apps": 0,
    "uses": [
     "FSharp.Graphics.Core",
     "FSharp.Graphics.Primitives",
@@ -985,7 +987,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Widgets",
@@ -1005,7 +1007,7 @@
     "FSharp.Graphics.SceneDsl",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Math",
@@ -1019,7 +1021,7 @@
    "lines": 583,
    "apps": 10,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Charts",
@@ -1029,16 +1031,16 @@
    "packed": true,
    "group": "Charts and diagrams",
    "does": "Charts drawn by the scene graph with data structures that make a frame cost the pixels, not the points: min/max pyramids and summed-area tables.",
-   "files": 10,
-   "lines": 1499,
-   "apps": 4,
+   "files": 13,
+   "lines": 1665,
+   "apps": 5,
    "uses": [
     "FSharp.Graphics.Core",
     "FSharp.Graphics.Primitives",
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Charts.Live",
@@ -1050,13 +1052,13 @@
    "does": "Charts on an incremental data graph: columns of a document as pyramids, histograms, Plot specs and figures that are calcs, so an appended sample costs the sample, an edit animates the chart and a pan costs the pixels.",
    "files": 3,
    "lines": 517,
-   "apps": 0,
+   "apps": 1,
    "uses": [
     "FSharp.Graphics.Charts",
     "FSharp.Graphics.Diagrams",
     "FSharp.Graphics.Plot"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Diagrams",
@@ -1068,11 +1070,11 @@
    "does": "Node-link diagrams from the scene graph: a layered layout (cycles broken, crossings reduced, boxes kept apart by least squares) and the links routed through it.",
    "files": 2,
    "lines": 370,
-   "apps": 2,
+   "apps": 3,
    "uses": [
     "FSharp.Graphics.Charts"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Figures",
@@ -1083,13 +1085,13 @@
    "group": "Charts and diagrams",
    "does": "Graphs (force, tree, radial, layered, arc, matrix, chord, sankey), hierarchies, statistical and financial charts and maps over the tables of FSharp.Wasm.Frame: composable figures that animate, link and export alike.",
    "files": 9,
-   "lines": 2005,
+   "lines": 2006,
    "apps": 1,
    "uses": [
     "FSharp.Graphics.Diagrams",
     "FSharp.Graphics.Plot"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.Plot",
@@ -1100,7 +1102,7 @@
    "group": "Charts and diagrams",
    "does": "Declarative charts on the scene graph: line, area, bar, scatter, bubble, waterfall, pie, donut, polar, radar, gauge, funnel and treemap, with animated transitions between data.",
    "files": 12,
-   "lines": 1925,
+   "lines": 1937,
    "apps": 3,
    "uses": [
     "FSharp.Graphics.Charts",
@@ -1109,7 +1111,7 @@
     "FSharp.Graphics.Scene",
     "FSharp.Math"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Graphics.World",
@@ -1125,7 +1127,7 @@
    "uses": [
     "FSharp.Graphics.Figures"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui",
@@ -1136,10 +1138,10 @@
    "group": "Widgets and app shell",
    "does": "The widgets of the platform, drawn by the scene graph: theme, controls, property widgets, tabs, a tree, a grid, a board, a timeline, a record form, KPI tiles, a split pane and a code editor, with keyboard and accessibility semantics.",
    "files": 28,
-   "lines": 5271,
+   "lines": 5294,
    "apps": 8,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Accounts",
@@ -1155,7 +1157,7 @@
    "uses": [
     "FSharp.Gui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Brand",
@@ -1171,7 +1173,7 @@
    "uses": [
     "FSharp.Gui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Charts",
@@ -1187,7 +1189,7 @@
    "uses": [
     "FSharp.Gui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Document",
@@ -1198,12 +1200,12 @@
    "group": "Widgets and app shell",
    "does": "A document view for the widget toolkit: any document of FSharp.Wasm.Info set on a page, with source positions (select and mark in the view).",
    "files": 2,
-   "lines": 502,
+   "lines": 477,
    "apps": 1,
    "uses": [
     "FSharp.Gui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Markdown",
@@ -1214,12 +1216,12 @@
    "group": "Widgets and app shell",
    "does": "Markdown syntax colours for the code editor of the widget toolkit.",
    "files": 1,
-   "lines": 93,
+   "lines": 94,
    "apps": 1,
    "uses": [
     "FSharp.Gui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Qr",
@@ -1235,7 +1237,7 @@
    "uses": [
     "FSharp.Gui"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Gui.Review",
@@ -1252,7 +1254,23 @@
     "FSharp.Gui",
     "FSharp.Gui.Document"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
+  },
+  {
+   "name": "FSharp.Gui.Screen",
+   "layer": "gui",
+   "repo": "fsharp-wasm-gui",
+   "path": "src/FSharp.Gui.Screen/FSharp.Gui.Screen.fsproj",
+   "packed": true,
+   "group": "Widgets and app shell",
+   "does": "Screens as data for the widget toolkit: elements of FSharp.Wasm.Info of the kinds ui.button, ui.label, ui.slider and so on, drawn with the widgets of FSharp.Gui.",
+   "files": 1,
+   "lines": 115,
+   "apps": 1,
+   "uses": [
+    "FSharp.Gui"
+   ],
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "Wasmecto",
@@ -1266,7 +1284,7 @@
    "lines": 491,
    "apps": null,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Payroll",
@@ -1282,7 +1300,7 @@
    "uses": [
     "FSharp.Wasm.Data"
    ],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Qr",
@@ -1296,7 +1314,7 @@
    "lines": 280,
    "apps": 0,
    "uses": [],
-   "nuget": "0.2.7-preview"
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "FSharp.Wasm.Medical",
@@ -1341,6 +1359,22 @@
    "nuget": "0.1.1-preview"
   },
   {
+   "name": "FSharp.Wasm.Elmish",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Elmish/FSharp.Wasm.Elmish.fsproj",
+   "packed": true,
+   "group": "Unplaced",
+   "does": "The Elmish loop as data: programs with a pure update, commands and subscriptions that a host performs and a test reads.",
+   "files": 1,
+   "lines": 124,
+   "apps": 10,
+   "uses": [
+    "FSharp.Wasm.Core"
+   ],
+   "nuget": "0.2.12-preview"
+  },
+  {
    "name": "FSharp.Wasm.Forecast",
    "layer": "core",
    "repo": "fsharp-wasm-core",
@@ -1349,14 +1383,30 @@
    "group": "Unplaced",
    "does": "A named driver model over months, quarters and years: formulas by row name, folds, scenarios, checks and templates for service and product companies.",
    "files": 6,
-   "lines": 996,
+   "lines": 989,
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Data",
     "FSharp.Wasm.Formula",
     "FSharp.Wasm.Frame"
    ],
-   "nuget": null
+   "nuget": "0.2.12-preview"
+  },
+  {
+   "name": "FSharp.Wasm.Secrets",
+   "layer": "core",
+   "repo": "fsharp-wasm-core",
+   "path": "FSharp.Wasm.Secrets/FSharp.Wasm.Secrets.fsproj",
+   "packed": true,
+   "group": "Unplaced",
+   "does": "Secrets kept sealed: one port and one format (AES-256-GCM bound to the name), with the cipher and the keys in the host.",
+   "files": 2,
+   "lines": 106,
+   "apps": 0,
+   "uses": [
+    "FSharp.Wasm.Data"
+   ],
+   "nuget": "0.2.12-preview"
   },
   {
    "name": "Office.Docx",
@@ -1375,5 +1425,5 @@
    "nuget": null
   }
  ],
- "nugetCheckedOn": "2027-01-01"
+ "nugetCheckedOn": "2027-01-02"
 }
