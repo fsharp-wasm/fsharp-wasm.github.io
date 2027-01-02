@@ -74,7 +74,9 @@ await Promise.all(
       }
       // the repository's own files on main are not there before the pull request has merged (new generated pages)
       const ownMain = u.startsWith('https://github.com/fsharp-wasm/fsharp-wasm.github.io/blob/main/');
-      const fatal = !ownMain && (internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND');
+      // the cross-references that fsdocs guesses from a type name (into the docs of FSharp.Core or the .NET API) are warnings: they are made by the tool, from a name
+      const guessed = refs.get(u).startsWith(`${base}/api/`);
+      const fatal = !ownMain && !guessed && (internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND');
       (fatal ? bad : warn).push({ url: u, status: r.status || r.err, on: refs.get(u).replace(base, '') || '/' });
     }
   })
