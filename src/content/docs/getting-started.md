@@ -28,7 +28,7 @@ node run.mjs
 
 The compile took 12.5 s and wrote out/hello.wasm (30 289 bytes); it validates with the GC feature; node run.mjs printed four lines: fibonacci 10 = 55, isPrime 97, 100 = 1 0, sum of odd squares 9 = 165, squares modulo 13 = 7.  The commands of the guide below (`--prerelease`, no version) installed 0.2.12-preview, the same version, on the day.
 
-**What the run found:** The project that `dotnet new fsharp-wasm` makes refers to FSharp.Wasm.Core 0.2.12-preview (on 2027-01-01 it referred to 0.1.1-preview). The same program was 10 527 bytes when compiled with 0.2.8-preview on 2027-01-01 (9.3 s) and is 30 289 bytes with 0.2.12-preview: not explained here. The guide below shows three output lines for step 2; the program prints four (squares modulo 13 = 7).
+**What the run found:** The project that `dotnet new fsharp-wasm` makes refers to FSharp.Wasm.Core 0.2.12-preview (on 2027-01-01 it referred to 0.1.1-preview).
 
 **Not verified:** macOS and Windows; step 4 of the guide (a library from NuGet); the route from source in step 1; the commands as the packed files that a release would publish (the release workflow's own smoke test does that).
 

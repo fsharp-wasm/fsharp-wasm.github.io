@@ -169,7 +169,7 @@
    "group": "Data layer",
    "does": "JSON, CSV, amounts, calendar days, base64 and XLSX workbooks: written out, with positions for the first problem. No dependencies; runs under .NET and as WebAssembly GC.",
    "files": 13,
-   "lines": 1796,
+   "lines": 1798,
    "apps": 10,
    "uses": [],
    "nuget": "0.2.12-preview"
@@ -750,11 +750,13 @@
    "path": "FSharp.Wasm.Ui/FSharp.Wasm.Ui.fsproj",
    "packed": true,
    "group": "Look",
-   "does": "Typed CSS and HTML for the web and for email: colour, style, a document tree, an inliner and the grid and components of Foundation for Emails. No dependencies; runs under .NET and as WebAssembly GC.",
+   "does": "Typed CSS and HTML for the web and for email: colour, style, a document tree, an inliner and the grid and components of Foundation for Emails. Depends on Data only; runs under .NET and as WebAssembly GC.",
    "files": 6,
-   "lines": 963,
+   "lines": 955,
    "apps": 3,
-   "uses": [],
+   "uses": [
+    "FSharp.Wasm.Data"
+   ],
    "nuget": "0.2.12-preview"
   },
   {
@@ -1018,7 +1020,7 @@
    "group": "Scene graph and rendering",
    "does": "Vectors, rectangles, 2D and 3D matrices, Bezier curves, scales between data and pixels, and colour: the geometry the scene graph computes with.",
    "files": 10,
-   "lines": 583,
+   "lines": 614,
    "apps": 10,
    "uses": [],
    "nuget": "0.2.12-preview"
@@ -1032,7 +1034,7 @@
    "group": "Charts and diagrams",
    "does": "Charts drawn by the scene graph with data structures that make a frame cost the pixels, not the points: min/max pyramids and summed-area tables.",
    "files": 13,
-   "lines": 1665,
+   "lines": 1646,
    "apps": 5,
    "uses": [
     "FSharp.Graphics.Core",
@@ -1085,7 +1087,7 @@
    "group": "Charts and diagrams",
    "does": "Graphs (force, tree, radial, layered, arc, matrix, chord, sankey), hierarchies, statistical and financial charts and maps over the tables of FSharp.Wasm.Frame: composable figures that animate, link and export alike.",
    "files": 9,
-   "lines": 2006,
+   "lines": 2002,
    "apps": 1,
    "uses": [
     "FSharp.Graphics.Diagrams",
@@ -1138,7 +1140,7 @@
    "group": "Widgets and app shell",
    "does": "The widgets of the platform, drawn by the scene graph: theme, controls, property widgets, tabs, a tree, a grid, a board, a timeline, a record form, KPI tiles, a split pane and a code editor, with keyboard and accessibility semantics.",
    "files": 28,
-   "lines": 5294,
+   "lines": 5296,
    "apps": 8,
    "uses": [],
    "nuget": "0.2.12-preview"
@@ -1383,7 +1385,7 @@
    "group": "Unplaced",
    "does": "A named driver model over months, quarters and years: formulas by row name, folds, scenarios, checks and templates for service and product companies.",
    "files": 6,
-   "lines": 989,
+   "lines": 985,
    "apps": 1,
    "uses": [
     "FSharp.Wasm.Data",
@@ -1402,7 +1404,7 @@
    "does": "Secrets kept sealed: one port and one format (AES-256-GCM bound to the name), with the cipher and the keys in the host.",
    "files": 2,
    "lines": 106,
-   "apps": 0,
+   "apps": 1,
    "uses": [
     "FSharp.Wasm.Data"
    ],
