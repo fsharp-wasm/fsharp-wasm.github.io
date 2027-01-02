@@ -31,6 +31,11 @@ jobs:
         run: node scripts/refresh.mjs --only=sdk,releases,docs,status,changelog,concepts,demos,brand
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: The API reference (fsdocs over the libraries of the core)
+        run: node scripts/api.mjs
       - name: Build Astro
         run: npm run build
       - name: Upload artifact

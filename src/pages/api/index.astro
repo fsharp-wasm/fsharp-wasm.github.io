@@ -1,0 +1,45 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import build from '~/data/api-build.json';
+
+const metadata = {
+  title: 'API reference',
+  description: 'The API reference of the fsharp-wasm libraries, made from their XML documentation: every namespace, type and function that has a doc comment.',
+};
+const layers = Object.entries(build.layers as Record<string, { name: string; repo: string; commit: string; pages: number; withheld: string[]; seconds: { build: number; docs: number } }>);
+const org = 'https://github.com/fsharp-wasm';
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="API"
+    title="API reference"
+    subtitle="Made from the XML documentation of the libraries, with fsdocs (FSharp.Formatting), each time the site is built. What the reference says is what the doc comments in the source say: a type or function without a comment is listed without a description."
+  />
+
+  <WidgetWrapper id="layers">
+    {
+      layers.length === 0 ? (
+        <p class="max-w-3xl mx-auto text-muted">This copy of the site was built without the reference (it needs the .NET SDK and the checkouts of the repositories; the published site has it).</p>
+      ) : (
+        <ul class="max-w-3xl mx-auto grid gap-4">
+          {layers.map(([id, l]) => (
+            <li class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-5">
+              <h2 class="text-xl font-bold text-heading"><a class="inline-block py-1" href={`/api/${id}/reference/index.html`}>{l.name}</a></h2>
+              <p class="text-sm text-muted">
+                {l.pages} pages, made on {build.generatedOn} from <a href={`${org}/${l.repo}/tree/${l.commit}`}>{l.repo} at commit <code>{l.commit.slice(0, 7)}</code></a>.
+                Building the libraries took {l.seconds.build} s and the reference {l.seconds.docs} s.{l.withheld.length > 0 && ` ${l.withheld.length} page(s) were left out because the comment names something that is not public.`}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <p class="max-w-3xl mx-auto mt-6 text-muted">
+      Not there yet: the scene graph and widgets, the GUI, the runtime and the backend libraries (the same step, with their solutions). What each library is for, and who builds on it, is on
+      <a href="/sdk">the SDK page</a>; the concepts are in <a href="/docs">the documentation</a>.
+    </p>
+  </WidgetWrapper>
+</Layout>

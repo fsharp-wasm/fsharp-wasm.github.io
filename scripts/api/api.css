@@ -1,0 +1,21 @@
+/* The API reference pages (made by fsdocs from the XML documentation): the tokens of the brand, no font or script from anywhere else. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fw-page); color: var(--fw-text); font: 1rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif; }
+a { color: var(--fw-link); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--fw-focus); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 0.5rem; top: 0.5rem; background: var(--fw-page); padding: 0.5rem; z-index: 5; }
+.bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; justify-content: space-between; padding: 0 1rem; border-bottom: 1px solid var(--fw-line); background: var(--fw-surface); }
+.bar a { display: inline-block; padding: 0.75rem 0.5rem; min-height: 44px; text-decoration: none; color: var(--fw-text); font-weight: 600; }
+.bar nav { display: flex; flex-wrap: wrap; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 80rem; margin: 0 auto; padding: 1rem; gap: 1rem; }
+@media (min-width: 64rem) { .layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; } .side { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; } }
+.side { border: 1px solid var(--fw-line); border-radius: 0.5rem; padding: 0.5rem 1rem; background: var(--fw-surface); }
+.side ul { list-style: none; margin: 0; padding: 0; } .side li a { display: block; padding: 0.6rem 0; min-height: 44px; overflow-wrap: anywhere; }
+.label { font-size: 0.8rem; font-weight: 600; color: var(--fw-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+main { min-width: 0; } h1, h2, h3, h4 { color: var(--fw-heading); line-height: 1.25; } h1 { font-size: 1.75rem; overflow-wrap: anywhere; }
+code:empty { display: none; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; } code { background: var(--fw-raised); border-radius: 0.25rem; padding: 0.05rem 0.3rem; overflow-wrap: anywhere; }
+pre { background: var(--fw-raised); border: 1px solid var(--fw-line); border-radius: 0.5rem; padding: 0.75rem 1rem; overflow-x: auto; max-width: 100%; } pre code { background: none; padding: 0; overflow-wrap: normal; }
+table { border-collapse: collapse; display: block; max-width: 100%; overflow-x: auto; } th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--fw-line); }
+.foot { max-width: 80rem; margin: 2rem auto 1rem; padding: 1rem; border-top: 1px solid var(--fw-line); color: var(--fw-muted); font-size: 0.9rem; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }

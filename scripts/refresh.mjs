@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PRIVATE, clean, kind } from "./private.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
@@ -22,13 +23,6 @@ const org = "fsharp-wasm";
 const today = new Date().toISOString().slice(0, 10);
 const data = (f) => join(site, "src/data", f);
 const save = (f, o) => writeFileSync(data(f), JSON.stringify(o, null, 1) + "\n");
-
-// the school and the logistics application may be named as what they are, never by repository; anything else private stops that document (it is skipped and said)
-const KIND = [[/fsharp-wasm-teach|\bTeach\b/g, "the school application"], [/fsharp-wasm-logistic|\bLogistic\b/g, "the logistics application"], [/(?<=\*\*)teach(?=\*\*)/g, "the school application"], [/(?<=, )teach(?=[,;])/g, "school"], [/(?<=, )logistic(?=[,;])/g, "logistics"]];
-const kind = (t) => KIND.reduce((x, [re, to]) => x.replace(new RegExp(`\\s*\\(\`?(?:${re.source})\`?\\)`, "g"), "").replace(re, to), t);
-const PRIVATE = /fsharp-wasm-(finance-connectors|outreach)|finance-connectors|\bZRA\b|Zambia Revenue|Smart Invoice/i;
-/** A text of a repository made fit for the site: the school and logistics applications named as what they are; the lines that name anything else private are dropped and counted. */
-const clean = (text) => { const lines = kind(text).split("\n"); const kept = lines.filter((l) => !PRIVATE.test(l)); return { text: kept.join("\n"), dropped: lines.length - kept.length }; };
 
 const api = async (path) => {
   const r = await fetch(`https://api.github.com/${path}`, { headers: { accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) } });

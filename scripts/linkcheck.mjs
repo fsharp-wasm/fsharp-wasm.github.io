@@ -36,7 +36,10 @@ pages = [...new Set(pages.map((p) => p.replace(/^https?:\/\/[^/]+/, base)))];
 const refs = new Map();
 const bad = [];
 const warn = [];
-for (const p of pages) {
+// the reference pages under /api are not in the sitemap: they are followed from the pages that link them
+const seen = new Set(pages);
+for (let i = 0; i < pages.length; i++) {
+  const p = pages[i];
   const r = await get(p);
   if (r.status !== 200) {
     bad.push({ url: p, status: r.status, on: 'sitemap' });
@@ -47,6 +50,10 @@ for (const p of pages) {
     try {
       const u = new URL(m[1].replaceAll('&amp;', '&'), p).href.replace(/^https:\/\/fsharp-wasm\.github\.io(?!\/fsharp-)(\/[^?#]*?)\/?(?=[?#]|$)/, (_m, path) => base + path); // the site's own pages (not the sites of the repositories) are the copy being checked, without the slash that the preview does not serve
       if (!refs.has(u)) refs.set(u, p);
+      if (u.startsWith(`${base}/api/`) && u.endsWith('.html') && !seen.has(u)) {
+        seen.add(u);
+        pages.push(u);
+      }
     } catch {
       /* not a URL */
     }
