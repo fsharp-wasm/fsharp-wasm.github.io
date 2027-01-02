@@ -36,7 +36,10 @@ pages = [...new Set(pages.map((p) => p.replace(/^https?:\/\/[^/]+/, base)))];
 const refs = new Map();
 const bad = [];
 const warn = [];
-for (const p of pages) {
+// the reference pages under /api are not in the sitemap: they are followed from the pages that link them
+const seen = new Set(pages);
+for (let i = 0; i < pages.length; i++) {
+  const p = pages[i];
   const r = await get(p);
   if (r.status !== 200) {
     bad.push({ url: p, status: r.status, on: 'sitemap' });
@@ -47,6 +50,10 @@ for (const p of pages) {
     try {
       const u = new URL(m[1].replaceAll('&amp;', '&'), p).href.replace(/^https:\/\/fsharp-wasm\.github\.io(?!\/fsharp-)(\/[^?#]*?)\/?(?=[?#]|$)/, (_m, path) => base + path); // the site's own pages (not the sites of the repositories) are the copy being checked, without the slash that the preview does not serve
       if (!refs.has(u)) refs.set(u, p);
+      if (u.startsWith(`${base}/api/`) && u.endsWith('.html') && !seen.has(u)) {
+        seen.add(u);
+        pages.push(u);
+      }
     } catch {
       /* not a URL */
     }
@@ -67,7 +74,9 @@ await Promise.all(
       }
       // the repository's own files on main are not there before the pull request has merged (new generated pages)
       const ownMain = u.startsWith('https://github.com/fsharp-wasm/fsharp-wasm.github.io/blob/main/');
-      const fatal = !ownMain && (internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND');
+      // the cross-references that fsdocs guesses from a type name (into the docs of FSharp.Core or the .NET API) are warnings: they are made by the tool, from a name
+      const guessed = refs.get(u).startsWith(`${base}/api/`);
+      const fatal = !ownMain && !guessed && (internal || r.status === 404 || r.status === 410 || r.err === 'ENOTFOUND');
       (fatal ? bad : warn).push({ url: u, status: r.status || r.err, on: refs.get(u).replace(base, '') || '/' });
     }
   })

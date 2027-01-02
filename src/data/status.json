@@ -1,5 +1,5 @@
 {
- "updatedOn": "2027-01-01",
+ "updatedOn": "2027-01-02",
  "org": "fsharp-wasm",
  "note": "One source for the page /status and for the badges in the READMEs of the repositories (scripts/sync-readmes.mjs). A workflow listed here has a badge; `branches` are the ones it is shown for.",
  "repos": {
@@ -367,6 +367,9 @@
    ]
   },
   "fsharp-zero": {
+   "workflows": []
+  },
+  ".github": {
    "workflows": []
   }
  }

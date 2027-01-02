@@ -9,7 +9,7 @@ tags:
 ---
 
 # Packages: how the libraries of the platform reach a program
-Dated 2026-11-29, brought up to date 2026-12-25 (the sections say which). What was run is said as measured; what was not run is said as not run.
+**This page is a record of 2026-12-25 and 2026-12-26 (releases 0.2.0 to 0.2.3) and has not been brought up to date since: the versions that are on nuget.org today are on [the SDK page](/sdk) (asked of nuget.org at every build), and what each release carried is on [the releases page](/releases).** Dated 2026-11-29, brought up to date 2026-12-25 (the sections say which). What was run is said as measured; what was not run is said as not run.
 
 A contributor to an application of the platform should clone **one** repository and build it. On 2026-12-25 ten applications (the widget editor, the newsletter designer, the accounting grid,
 SaaS, workflow, SCADA, the shop, medical, Lumen, the backend) carry two to seven git submodules each (`lib/fsharp-wasm-core`, `lib/graphics`, `lib/gui`, `lib/runtime`, `lib/wasmecto`; the backend also the
@@ -155,7 +155,7 @@ that says this is the signal to release the compiler.
    application's own (`FSharp.Wasm.Edit.Keyed.Moved` against the workflow editor's `Moved`; the module `FSharp.Gui.Surface` against the widget editor's `Surface`, renamed `DesignSurface`). **The newsletter
    designer** moved last, on the tool 0.2.2-preview: its module did not validate with 0.2.1 (a package function named `append` was taken for the list's, see STATUS.md); with 0.2.2 the 87 suites pass under .NET and
    as WebAssembly GC, the module is 537 544 bytes and validates, and 119 (checkout), 123 (site) and 122 (Pages) checks pass in Chromium; CI green, merged to `main`. Not moved: the accounting grid (another session works there), the backend (it carries the compiler and the F# fork
-   as submodules), and two of the repositories started on 2026-12-24 and 25 (teach, plan editor). The WebAssembly suites need the runner of this repository (`tests/Wasm/run.mjs`, `tests/HostInterop/host.mjs`): the
+   as submodules), and two of the repositories started on 2026-12-24 and 25 (the school application, plan editor). The WebAssembly suites need the runner of this repository (`tests/Wasm/run.mjs`, `tests/HostInterop/host.mjs`): the
    applications' CI takes it by a sparse checkout of the release tag, and `bash build/test.sh wasm` by `FSHARP_WASM_DIR` (a checkout of this repository); a `fsharp-wasm test` command of the tool that carries
    its own runner would remove that and is not built.
 3. **Done, 2026-12-26: the layers.** `fsharp-wasm-graphics` (the base library, GlyphAura and the compiler are packages and a tool; the golden test brings its font), `fsharp-wasm-gui` (core, graphics and Wasmecto are
@@ -166,6 +166,6 @@ that says this is the signal to release the compiler.
 4. Not yet on this model: Wasmecto and the runtime's libraries (they take the base library by a package at their own version, or by a checkout when `FSHARP_WASM_CORE_DIR` is set), the accounting grid (another
    session works there), the repositories started on 2026-12-24 and 25, and the compiler's own Dogfood suites, which still check out the sibling programs at fixed revisions.
 
-**Logistic** moved on 2026-12-26 to 0.2.3-preview: 52 suites under .NET and as WebAssembly GC, 7 server and 13 browser checks against the latest layers; the pinned state waits for FSharp.Gui and the tool at that version. It keeps three submodules of what is published nowhere: the shop's types (`Commerce.Domain`), the server layer (`FSharp.Wasm.Server`) and the edge host.
+**The logistics application** moved on 2026-12-26 to 0.2.3-preview: 52 suites under .NET and as WebAssembly GC, 7 server and 13 browser checks against the latest layers; the pinned state waits for FSharp.Gui and the tool at that version. It keeps three submodules of what is published nowhere: the shop's types (`Commerce.Domain`), the server layer (`FSharp.Wasm.Server`) and the edge host.
 
 What a contributor does once this is done: `git clone` one repository, `dotnet tool restore`, `dotnet build`, `dotnet test`, `dotnet fsharp-wasm src/App --outDir dist`, `npm install`. No submodules, no environment variables.

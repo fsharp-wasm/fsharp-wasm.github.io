@@ -1,29 +1,29 @@
 {
- "generatedOn": "2027-01-01",
+ "generatedOn": "2027-01-02",
  "demos": {
   "counter": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "todo": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "full-dashboard": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "web-component": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "saas": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "storefront": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "lumen": {
    "status": 200,
@@ -31,7 +31,7 @@
   },
   "plan-editor": {
    "status": 200,
-   "deployed": "2026-12-29"
+   "deployed": "2027-01-02"
   },
   "newsletter": {
    "status": 200,
@@ -39,75 +39,75 @@
   },
   "indexeddb-crud": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "realtime-pubsub": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "worker-actor": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "actor-orchestra": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "webgpu-basic": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "canvas-draw": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "canvas-mandelbrot": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "graphics-gallery": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "widget-editor": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "scada": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "mining": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "plc": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "wasmos": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "plot": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "charts": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "accounting-grid": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "bench": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   },
   "webgpu-direct": {
    "status": 200,
-   "deployed": "2026-12-30"
+   "deployed": "2027-01-02"
   }
  },
  "notLive": {

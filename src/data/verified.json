@@ -1,20 +1,19 @@
 {
   "note": "A record of a run by hand, not generated: what was run, with what, and what came out.  It is shown at the top of /docs/getting-started.  Replace it when the path is run again; the page says the day.",
-  "on": "2027-01-01",
-  "version": "0.2.8-preview",
+  "on": "2027-01-02",
+  "version": "0.2.12-preview",
   "where": "Linux x86_64, .NET SDK 10.0.405, Node.js 22.24.0, wasm-tools 1.263.0; an empty HOME and an empty NuGet packages folder, against nuget.org",
   "ran": [
-    "dotnet tool install -g FSharp.Wasm.Cli --version 0.2.8-preview",
-    "dotnet new install FSharp.Wasm.Templates::0.2.8-preview",
+    "dotnet tool install -g FSharp.Wasm.Cli --version 0.2.12-preview",
+    "dotnet new install FSharp.Wasm.Templates::0.2.12-preview",
     "dotnet new fsharp-wasm -o hello",
     "fsharp-wasm . --outDir out",
     "wasm-tools validate out/hello.wasm --features gc",
     "node run.mjs"
   ],
-  "result": "The compile took 9.3 s and wrote out/hello.wasm (10 527 bytes); it validates with the GC feature; node run.mjs printed four lines: fibonacci 10 = 55, isPrime 97, 100 = 1 0, sum of odd squares 9 = 165, squares modulo 13 = 7.  The same steps with `--prerelease` and no version (the commands of the guide below) installed 0.2.9-preview on the day, and gave the same four lines; the compile took 8.6 s.",
+  "result": "The compile took 12.5 s and wrote out/hello.wasm (30 289 bytes); it validates with the GC feature; node run.mjs printed four lines: fibonacci 10 = 55, isPrime 97, 100 = 1 0, sum of odd squares 9 = 165, squares modulo 13 = 7.  The commands of the guide below (`--prerelease`, no version) installed 0.2.12-preview, the same version, on the day.",
   "findings": [
-    "The project that `dotnet new fsharp-wasm` makes refers to FSharp.Wasm.Core 0.1.1-preview, not to a 0.2 version of the library.",
-    "The guide below shows three output lines for step 2; the program prints four (squares modulo 13 = 7)."
+    "The project that `dotnet new fsharp-wasm` makes refers to FSharp.Wasm.Core 0.2.12-preview (on 2027-01-01 it referred to 0.1.1-preview)."
   ],
   "notVerified": [
     "macOS and Windows",

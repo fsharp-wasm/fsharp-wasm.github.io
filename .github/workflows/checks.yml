@@ -23,6 +23,11 @@ jobs:
         run: node scripts/refresh.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: The API reference (fsdocs over the libraries of the core)
+        run: node scripts/api.mjs
       - run: npm run build
       - name: Serve the built site
         run: |

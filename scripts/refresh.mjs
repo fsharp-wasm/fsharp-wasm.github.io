@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PRIVATE, clean, kind } from "./private.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..");
@@ -65,6 +66,7 @@ if (only.has("sdk")) {
   const queue = sdk.libraries.filter((l) => l.packed);
   for (const l of sdk.libraries) l.nuget = null;
   await Promise.all(Array.from({ length: 6 }, async () => { for (let l; (l = queue.pop()); ) l.nuget = await nuget(l.name); }));
+  for (const l of sdk.libraries) l.does = kind(l.does);
   save("sdk.json", { ...sdk, generatedOn: today, nugetCheckedOn: today });
   save("stack-map.json", { ...tool("stack-map.mjs"), generatedOn: today });
   console.error(`sdk.json: ${sdk.libraries.length} libraries, ${sdk.libraries.filter((l) => l.nuget).length} on nuget.org`);
@@ -107,7 +109,7 @@ ${v.result}
 
 `;
   // a relative link of the guide is a link into the compiler's repository at that commit (the guide is at docs/)
-  const guide = readFileSync(join(c, "docs/getting-started.md"), "utf8").replace(/^# .*\n+/, "")
+  const guide = clean(readFileSync(join(c, "docs/getting-started.md"), "utf8")).text.replace(/^# .*\n+/, "")
     .replace(/\]\((?![a-z]+:|\/|#)([^)\s#]+)(#[^)\s]*)?\)/gi, (_all, href, hash = "") => `](${src}/${href.startsWith("../") ? href.slice(3) : `docs/${href.replace(/^\.\//, "")}`}${hash})`);
   writeFileSync(join(site, "src/content/docs/getting-started.md"), `---
 title: Getting Started
@@ -175,7 +177,7 @@ if (only.has("changelog")) {
     const f = join(root, r.name.toLowerCase(), "CHANGELOG.md");
     if (!existsSync(f)) continue;
     const parts = readFileSync(f, "utf8").split(/^## /m).slice(1);
-    const sections = parts.map((p) => { const [head, ...body] = p.split("\n"); const m = head.match(/^\[([^\]]+)\](?: - (\d{4}-\d{2}-\d{2}))?\s*(.*)$/); return m && { version: m[1], date: m[2] ?? null, note: m[3], text: body.join("\n").trim() }; }).filter((x) => x && x.version !== "Unreleased");
+    const sections = parts.map((p) => { const [head, ...body] = p.split("\n"); const m = head.match(/^\[([^\]]+)\](?: - (\d{4}-\d{2}-\d{2}))?\s*(.*)$/); return m && { version: m[1], date: m[2] ?? null, note: kind(m[3]), text: clean(body.join("\n")).text.trim() }; }).filter((x) => x && x.version !== "Unreleased");
     if (sections.length) out[r.name] = sections;
   }
   save("changelog.json", { generatedOn: today, repos: out });
@@ -197,10 +199,6 @@ if (only.has("concepts")) {
     [".github", "", "Start", 1.5, ["CONTRIBUTING"], []],
   ];
   const sub = (repo) => (repo === ".github" ? "" : "docs/");
-  // the school and the logistics application may be named as what they are, never by repository; anything else private stops that document (it is skipped and said)
-  const KIND = [[/fsharp-wasm-teach|\bTeach\b/g, "the school application"], [/fsharp-wasm-logistic|\bLogistic\b/g, "the logistics application"], [/(?<=, )teach(?=[,;])/g, "school"], [/(?<=, )logistic(?=[,;])/g, "logistics"]];
-  const kind = (t) => KIND.reduce((x, [re, to]) => x.replace(new RegExp(`\\s*\\(\`?(?:${re.source})\`?\\)`, "g"), "").replace(re, to), t);
-  const PRIVATE = /fsharp-wasm-(finance-connectors|outreach)|\bZRA\b|Smart Invoice/i;
   const dest = join(site, "src/content/docs");
   const slugOf = (short, f) => `${short ? `${short}-` : ""}${f.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const published = new Map();
@@ -283,4 +281,12 @@ if (only.has("brand")) {
   // a shallow checkout knows only its head: the commit then is the head's, which is said
   save("brand-source.json", { repo: "fsharp-wasm-core", commit: commit[0] || git(core, "rev-parse", "HEAD").trim(), date: commit[1] ?? today, generatedOn: today });
   console.error(`brand: tokens of fsharp-wasm-core@${(commit[0] ?? "").slice(0, 7)}`);
+}
+
+// The gate: whatever was written above (and whatever is written by hand in the data and the pages) must not name a private repository, its customers or the tax authority it serves.
+{
+  const bad = [];
+  const scan = (dir, re) => { for (const f of readdirSync(dir, { recursive: true })) if (re.test(f)) { const t = readFileSync(join(dir, f), "utf8"); const m = t.match(new RegExp(`.{0,40}(?:${PRIVATE.source}|fsharp-wasm-(?:teach|logistic)).{0,40}`, "i")); if (m) bad.push(`${f}: ${m[0].replace(/\s+/g, " ")}`); } };
+  scan(join(site, "src/data"), /\.(json|ts)$/); scan(join(site, "src/content"), /\.mdx?$/); scan(join(site, "src/pages"), /\.(astro|md)$/);
+  if (bad.length) throw new Error(`private names on the site:\n${bad.join("\n")}`);
 }

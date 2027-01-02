@@ -1,0 +1,17 @@
+{
+ "generatedOn": "2027-01-02",
+ "fsdocs": "22.2.0",
+ "layers": {
+  "core": {
+   "name": "FSharp.Wasm core libraries",
+   "repo": "fsharp-wasm-core",
+   "commit": "98aa18901dc9bb1e8389d73557b125944bfc1bbd",
+   "pages": 591,
+   "withheld": [],
+   "seconds": {
+    "build": 4,
+    "docs": 5
+   }
+  }
+ }
+}
